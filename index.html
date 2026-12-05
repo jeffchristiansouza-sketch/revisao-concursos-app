@@ -84,12 +84,13 @@ nav button{font-size:10px;padding:6px 0}
 .sim-n.ok{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}.sim-n.mk{box-shadow:0 0 0 2px var(--media) inset}.sim-n.cur{outline:2px solid var(--ink);outline-offset:1px}
 .sim-tx{margin-top:10px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg)}
 .sim-tx summary{cursor:pointer;font-weight:600}.sim-corpo{white-space:pre-wrap;margin-top:8px;line-height:1.55}
+.cic-passos{margin:6px 0 4px;padding-left:20px}.cic-passos li{margin:6px 0;line-height:1.45}
 .sim-com{background:var(--soft);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:14px;line-height:1.5}
 .btn[disabled]{opacity:.45}
 </style>
 <div class="wrap" id="app"><div class="empty">Carregando…</div></div>
 <nav id="nav"></nav><div id="ov"></div><div id="toast"></div>
-<script>window.RC_VER='05/12/2026 · ee7c0a0';window.RC_GH={owner:'jeffchristiansouza-sketch',repo:'revisao-concursos',branch:"dados",dir:"dados"};</script>
+<script>window.RC_VER='05/12/2026 · 9621e94';window.RC_GH={owner:'jeffchristiansouza-sketch',repo:'revisao-concursos',branch:"dados",dir:"dados"};</script>
 <script>
 /* Revisão Concursos — versão fora do Claude.
    Substitui o armazenamento do Claude (claude.use('db') e claude.use('downloads')) por:
@@ -165,7 +166,7 @@ nav button{font-size:10px;padding:6px 0}
      t = hora da última alteração; x = apagado. Na junção vence o t maior, documento a documento.
      O aparelho guarda uma cópia em localStorage e trabalha sempre nela; a rede só sincroniza. */
   var GH = window.RC_GH || { owner: '', repo: '', branch: 'dados', dir: 'dados' };
-  var BUCKETS = ['app', 'sessoes', 'ciclo', 'sim_tent', 'simulados', 'qfeito', 'flash', 'cartoes'];
+  var BUCKETS = ['app', 'sessoes', 'ciclo', 'sim_tent', 'simulados', 'qfeito', 'flash', 'cartoes', 'qresp'];
   var SLOW = { sim_tent: 90000 };           /* intervalo mínimo entre envios; o simulado grava a cada resposta */
   var MIN_GAP = 8000, DEBOUNCE = 1500, POLL = 90000, TOMB_DIAS = 90;
   var GKEY = 'rc_g1_', GMETA = 'rc_g1_meta';
@@ -460,15 +461,27 @@ nav button{font-size:10px;padding:6px 0}
 
   /* conteúdo que não pode ficar público (estudos de caso de curso pago): lido do repositório privado com a chave;
      guarda uma cópia no aparelho para funcionar offline */
-  if (!ED) window.RC_PRIV = function (path) {
+  /* cópia grande (banco de questões) fica no IndexedDB do aparelho; a pequena, no localStorage */
+  var IDB = null;
+  function idb() { if (IDB) return IDB; IDB = new Promise(function (ok, ko) { try { var r = indexedDB.open('rc_priv', 1); r.onupgradeneeded = function () { r.result.createObjectStore('kv'); }; r.onsuccess = function () { ok(r.result); }; r.onerror = function () { ko(r.error); }; } catch (e) { ko(e); } }); return IDB; }
+  function idbGet(k) { return idb().then(function (db) { return new Promise(function (ok) { var q = db.transaction('kv').objectStore('kv').get(k); q.onsuccess = function () { ok(q.result || null); }; q.onerror = function () { ok(null); }; }); }).catch(function () { return null; }); }
+  function idbSet(k, v) { return idb().then(function (db) { return new Promise(function (ok) { var t = db.transaction('kv', 'readwrite'); t.objectStore('kv').put(v, k); t.oncomplete = ok; t.onerror = ok; }); }).catch(function () {}); }
+  if (!ED) window.RC_PRIV = function (path, opt) {
+    opt = opt || {};
     var key = 'rc_priv_' + path, c = RC.conn;
-    var cache = function () { try { return JSON.parse(LS.get(key) || 'null'); } catch (e) { return null; } };
-    if (!c || RC.modo !== 'gh') return Promise.resolve(cache());
-    return fetch('https://api.github.com/repos/' + c.owner + '/' + c.repo + '/contents/' + path + '?ref=main', {
-      cache: 'no-store', headers: { 'Authorization': 'Bearer ' + c.token, 'Accept': 'application/vnd.github.raw+json', 'X-GitHub-Api-Version': '2022-11-28' }
-    }).then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.text(); })
-      .then(function (t) { var j = JSON.parse(t); LS.set(key, t); return j; })
-      .catch(function () { return cache(); });
+    var cache = opt.big ? function () { return idbGet(key).then(function (x) { return x ? x.j : null; }); }
+      : function () { try { return Promise.resolve(JSON.parse(LS.get(key) || 'null')); } catch (e) { return Promise.resolve(null); } };
+    var get = function () {
+      if (!c || RC.modo !== 'gh') return cache();
+      return fetch('https://api.github.com/repos/' + c.owner + '/' + c.repo + '/contents/' + path + '?ref=main', {
+        cache: 'no-store', headers: { 'Authorization': 'Bearer ' + c.token, 'Accept': 'application/vnd.github.raw+json', 'X-GitHub-Api-Version': '2022-11-28' }
+      }).then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.text(); })
+        .then(function (t) { var j = JSON.parse(t); if (opt.big) idbSet(key, { v: opt.v || j.v || '', j: j }); else LS.set(key, t); return j; })
+        .catch(function () { return cache(); });
+    };
+    /* com versão conhecida e cópia igual no aparelho, nem vai à rede */
+    if (opt.big && opt.v) return idbGet(key).then(function (x) { return x && x.v === opt.v ? x.j : get(); });
+    return get();
   };
 
   /* cartão "Conta" na aba Mais */
@@ -635,7 +648,7 @@ const pc=(x,d=1)=>x==null?'—':(x*100).toFixed(d).replace('.',',')+'%';
 const fd=n=>{if(n==null)return '—';const s=iso(n).split('-');return s[2]+'/'+s[1]};
 const fdi=i=>{if(!i)return '—';const s=i.split('-');return s[2]+'/'+s[1]+'/'+s[0]};
 const WD=['dom','seg','ter','qua','qui','sex','sáb'];
-const S={items:[],ses:[],cfg:{...DEFAULT_CFG},ready:false,tab:'hoje',db:null,err:null,reg:{},q:'',fm:'',fp:'',sel:null,hf:'hoje',hn:30,hq:'',ld:{a:false,s:false,c:false},ciclo:null,cic:[],flash:{},cm:null,cicAlt:{},sims:[],tents:[],simRun:null,simCq:null};
+const S={items:[],ses:[],cfg:{...DEFAULT_CFG},ready:false,tab:'cic',db:null,err:null,reg:{},q:'',fm:'',fp:'',sel:null,hf:'hoje',hn:30,hq:'',ld:{a:false,s:false,c:false},ciclo:null,cic:[],flash:{},cm:null,cicAlt:{},sims:[],tents:[],simRun:null,simCq:null};
 let M=null,P=null;
 const T=()=>todayNum();
 function recalc(){ if(!S.ready)return; M=compute(S.items,S.ses,S.cfg,T()); P=painel(M,S.ses,S.cfg); }
@@ -658,9 +671,11 @@ async function init(){
   S.db.collection('simulados').onSnapshot(sn=>{ const dbs=sn.docs.map(d=>({...clean(d.data()),id:d.id})); S.simsDb=dbs; S.sims=simMerge(); bgRender(); });
   simLoadFiles();
   dcLoad();
+  qbLoad();
   dspLoad();
   S.db.collection('cartoes').onSnapshot(sn=>{ const f={}; sn.docs.forEach(d=>{ f[d.id]=clean(d.data()); }); S.cart=f; bgRender(); });
   S.db.collection('sim_tent').onSnapshot(sn=>{ const keep=S.simRun&&S.tents.find(x=>x._id===S.simRun.tid); S.tents=sn.docs.map(d=>({...clean(d.data()),_id:d.id})); if(keep){const db=S.tents.find(x=>x._id===keep._id); if(!db) S.tents.push(keep); else if(keep.fim||!db.fim){ /* nota do estudo de caso gravada fora deste aparelho (correção feita na conversa) */ if(keep.fim&&db.discNota!=null&&(keep.discNota!==db.discNota||JSON.stringify(keep.discGrade||null)!==JSON.stringify(db.discGrade||null))){keep.discNota=db.discNota;keep.discGrade=db.discGrade;if(S.discG)delete S.discG[keep._id]} S.tents=S.tents.map(x=>x._id===keep._id?keep:x)} } bgRender(); });
+  S.db.collection('qresp').onSnapshot(sn=>{ const f={}; sn.docs.forEach(d=>{ f[d.id]=clean(d.data()); }); S.qr=f; bgRender(); });
   S.db.collection('qfeito').onSnapshot(sn=>{ const f={}; sn.docs.forEach(d=>{ f[d.id]=clean(d.data()); }); S.qf=f; bgRender(); });
   S.db.collection('flash').onSnapshot(sn=>{ const f={}; sn.docs.forEach(d=>{ if(d.data().ok) f[d.id]=true; }); S.flash=f; bgRender(); });
 }
@@ -674,7 +689,7 @@ async function migratePesos(){if(S.cfg.pesosV2||S._mig)return;S._mig=true;let n=
 
 async function saveItems(){S.items=clean(S.items);try{await S.db.doc('app/assuntos').set({items:S.items});return true}catch(e){toast('Não foi possível salvar o assunto. Tente de novo.');return false}}
 function digitando(){const e=document.activeElement;return !!(e&&/^(INPUT|SELECT|TEXTAREA)$/.test(e.tagName)&&(e.closest('#app')||e.closest('#ov')))}
-function bgRender(){if(!S.ready)return; if(S.sel!=null||S.cm||S.cq||S.simCq||S.es||S.cicEdId||S.dsp||(S.simRun&&S.tab==='sim')){S.pend=true;return}
+function bgRender(){if(!S.ready)return; if(S.sel!=null||S.cm||S.cq||S.simCq||S.es||S.cicEdId||S.dsp||(S.simRun&&S.tab==='sim')||(S.qs&&S.tab==='q'&&S.qb)){S.pend=true;return}
   if(S.tab==='reg'&&digitando()){S.pendR=true;return} render()}
 document.addEventListener('focusout',()=>setTimeout(()=>{if(S.pendR&&!digitando()&&!S.es){S.pendR=false;render()}},400));
 const saveCfg=()=>S.db.doc('app/config').set(clean(S.cfg));
@@ -683,8 +698,8 @@ async function addSes(s){ const id='s'+Date.now().toString(36); S.ses.push({...s
 async function delSes(id){ S.ses=S.ses.filter(x=>x._id!==id); recalc(); render(); await S.db.collection('sessoes').doc(id).delete(); }
 
 /* ---------- navegação ---------- */
-const ICON={sim:'<path d="M9 5h10v14H9zM5 9v10h10M12 9h4M12 12h4"/>',cic:'<path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/>',hoje:'<path d="M5 4h14v16H5zM8 9h8M8 13h8M8 17h5"/>',reg:'<path d="M12 5v14M5 12h14"/>',pan:'<path d="M5 20V10M12 20V4M19 20v-8"/>',ass:'<path d="M4 6h16M4 12h16M4 18h10"/>',mais:'<circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/>'};
-const TABS=[['hoje','Hoje'],['cic','Ciclo'],['sim','Simulados'],['reg','Registrar'],['pan','Painel'],['ass','Assuntos'],['mais','Mais']];
+const ICON={q:'<path d="M9 11l2 2 4-4M5 4h14v16H5z"/>',sim:'<path d="M9 5h10v14H9zM5 9v10h10M12 9h4M12 12h4"/>',cic:'<path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/>',hoje:'<path d="M5 4h14v16H5zM8 9h8M8 13h8M8 17h5"/>',reg:'<path d="M12 5v14M5 12h14"/>',pan:'<path d="M5 20V10M12 20V4M19 20v-8"/>',ass:'<path d="M4 6h16M4 12h16M4 18h10"/>',mais:'<circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/>'};
+const TABS=[['cic','Ciclo'],['q','Questões'],['sim','Simulados'],['reg','Registrar'],['pan','Painel'],['ass','Assuntos'],['mais','Mais']];
 function go(t){if(S.simRun&&t!=='sim')simFlush();S.tab=t;render();scrollTo(0,0)}
 function render(){
   $('#nav').innerHTML=TABS.map(([k,l])=>`<button class="${S.tab===k?'on':''}" onclick="go('${k}')" ${S.tab===k?'aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>${l}</button>`).join('');
@@ -692,7 +707,7 @@ function render(){
   if(S.err){a.innerHTML=`<div class="msg">${esc(S.err)}</div>`;return}
   if(!S.ready){a.innerHTML='<div class="empty">Carregando…</div>';return}
   const keepScroll=0;
-  a.innerHTML=({hoje:vHoje,cic:vCic,sim:vSim,reg:vReg,pan:vPan,ass:vAss,mais:vMais})[S.tab]();
+  a.innerHTML=({hoje:vHoje,q:vQ,cic:vCic,sim:vSim,reg:vReg,pan:vPan,ass:vAss,mais:vMais})[S.tab]();
   if(S.tab==='reg')renderPv();
   if(S.sel!=null) sheet();
   else if(S.cm) cicSheet();
@@ -853,7 +868,7 @@ async function cadSalvar(){const C=cadLoad(),t=cadTot();if(!t.q)return toast('Ne
   if(S.ciclo){for(const m of mats.slice().sort((a,c)=>pm[c].q-pm[a].q)){const g=pm[m],top=g.l.slice().sort((a,c)=>c.c.q-a.c.q)[0].i;cq=cicMatchSes({d:C.d,m,a:top.a,s:top.s,q:g.q,ac:g.ac,cadN:g.l.length});if(cq)break}}
   S.cad={m:C.m,d:iso(T()),cont:{},f:'',obs:''};cadSave();
   const msg=novos.length+(novos.length===1?' sessão salva':' sessões salvas')+(mats.length>1?' em '+mats.length+' matérias':'');
-  toast(msg);if(cq){S.cq=cq;go('cic')}else go('hoje')}
+  toast(msg);if(cq){S.cq=cq;go('cic')}else go('cic')}
 function renderPv(){
   const e=$('#pv'); if(!e)return; const R=S.reg; const q=+($('#rq')||{}).value||0, ac=+($('#rac')||{}).value||0, d=($('#rd')||{}).value;
   if(!R.s||!q||!d){e.innerHTML='<span class="sub">Preencha subassunto e questões para ver a prévia.</span>';return}
@@ -871,7 +886,7 @@ async function saveReg(){
   await addSes({d,m:R.m,a:R.a,s:R.s,q,ac,tipo:$('#rt').value,motivo:'',obs:$('#ro').value,n});
   const cq=S.ciclo?cicMatchSes({d,m:R.m,a:R.a,s:R.s,q,ac}):null;
   S.reg={};regSave();
-  if(cq){S.cq=cq;go('cic')} else {toast('Sessão salva'+proxTxt(R.m,R.a,R.s));go('hoje')}
+  if(cq){S.cq=cq;go('cic')} else {toast('Sessão salva'+proxTxt(R.m,R.a,R.s));go('cic')}
 }
 
 /* ---------- Painel ---------- */
@@ -1081,7 +1096,7 @@ function qfInfo(x,fe){const td=iso(T()),o={feito:false,parc:false,set:new Set(),
 function qsFmt(a){a=[...a].sort((p,q)=>p-q);const out=[];for(let i=0;i<a.length;){let j=i;while(j+1<a.length&&a[j+1]===a[j]+1)j++;out.push(j>i?a[i]+'–'+a[j]:''+a[i]);i=j+1}return out.join(', ')}
 function qsParse(t,n){const r=new Set();for(const pt of String(t||'').split(/[,;\s]+/).filter(Boolean)){const m=pt.match(/^(\d+)(?:[-–a](\d+))?$/);if(!m)return null;
   const a=+m[1],b=m[2]?+m[2]:a;if(!a||b<a||b>n)return null;for(let i=a;i<=b;i++)r.add(i)}return r.size?[...r]:null}
-function cicPassoHoje(it){const qm=cicQmap(it);let q=0,ac=0,acOk=true,unk=false,n=0;
+function cicPassoHoje(it){const qm=cicQmap(it);const QH=qbHoje(it);let q=QH.q,ac=QH.ac,acOk=true,unk=false,n=QH.q?1:0;
   (qm||[]).forEach(x=>{const I=qfInfo(x,(S.qf||{})[cicQfId(x.f,x.q)]);if(!I.hoje&&!I.hojeUnk)return;n++;if(I.hojeUnk){unk=true;return}q+=I.hoje;ac+=I.hojeAc;if(!I.hojeAcOk)acOk=false});
   return {q,ac,acOk,unk,n}}
 function cicQfAbre(id){S.qfAbre=S.qfAbre||{};S.qfAbre[id]=!S.qfAbre[id];render()}
@@ -1105,7 +1120,21 @@ async function cicQf(key,f,q,n){const id=cicQfId(f,q),on=!!(S.qf||{})[id];S.qf=S
     if(nq!=null&&(isNaN(nq)||nq<0))return toast('Número de questões inválido');
     if(ac!=null&&(isNaN(ac)||ac<0||(nq!=null&&ac>nq)))return toast('Acertos inválidos'+(nq!=null?' (máximo '+nq+')':''));
     if(nq!=null)d.nq=nq;if(ac!=null)d.ac=ac;S.qf[id]=d;render();try{await S.db.collection('qfeito').doc(id).set(d)}catch(e){toast('Não foi possível salvar')}}}
-function cicFontesHtml(k,it){const qm=cicQmap(it);
+/* bloco do ciclo com questões no app: 1) leitura (se houver) 2) questões do app 3) TEC completa até a meta */
+function cicBancoHtml(k,it,QB){const meta=k==='INB'?15:20,td=iso(T());
+  const ler=(cicQmap(it)||[]).filter(x=>!x.n);
+  const feitas=QB.filter(q=>qrDe(q.id)),falta=QB.filter(q=>!qrDe(q.id)),H=qbHoje(it);
+  const ac1=feitas.filter(q=>qrDe(q.id).h&&qrDe(q.id).h[0].ok).length,aval=feitas.filter(q=>qrDe(q.id).h&&qrDe(q.id).h[0].ok!=null).length,rv=QB.filter(q=>{const r=qrDe(q.id);return r&&r.rev&&r.rev<=td});
+  const filt=`filtro ${k==='INB'?'FGV':'FCC'}, nível superior`;
+  let passos=ler.map(x=>`<li><b>${esc(x.f.replace(/^\d+\.\s*/,''))}</b>: ${esc(x.q)}</li>`).join('');
+  const ids=JSON.stringify(falta.map(q=>q.id)).replace(/"/g,"'"),idsR=JSON.stringify(rv.map(q=>q.id)).replace(/"/g,"'");
+  passos+=`<li><b>Questões no app</b>: ${feitas.length} de ${QB.length} feitas${aval?` (${ac1} de ${aval} certas na 1ª vez)`:''}
+    <div class="row" style="gap:6px;margin-top:6px;flex-wrap:wrap">${falta.length?`<button class="btn p s" onclick="qsIni(${ids},'cic')">Fazer ${falta.length===QB.length?'as':'as'} ${falta.length} que faltam</button>`:''}${rv.length?`<button class="btn s" onclick="qsIni(${idsR},'cic')">Refazer ${rv.length} ${rv.length===1?'errada':'erradas'}</button>`:''}</div></li>`;
+  const resto=Math.max(0,meta-H.q-(H.q?0:falta.length));
+  passos+=H.q>=meta?`<li>Com as ${H.q} questões de hoje, o bloco está completo.</li>`
+    :`<li><b>TEC Concursos</b> (${filt}): ${H.q?`faltam ${meta-H.q} para fechar o bloco`:falta.length>=meta?'só se sobrar tempo':`umas ${resto} para completar ${meta}`}.</li>`;
+  return `<div class="cic-fontes"><div class="tag">O que fazer</div><ol class="cic-passos">${passos}</ol>${H.q?`<div class="sub">Hoje: ${H.q} ${H.q===1?'questão':'questões'} do app, ${H.ac} ${H.ac===1?'certa':'certas'}. Ao concluir o bloco, já entram na conta.</div>`:''}</div>`}
+function cicFontesHtml(k,it){const QB=qbDoIt(it);if(QB.length)return cicBancoHtml(k,it,QB);const qm=cicQmap(it);
   if(qm&&qm.length){const AU=qm.every(x=>/^Estratégia ·/.test(x.f)),DP=AU?'da aula':'do Passo';const key=it.id||it.cid,meta=k==='INB'?15:20;let rest=0;
     let unk=false,hoje=0,hojeUnk=false;const rows=qm.map(x=>{const id=cicQfId(x.f,x.q),fe=(S.qf||{})[id],I=qfInfo(x,fe),feito=I.feito||(!!fe&&!x.n);
       if(!feito){if(x.n)rest+=x.n-I.nq;else unk=true}hoje+=I.hoje;if(I.hojeUnk)hojeUnk=true;
@@ -1189,7 +1218,7 @@ function cicItemHtml(b,rm){
   const it=sg.it, r=rm.get(cicItemKey(b.k,it));
   const sub=it.s&&it.s!=='Todo o conteúdo do assunto'?it.s:'';
   return `<div class="ttl">${esc(it.a)}</div>${sub?`<div class="sub">${esc(sub)}</div>`:''}
-  <div class="meta">${it.inc?`<span>Incidência <b>${esc(it.inc)}</b></span>`:''}${r?`<span>Acerto <b>${pc(r.pHist,0)}</b></span><span>Questões <b>${r.qTot}</b></span><span>Próx. revisão <b>${fd(r.AS)}</b></span>`:`<span style="color:var(--media)"><b>Ainda não está no app</b></span>`}</div>
+  <div class="meta">${it.inc?`<span>Incidência <b>${esc(it.inc)}</b></span>`:''}${r?`<span>Acerto <b>${pc(r.pHist,0)}</b></span><span>Questões <b>${r.qTot}</b></span>`:`<span style="color:var(--media)"><b>Ainda não está no app</b></span>`}</div>
   ${it.nota?`<div class="sub" style="margin-top:4px">${esc(it.nota)}</div>`:''}${sg.why?`<div class="sub" style="margin-top:4px"><b>Por que agora:</b> ${esc(sg.why)}</div>`:''}`;
 }
 function vCic(){
@@ -1203,7 +1232,7 @@ function vCic(){
   h+=cicFlash();
   /* Dispositivos-chave: desligado em 21/11/2026 (os cartões foram para o Anki, baralho Discursiva TRT) */
   h+=`<h2>Próximo bloco</h2><div class="card cic-next"><div class="row sp"><div class="tag">${esc(b.nome)}</div><span class="badge b-neu">${b.peso?'~3h':'~1h'}</span></div>
-   ${cicItemHtml(b,rm)}<div class="cic-modo">${esc(b.modo)}</div>${b.sg&&b.sg.it&&!b.manut?cicFontesHtml(b.k,b.sg.it):''}${cicVencHtml(b)}${b.k==='DISC'?dcBtnHtml(b):''}
+   ${cicItemHtml(b,rm)}<div class="cic-modo">${esc(b.modo)}</div>${b.sg&&b.sg.it&&!b.manut?cicFontesHtml(b.k,b.sg.it):''}${b.k==='DISC'?dcBtnHtml(b):''}
    <div class="row" style="margin-top:12px;flex-wrap:wrap"><button class="btn p" onclick="cicOpen(0)">Concluir bloco</button>${b.sg&&!b.sg.simp?`<button class="btn s" onclick="cicTrocar('${b.k}')">Outro assunto</button>`:''}<button class="btn s" onclick="cicAdiar()">Adiar</button></div></div>`;
   if(b.k==='DISC'&&S.dcOpen)h+=dcHtml(b);
   const ad=S.cic.filter(x=>x.st==='adiado').sort((a,b)=>a.t-b.t);
@@ -1328,6 +1357,83 @@ async function cicAskYes(){const {s,b,snap,adId}=S.cq;S.cq=null;
     else{const id='c'+Date.now().toString(36);S.cic.push({...d,_id:id});render();await S.db.collection('ciclo').doc(id).set(d)}
     S.cicAlt={};S.cicPick=null;if(d.k==='DISC'){S.dcOpen=false;if(S.dcG){Object.keys(S.dcG).forEach(k=>{if(k===d.lbl||k==='livre:'+d.lbl)delete S.dcG[k]});dcSave()}}toast('Bloco do ciclo concluído')}catch(e){toast('Não foi possível salvar o bloco')}
   render()}
+/* ===== aba Questões: banco de questões (Passo Estratégico e provas, privado; inéditas, público) =====
+   questão: {id, o:'passo'|'prova'|'ined', f:fonte, n, it:id do assunto (ou cid), h:cabeçalho, e:enunciado, a:[5 alternativas], g:'A'..'E', c:comentário}
+   respostas na coleção qresp: {h:[{d,r,ok,dv}], ok, dv, rev:'AAAA-MM-DD'|null, n} (erradas voltam em 2 dias; certas com dúvida, em 7) */
+const QB_SL='ABCDE';
+async function qbLoad(){const all=[];
+  try{const r=await fetch('simulados/ineditas.json',{cache:'no-store'});if(r.ok)all.push(...(await r.json()).qs)}catch(e){}
+  if(window.RC_PRIV){try{const ix=await RC_PRIV('src/privado/q/index.json');
+    for(const a of (ix&&ix.arquivos)||[]){const j=await RC_PRIV('src/privado/q/'+a.arq,{big:true,v:a.v});if(j&&j.qs)all.push(...j.qs)}}catch(e){}}
+  const byIt={},byId={};all.forEach(q=>{byId[q.id]=q;(byIt[q.it]=byIt[q.it]||[]).push(q)});
+  S.qb={all,byIt,byId};bgRender()}
+function qbItKey(it){return it&&(it.appId||it.id||it.cid)}
+/* questões do banco ligadas a um assunto do ciclo (pelo id do assunto ou pelo cid do conteúdo novo) */
+function qbDoIt(it){if(!S.qb||!it)return [];const s=new Set();const out=[];for(const k of [it.appId,it.id,it.cid])if(k&&S.qb.byIt[k])for(const q of S.qb.byIt[k])if(!s.has(q.id)){s.add(q.id);out.push(q)}return out}
+function qbMatDe(q){if(q.o==='ined'||!S.items)return qbAss(q).m;return qbAss(q).m}
+function qbAss(q){const x=S.items.find(i=>i.id===q.it||i.cic===q.it);if(x)return {m:x.m,a:x.a,s:x.s};
+  for(const [k,fila] of Object.entries((S.ciclo&&S.ciclo.filas)||{})){const r=fila.find(i=>i.id===q.it||i.cid===q.it);if(r)return {m:r.m||(S.ciclo.nomes[k]||k),a:r.a,s:r.s}}
+  return {m:'Outros',a:'Sem assunto',s:''}}
+function qrDe(id){return (S.qr||{})[id]}
+function qbSit(q){const r=qrDe(q.id),td=iso(T());if(!r)return 'nf';if(r.rev&&r.rev<=td)return 'rv';if(r.ok===false)return 'er';if(r.dv)return 'dv';return 'ok'}
+function qbStats(L){let f=0,ac=0,fa=0;L.forEach(q=>{const r=qrDe(q.id);if(r&&r.h&&r.h.length){f++;if(r.h[0].ok!=null){fa++;if(r.h[0].ok)ac++}}});return {n:L.length,f,ac,fa}}
+/* filtros da aba */
+function qbFiltra(){const F=S.qF||(S.qF={m:'',it:'',sit:'nf',o:''}),td=iso(T());
+  return ((S.qb&&S.qb.all)||[]).filter(q=>{if(F.o&&q.o!==F.o)return false;
+    if(F.it){if(q.it!==F.it)return false}else if(F.m&&qbAss(q).m!==F.m)return false;
+    const r=qrDe(q.id);
+    if(F.sit==='nf')return !r;if(F.sit==='er')return r&&r.ok===false;if(F.sit==='dv')return r&&r.dv;if(F.sit==='rv')return r&&r.rev&&r.rev<=td;return true})}
+function vQ(){if(S.qs)return qsHtml();
+  if(!S.qb)return `<h1>Questões</h1><div class="empty">Carregando o banco de questões…</div>`;
+  const F=S.qF||(S.qF={m:'',it:'',sit:'nf',o:''}),td=iso(T()),all=S.qb.all;
+  if(!all.length)return `<h1>Questões</h1><div class="msg">Nenhuma questão disponível neste aparelho ainda. Com internet, o app baixa o banco na próxima abertura.</div>`;
+  const mats=[...new Set(all.map(q=>qbAss(q).m))].sort();
+  const its=F.m?[...new Map(all.filter(q=>qbAss(q).m===F.m).map(q=>[q.it,qbAss(q)])).entries()].sort((a,b)=>a[1].a<b[1].a?-1:1):[];
+  const rv=all.filter(q=>{const r=qrDe(q.id);return r&&r.rev&&r.rev<=td});
+  const L=qbFiltra(),stA=qbStats(all);
+  const sel=(id,val,opts,on)=>`<select id="${id}" onchange="${on}">${opts.map(([v,l])=>`<option value="${esc(v)}" ${v===val?'selected':''}>${esc(l)}</option>`).join('')}</select>`;
+  let h=`<h1>Questões</h1><div class="tiles t3"><div class="tile"><div class="n">${stA.n}</div><div class="l">No banco</div></div><div class="tile"><div class="n">${stA.f}</div><div class="l">Feitas</div></div><div class="tile"><div class="n">${stA.fa?pc(stA.ac/stA.fa,0):'—'}</div><div class="l">Acerto na 1ª vez</div></div></div>`;
+  if(rv.length)h+=`<div class="card row sp" style="margin-top:10px"><div><b>Refazer hoje</b><div class="sub">${rv.length} ${rv.length===1?'questão que você errou ou marcou com dúvida':'questões que você errou ou marcou com dúvida'}</div></div><button class="btn p s" onclick="qsIni(qbRevHoje())">Refazer</button></div>`;
+  h+=`<h2>Escolher questões</h2><div class="card"><label class="sub">Matéria</label>${sel('qfm',F.m,[['','Todas as matérias'],...mats.map(m=>[m,m])],"S.qF.m=this.value;S.qF.it='';render()")}
+   ${F.m?`<label class="sub" style="margin-top:8px;display:block">Assunto</label>${sel('qfi',F.it,[['','Todos os assuntos'],...its.map(([k,x])=>[k,x.a+(x.s&&x.s!=='Todo o conteúdo do assunto'?' · '+x.s.slice(0,60):'')])],"S.qF.it=this.value;render()")}`:''}
+   <label class="sub" style="margin-top:8px;display:block">Situação</label><div class="row" style="gap:6px;flex-wrap:wrap">${[['nf','Não feitas'],['er','Erradas'],['dv','Com dúvida'],['td','Todas']].map(([k,l])=>`<button class="btn s ${F.sit===k?'p':''}" onclick="S.qF.sit='${k}';render()">${l}</button>`).join('')}</div>
+   <label class="sub" style="margin-top:8px;display:block">Origem</label><div class="row" style="gap:6px;flex-wrap:wrap">${[['','Todas'],['passo','Passo Estratégico'],['prova','Provas anteriores'],['ined','Inéditas']].filter(([k])=>!k||all.some(q=>q.o===k)).map(([k,l])=>`<button class="btn s ${F.o===k?'p':''}" onclick="S.qF.o='${k}';render()">${l}</button>`).join('')}</div>
+   <div class="row sp" style="margin-top:12px"><b>${L.length} ${L.length===1?'questão':'questões'}</b><button class="btn p" ${L.length?'':'disabled'} onclick="qsIni(qbFiltra().map(q=>q.id))">Começar</button></div></div>`;
+  /* resumo por matéria */
+  h+=`<h2>Por matéria</h2><div class="card">`+mats.map(m=>{const Lm=all.filter(q=>qbAss(q).m===m),s=qbStats(Lm);return `<div class="hist row sp"><div class="grow"><b>${esc(m)}</b><div class="sub">${s.f} de ${s.n} feitas${s.fa?' · '+pc(s.ac/s.fa,0)+' de acerto na 1ª vez':''}</div></div><button class="btn s" onclick="S.qF={m:decodeURIComponent('${encodeURIComponent(m)}'),it:'',sit:'nf',o:''};render();scrollTo(0,0)">Ver</button></div>`}).join('')+`</div>`;
+  return h}
+function qbRevHoje(){const td=iso(T());return S.qb.all.filter(q=>{const r=qrDe(q.id);return r&&r.rev&&r.rev<=td}).map(q=>q.id)}
+/* sessão: uma questão por vez */
+function qsIni(ids,ori){if(!ids||!ids.length)return toast('Nenhuma questão nesse filtro');S.qs={ids,i:0,sel:null,ver:false,risc:{},dv:false,ok:0,n:0,ori:ori||null};go('q')}
+function qsHtml(){const Q=S.qs;if(Q.i>=Q.ids.length)return `<h1>Questões</h1><div class="card"><div class="ttl">Fim da lista</div><div class="sub" style="margin-top:6px">Você respondeu ${Q.n} ${Q.n===1?'questão':'questões'} e acertou ${Q.ok}${Q.n?' ('+pc(Q.ok/Q.n,0)+')':''}. As erradas voltam para refazer em 2 dias; as certas com dúvida, em 7.</div>
+   <div class="row" style="margin-top:12px">${Q.ori?`<button class="btn p" onclick="S.qs=null;go('cic')">Voltar ao ciclo</button>`:''}<button class="btn ${Q.ori?'':'p'}" onclick="S.qs=null;render()">Fechar</button></div></div>`;
+  const q=S.qb.byId[Q.ids[Q.i]];if(!q){Q.i++;return qsHtml()}
+  const A=qbAss(q),r=qrDe(q.id),rc=Q.risc;
+  const alts=q.a.map((x,i)=>{const L=QB_SL[i];
+    if(Q.ver){const c=L===q.g?'gab':L===Q.sel?'err':'';return `<div class="sim-alt ro ${c}"><span class="sim-l">${L}</span><span>${esc(x)}</span></div>`}
+    return `<div class="sim-altw"><button class="sim-alt ${Q.sel===L?'on':''} ${rc[L]?'risc':''}" onclick="qsSel('${L}')"><span class="sim-l">${L}</span><span>${esc(x)}</span></button><button class="sim-tes ${rc[L]?'on':''}" aria-label="${rc[L]?'Desfazer corte':'Cortar a alternativa '+L}" onclick="qsRisc('${L}')">${ICO_TES}</button></div>`}).join('');
+  return `<div class="row sp"><h1 style="margin:0">Questões</h1><button class="btn s" onclick="qsSair()">Sair</button></div>
+   <div class="sub" style="margin:4px 0 10px">${Q.i+1} de ${Q.ids.length}${Q.n?` · ${Q.ok}/${Q.n} certas`:''}</div>
+   <div class="card"><div class="row sp" style="align-items:flex-start"><div class="tag">${esc(A.m)} · ${esc(A.a)}</div><button class="btn s ${Q.dv?'p':''}" style="flex-shrink:0" onclick="S.qs.dv=!S.qs.dv;render()">Fiquei em dúvida</button></div>
+   <div class="sub" style="margin-top:4px">${esc(q.f)}${q.h?' · '+esc(q.h):''}${r&&r.h?` · já feita${r.ok==null?' (marcada antes do app)':` ${r.h.length}x (${r.ok?'acertou':'errou'} da última)`}`:''}</div>
+   <div class="sim-enun">${esc(q.e)}</div><div class="sim-alts">${alts}</div>
+   ${Q.ver?`<div class="sim-com"><b style="color:${Q.sel===q.g?'var(--ok)':'var(--alta)'}">${Q.sel===q.g?'Certa!':'Errada.'}</b> Gabarito: <b>${q.g}</b>${q.c?`<div style="margin-top:6px;white-space:pre-wrap">${esc(q.c)}</div>`:''}</div>
+     <div class="row" style="margin-top:12px"><button class="btn p grow" onclick="qsProx()">${Q.i+1<Q.ids.length?'Próxima →':'Terminar'}</button></div>`
+   :`<div class="row" style="margin-top:12px"><button class="btn grow" onclick="qsPular()">Pular</button><button class="btn p grow" ${Q.sel?'':'disabled'} onclick="qsResp()">Responder</button></div>`}</div>`}
+function qsSel(L){const Q=S.qs;if(Q.ver)return;Q.sel=Q.sel===L?null:L;if(Q.risc[L])delete Q.risc[L];render()}
+function qsRisc(L){const Q=S.qs;if(Q.ver)return;if(Q.risc[L])delete Q.risc[L];else{Q.risc[L]=1;if(Q.sel===L)Q.sel=null}render()}
+function qsPular(){const Q=S.qs;Q.i++;Q.sel=null;Q.risc={};Q.dv=false;Q.ver=false;render();scrollTo(0,0)}
+function qsProx(){qsPular()}
+function qsSair(){S.qs=null;render()}
+async function qsResp(){const Q=S.qs,q=S.qb.byId[Q.ids[Q.i]];if(!Q.sel||Q.ver)return;
+  const ok=Q.sel===q.g,td=iso(T());Q.ver=true;Q.n++;if(ok)Q.ok++;
+  const o=qrDe(q.id)||{h:[]},h=[...(o.h||[]),{d:td,r:Q.sel,ok,dv:!!Q.dv}].slice(-6);
+  const rev=!ok?iso(T()+2):Q.dv?iso(T()+7):null;
+  const n={h,ok,dv:!!Q.dv,rev,n:(o.n||0)+1};S.qr=S.qr||{};S.qr[q.id]=n;render();
+  try{await S.db.collection('qresp').doc(q.id).set(n)}catch(e){toast('Não foi possível salvar a resposta')}}
+/* ciclo: questões do banco respondidas hoje para o assunto do bloco */
+function qbHoje(it){const td=iso(T());let q=0,ac=0;for(const x of qbDoIt(it)){const r=qrDe(x.id);if(!r||!r.h)continue;for(const a of r.h)if(a.d===td&&a.ok!=null){q++;if(a.ok)ac++}}return {q,ac}}
+
 /* ===== estudos de caso do bloco Discursiva (simulados/casos.json) ===== */
 async function dcLoad(){try{if(window.RC_PRIV){const j=await RC_PRIV('src/privado/casos.json');if(j){S.casos=j;bgRender()}return}const r=await fetch('simulados/casos.json',{cache:'no-store'});if(!r.ok)return;S.casos=await r.json();bgRender()}catch(e){}}
 function dcFind(b){const C=S.casos;if(!C||!C.casos)return null;const tema=b.tema||'';
