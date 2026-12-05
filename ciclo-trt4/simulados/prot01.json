@@ -1,0 +1,224 @@
+{
+ "id": "prot01",
+ "versao": 1,
+ "n": 0,
+ "rotulo": "Questões inéditas",
+ "titulo": "Protocolos para Atuação e Julgamento na Justiça do Trabalho",
+ "criado": "2026-12-05",
+ "banca": "Estilo FCC",
+ "duracao_min": 30,
+ "nota": "10 questões inéditas sobre os três protocolos do TST/CSJT (2024), sem estudo de caso.",
+ "textos": [],
+ "questoes": [
+  {
+   "n": 1,
+   "area": "G",
+   "mat": "Direitos Humanos",
+   "link": {
+    "cid": "DH-6",
+    "m": "Direitos Humanos",
+    "a": "Protocolos para Atuação e Julgamento na Justiça do Trabalho",
+    "s": "Todo o conteúdo do assunto"
+   },
+   "enun": "Sobre os Protocolos para Atuação e Julgamento na Justiça do Trabalho, lançados em agosto de 2024, é correto afirmar que",
+   "alts": [
+    "compreendem apenas dois protocolos, um de gênero e outro racial, elaborados pela Escola Nacional de Formação de Magistrados do Trabalho.",
+    "foram elaborados por grupo de trabalho instituído por ato conjunto do TST e do CSJT, inspirados no protocolo de gênero do CNJ, e são três protocolos.",
+    "destinam-se apenas a orientar os servidores no atendimento ao público, sem repercussão na condução do processo nem na decisão judicial.",
+    "foram aprovados por lei federal e vinculam o juiz quanto ao resultado do julgamento, afastando o princípio do livre convencimento motivado.",
+    "foram instituídos por resolução do CNJ para todo o Poder Judiciário e substituíram o Protocolo para Julgamento com Perspectiva de Gênero, de 2021."
+   ],
+   "gab": "B",
+   "com": "Os protocolos foram elaborados por grupo de trabalho instituído pelo Ato Conjunto TST.CSJT.GP nº 70, de 5/10/2023, e lançados em 19/8/2024. A inspiração foi o Protocolo para Julgamento com Perspectiva de Gênero do CNJ (2021), que continua em vigor e se tornou obrigatório pela Res. CNJ 492/2023. São três: (1) perspectiva antidiscriminatória, interseccional e inclusiva; (2) perspectiva da infância e da adolescência; (3) perspectiva de enfrentamento do trabalho escravo contemporâneo. O próprio protocolo diz que não se trata de subverter o livre convencimento motivado."
+  },
+  {
+   "n": 2,
+   "area": "G",
+   "mat": "Direitos Humanos",
+   "link": {
+    "cid": "DH-6",
+    "m": "Direitos Humanos",
+    "a": "Protocolos para Atuação e Julgamento na Justiça do Trabalho",
+    "s": "Todo o conteúdo do assunto"
+   },
+   "enun": "Segundo o Protocolo para Atuação e Julgamento com Perspectiva Antidiscriminatória, Interseccional e Inclusiva, a interseccionalidade",
+   "alts": [
+    "aplica-se exclusivamente aos casos de assédio sexual contra mulheres cisgênero, não alcançando as discriminações por raça, deficiência ou idade.",
+    "é um critério de cálculo da indenização por dano moral, que soma um valor fixo para cada categoria de discriminação comprovada nos autos.",
+    "impõe ao juiz que considere somente a forma de discriminação mais grave sofrida pela pessoa, desprezando as demais para evitar dupla valoração.",
+    "refere-se aos cruzamentos entre eixos de opressão, como sexismo, racismo, capacitismo e etarismo, que se combinam na experiência da pessoa.",
+    "exige que a vítima comprove pertencer a pelo menos três grupos vulneráveis para que o juiz adote a perspectiva prevista no protocolo."
+   ],
+   "gab": "D",
+   "com": "O protocolo define a interseccionalidade a partir dos \"cruzamentos e relações entre os eixos estruturais de opressão\" (sexismo, racismo, cisheteronormatividade, capacitismo e etarismo). O conceito, atribuído a Kimberlé Crenshaw (1989), é uma lente que combina as discriminações, e não uma soma ou hierarquia entre elas, e pede que se rompa com a ideia de \"vítima absoluta\"."
+  },
+  {
+   "n": 3,
+   "area": "G",
+   "mat": "Direitos Humanos",
+   "link": {
+    "cid": "DH-6",
+    "m": "Direitos Humanos",
+    "a": "Protocolos para Atuação e Julgamento na Justiça do Trabalho",
+    "s": "Todo o conteúdo do assunto"
+   },
+   "enun": "Considere as afirmações sobre o Protocolo para Atuação e Julgamento com Perspectiva Antidiscriminatória, Interseccional e Inclusiva:\nI. O método de \"contar até seis\" orienta o juiz a identificar vulnerabilidades ligadas a identidade de gênero, raça ou etnia, orientação sexual, classe social, deficiência e idade avançada.\nII. A perspectiva deve ser observada ao longo de todo o processo, e não apenas no momento da decisão final.\nIII. A aplicação do protocolo afasta o livre convencimento motivado, impondo decisão favorável ao integrante do grupo vulnerável.\nIV. A perspectiva é pertinente sempre que houver relações assimétricas de poder ou padrões estereotipados no caso.\nV. Por não ter força de lei, o protocolo não pode ser utilizado como fundamento auxiliar das decisões judiciais.\nEstá correto o que se afirma APENAS em",
+   "alts": [
+    "I, III e V.",
+    "III e V.",
+    "I, II e IV.",
+    "II, III e IV.",
+    "I e II."
+   ],
+   "gab": "C",
+   "com": "I, II e IV refletem o desenho do protocolo: o \"contar até seis\" é a ferramenta para identificar as vulnerabilidades relevantes, e a perspectiva se aplica onde houver relações assimétricas de poder ou estereótipos, durante todo o processo (audiência, instrução, valoração da prova e decisão). III está errada: o texto diz que \"não se trata de subverter o princípio do livre convencimento motivado\". V está errada: o protocolo é diretriz de atuação e de julgamento, apta a orientar e fundamentar as decisões, ao lado das normas internacionais e da Constituição que ele sistematiza."
+  },
+  {
+   "n": 4,
+   "area": "G",
+   "mat": "Direitos Humanos",
+   "link": {
+    "cid": "DH-6",
+    "m": "Direitos Humanos",
+    "a": "Protocolos para Atuação e Julgamento na Justiça do Trabalho",
+    "s": "Todo o conteúdo do assunto"
+   },
+   "enun": "Empregado negro é alvo frequente de \"piadas\" de colegas e da chefia que associam sua cor a características negativas. A empresa alega que se tratava de brincadeira, sem intenção de ofender. Segundo o Protocolo para Atuação e Julgamento com Perspectiva Antidiscriminatória, Interseccional e Inclusiva,",
+   "alts": [
+    "a conduta revela preconceito de origem, padrão predominante no Brasil, fundado na ascendência da pessoa e não em sua aparência física.",
+    "não há discriminação, porque a intenção era de humor, e a configuração do racismo depende de ânimo específico de ofender a vítima.",
+    "a conduta configura racismo institucional, que só se caracteriza quando há norma interna escrita da empresa que trate os empregados de forma desigual.",
+    "só haveria discriminação se a vítima tivesse reagido de imediato e registrado ocorrência policial, pois o silêncio indica consentimento com as piadas.",
+    "é racismo recreativo, manifestado de forma velada e em tom de humor para inferiorizar a pessoa negra; o tom jocoso não afasta a discriminação."
+   ],
+   "gab": "E",
+   "com": "O protocolo define o racismo recreativo como \"aquele manifestado de forma velada, em tom jocoso, com humor\", que coloca pessoas negras ou indígenas em posição inferior. O racismo institucional decorre do modo como as instituições funcionam na promoção de desigualdades (não exige norma escrita). O texto, com base em Oracy Nogueira, aponta o preconceito de MARCA (pela cor da pele, pela aparência) como o padrão brasileiro, e o de ORIGEM (pela ascendência) como o padrão dos EUA. O silêncio da vítima não é consentimento."
+  },
+  {
+   "n": 5,
+   "area": "G",
+   "mat": "Direitos Humanos",
+   "link": {
+    "cid": "DH-6",
+    "m": "Direitos Humanos",
+    "a": "Protocolos para Atuação e Julgamento na Justiça do Trabalho",
+    "s": "Todo o conteúdo do assunto"
+   },
+   "enun": "Joana relata que um colega do mesmo nível hierárquico faz, de forma reiterada, comentários de conotação sexual sobre seu corpo diante dos demais empregados, tornando o ambiente de trabalho hostil. Não houve ameaça de dispensa nem promessa de vantagem. À luz do Protocolo para Atuação e Julgamento com Perspectiva Antidiscriminatória, Interseccional e Inclusiva,",
+   "alts": [
+    "a conduta configura apenas assédio moral, pois o assédio sexual pressupõe contato físico entre o assediador e a vítima.",
+    "a palavra de Joana não tem valor probatório, devendo a prova ser feita exclusivamente por testemunhas presenciais dos comentários.",
+    "a conduta não configura assédio sexual, que exige sempre superioridade hierárquica do assediador e ameaça de perda do emprego ou de vantagem.",
+    "pode configurar assédio sexual por intimidação (ambiental), que dispensa hierarquia e se caracteriza por provocações sexuais inoportunas no trabalho.",
+    "a conduta só configura assédio se mantida por pelo menos seis meses, prazo mínimo para caracterizar a reiteração exigida pela Convenção 190 da OIT."
+   ],
+   "gab": "D",
+   "com": "O protocolo define assédio sexual como \"a conduta de conotação sexual, manifestada fisicamente, por palavras, gestos ou outros meios\", e distingue o assédio por chantagem (quid pro quo, ligado à hierarquia e a ameaças ou promessas) do assédio por intimidação ou ambiental, que \"configura-se através de provocações sexuais inoportunas no ambiente de trabalho\", sem exigir hierarquia. A exigência de superior hierárquico é do crime do art. 216-A do Código Penal, não do ilícito trabalhista. Não há prazo mínimo, e o protocolo orienta a valorizar a palavra da vítima, já que esses atos costumam ocorrer sem testemunhas."
+  },
+  {
+   "n": 6,
+   "area": "G",
+   "mat": "Direitos Humanos",
+   "link": {
+    "cid": "DH-6",
+    "m": "Direitos Humanos",
+    "a": "Protocolos para Atuação e Julgamento na Justiça do Trabalho",
+    "s": "Todo o conteúdo do assunto"
+   },
+   "enun": "Considere as afirmações sobre o trabalho infantil, conforme os conceitos adotados no Protocolo para Atuação e Julgamento com Perspectiva da Infância e da Adolescência e a legislação vigente:\nI. Considera-se trabalho infantil a atividade econômica ou de sobrevivência, remunerada ou não, realizada por pessoa com menos de 16 anos, ressalvada a condição de aprendiz a partir dos 14 anos.\nII. O trabalho não remunerado em atividade de sobrevivência da própria família não configura trabalho infantil.\nIII. As piores formas de trabalho infantil têm por base a Convenção 182 da OIT, regulamentada no Brasil pela Lista TIP (Decreto nº 6.481/2008).\nIV. O contrato de aprendizagem destina-se a pessoas de 14 a 24 anos e não pode durar mais de dois anos, salvo quando se tratar de aprendiz com deficiência.\nV. O trabalho doméstico em casa de terceiros é permitido a partir dos 16 anos, desde que não seja noturno.\nEstá correto o que se afirma APENAS em",
+   "alts": [
+    "I, III e IV.",
+    "I, II e III.",
+    "III e V.",
+    "I e IV.",
+    "II, IV e V."
+   ],
+   "gab": "A",
+   "com": "I: definição do glossário do protocolo (com base no III Plano Nacional de Prevenção e Erradicação do Trabalho Infantil); para menores de 18 anos, são proibidos ainda o trabalho noturno, perigoso, insalubre e as piores formas (CF, art. 7º, XXXIII). III: Convenção 182 da OIT e Decreto 6.481/2008 (Lista TIP). IV: CLT, art. 428, caput e § 3º. II está errada: a definição abrange o trabalho remunerado ou não, inclusive para sobrevivência. V está errada: o trabalho doméstico está na Lista TIP e é proibido a menores de 18 anos (também LC 150/2015, art. 1º, parágrafo único)."
+  },
+  {
+   "n": 7,
+   "area": "G",
+   "mat": "Direitos Humanos",
+   "link": {
+    "cid": "DH-6",
+    "m": "Direitos Humanos",
+    "a": "Protocolos para Atuação e Julgamento na Justiça do Trabalho",
+    "s": "Todo o conteúdo do assunto"
+   },
+   "enun": "Em ação que envolve acidente sofrido por adolescente de 15 anos que trabalhava sem registro, o juiz do trabalho precisa colher o relato da vítima. De acordo com o Protocolo para Atuação e Julgamento com Perspectiva da Infância e da Adolescência,",
+   "alts": [
+    "o adolescente não pode ser ouvido em juízo, cabendo apenas a seus pais relatar os fatos, por ser absolutamente incapaz para os atos da vida civil.",
+    "os princípios da Convenção sobre os Direitos da Criança não se aplicam ao processo do trabalho, por falta de previsão expressa na CLT.",
+    "o adolescente deve ser ouvido e ter sua opinião considerada, por meio de escuta protegida que evite a revitimização e respeite seu interesse superior.",
+    "as diretrizes do protocolo alcançam apenas adolescentes de 14 a 18 anos, excluindo a primeira infância, que é matéria reservada à Justiça comum.",
+    "o interesse superior do adolescente cede à celeridade processual, impondo sua oitiva em audiência comum e na presença do representante do empregador."
+   ],
+   "gab": "C",
+   "com": "O protocolo funda a atuação jurisdicional nos princípios do interesse superior, da igualdade e não discriminação, da participação e do direito à vida, à sobrevivência e ao desenvolvimento, e garante à criança e ao adolescente o direito \"de se expressar e ter suas opiniões consideradas\" nos processos que os afetem (Convenção sobre os Direitos da Criança, art. 12). A oitiva deve ser protegida, nos moldes da escuta especializada e do depoimento especial da Lei 13.431/2017, para evitar a revitimização. O protocolo dá atenção especial à primeira infância (até 6 anos), inclusive na proteção da maternidade e da paternidade."
+  },
+  {
+   "n": 8,
+   "area": "G",
+   "mat": "Direitos Humanos",
+   "link": {
+    "cid": "DH-6",
+    "m": "Direitos Humanos",
+    "a": "Protocolos para Atuação e Julgamento na Justiça do Trabalho",
+    "s": "Todo o conteúdo do assunto"
+   },
+   "enun": "Trabalhadores contratados para a colheita de café eram alojados em barracos sem água potável nem instalações sanitárias, recebiam alimentação insuficiente e não tinham equipamentos de proteção. Não havia vigilância armada nem retenção de documentos, e os trabalhadores podiam deixar a fazenda. Considerando o art. 149 do Código Penal, adotado como referência pelo Protocolo de Enfrentamento do Trabalho Escravo Contemporâneo,",
+   "alts": [
+    "a situação seria de trabalho escravo apenas se ocorresse no meio urbano, pois no meio rural as condições de alojamento são reguladas por norma própria.",
+    "o consentimento dos trabalhadores, que aceitaram as condições ao serem contratados, afasta a ilicitude das condições de alojamento e alimentação.",
+    "o pagamento regular de salário afasta a caracterização de trabalho escravo, que pressupõe trabalho gratuito em benefício do empregador.",
+    "não há trabalho escravo, pois a caracterização exige sempre o cerceamento da liberdade de ir e vir, por vigilância armada ou retenção de documentos.",
+    "a sujeição a condições degradantes basta para caracterizar trabalho em condição análoga à de escravo, mesmo sem restrição à liberdade de locomoção."
+   ],
+   "gab": "E",
+   "com": "O art. 149 do CP prevê modos alternativos de execução: trabalhos forçados, jornada exaustiva, condições degradantes de trabalho ou restrição da locomoção em razão de dívida. Qualquer um deles basta; a restrição da liberdade não é requisito. O salário e o consentimento não afastam a violação da dignidade. O protocolo trata do trabalho escravo rural e também do urbano (doméstico, indústria da moda, bares e restaurantes), em embarcações e com migrantes."
+  },
+  {
+   "n": 9,
+   "area": "G",
+   "mat": "Direitos Humanos",
+   "link": {
+    "cid": "DH-6",
+    "m": "Direitos Humanos",
+    "a": "Protocolos para Atuação e Julgamento na Justiça do Trabalho",
+    "s": "Todo o conteúdo do assunto"
+   },
+   "enun": "Considere as diretrizes do Protocolo para Atuação e Julgamento com Perspectiva de Enfrentamento do Trabalho Escravo Contemporâneo:\nI. Diante de relatos de trabalho forçado, jornada exaustiva, condições degradantes ou servidão por dívida, o juiz deve verificar fatores adicionais de vulnerabilidade, como migração, trabalho infantil ou falta de alfabetização.\nII. Se necessário, a vítima pode ser ouvida em sala separada da do agressor.\nIII. A dificuldade da vítima em produzir prova, por medo de represálias, impõe ao juiz exigir prova documental robusta, sob pena de improcedência.\nIV. Na colheita dos depoimentos, devem ser evitados estereótipos e perguntas que revitimizem a pessoa resgatada.\nV. O protocolo restringe-se ao trabalho escravo rural, já que as formas urbanas são tratadas no protocolo antidiscriminatório.\nEstá correto o que se afirma APENAS em",
+   "alts": [
+    "II, III e IV.",
+    "I, II e IV.",
+    "I e II.",
+    "IV e V.",
+    "I, III e V."
+   ],
+   "gab": "B",
+   "com": "I, II e IV estão entre as orientações do protocolo, que propõe empatia e sensibilidade na condução do processo, atenção às vulnerabilidades cruzadas e cuidado para não revitimizar. III está errada: o protocolo reconhece que as vítimas podem ter dificuldade de produzir prova, por medo de represálias ou falta de recursos, o que pede sensibilidade na valoração da prova, e não exigência de prova documental robusta. V está errada: o protocolo trata também do trabalho escravo urbano (doméstico, moda, bares e restaurantes), em embarcações e com migrantes."
+  },
+  {
+   "n": 10,
+   "area": "G",
+   "mat": "Direitos Humanos",
+   "link": {
+    "cid": "DH-6",
+    "m": "Direitos Humanos",
+    "a": "Protocolos para Atuação e Julgamento na Justiça do Trabalho",
+    "s": "Todo o conteúdo do assunto"
+   },
+   "enun": "Sobre o enfrentamento do trabalho escravo contemporâneo no Brasil, tema do protocolo da Justiça do Trabalho, é correto afirmar:",
+   "alts": [
+    "No caso Fazenda Brasil Verde, a Corte Interamericana condenou o Brasil por não prevenir nem punir adequadamente a escravidão contemporânea de trabalhadores.",
+    "A Comissão Interamericana de Direitos Humanos proferiu sentença condenatória contra o Brasil no caso Fazenda Brasil Verde, executável diretamente na Justiça do Trabalho.",
+    "As propriedades onde for localizada exploração de trabalho escravo podem ser expropriadas, mediante prévia e justa indenização em títulos da dívida agrária.",
+    "O Brasil não reconhece a jurisdição contenciosa da Corte Interamericana, motivo pelo qual o caso Fazenda Brasil Verde teve apenas recomendações.",
+    "A Convenção 29 da OIT trata da idade mínima para admissão ao emprego, e a Convenção 138 da OIT, da abolição do trabalho forçado."
+   ],
+   "gab": "A",
+   "com": "Na sentença de 2016 do caso Trabalhadores da Fazenda Brasil Verde vs. Brasil, a Corte IDH condenou o Estado por negligência na prevenção, investigação e punição do trabalho em condições análogas à escravidão; foi o primeiro caso da Corte sobre o tema. Quem profere sentença é a Corte, não a Comissão, e o Brasil reconhece sua jurisdição contenciosa desde 1998. O art. 243 da CF determina a expropriação SEM qualquer indenização das propriedades onde houver exploração de trabalho escravo. A Convenção 29 (e a 105) tratam do trabalho forçado; a 138, da idade mínima."
+  }
+ ]
+}
