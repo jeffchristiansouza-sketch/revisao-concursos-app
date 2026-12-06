@@ -90,7 +90,7 @@ nav button{font-size:10px;padding:6px 0}
 </style>
 <div class="wrap" id="app"><div class="empty">Carregando…</div></div>
 <nav id="nav"></nav><div id="ov"></div><div id="toast"></div>
-<script>window.RC_VER='05/12/2026 · 3e31e4d';window.RC_GH={owner:'jeffchristiansouza-sketch',repo:'revisao-concursos',branch:"dados",dir:"dados"};</script>
+<script>window.RC_VER='05/12/2026 · 771b643';window.RC_GH={owner:'jeffchristiansouza-sketch',repo:'revisao-concursos',branch:"dados",dir:"dados"};</script>
 <script>
 /* Revisão Concursos — versão fora do Claude.
    Substitui o armazenamento do Claude (claude.use('db') e claude.use('downloads')) por:
@@ -1417,7 +1417,7 @@ function qsHtml(){const Q=S.qs;if(Q.i>=Q.ids.length)return `<h1>Questões</h1><d
    <div class="card"><div class="row sp" style="align-items:flex-start"><div class="tag">${esc(A.m)} · ${esc(A.a)}</div><button class="btn s ${Q.dv?'p':''}" style="flex-shrink:0" onclick="S.qs.dv=!S.qs.dv;render()">Fiquei em dúvida</button></div>
    <div class="sub" style="margin-top:4px">${esc(q.f)}${q.h?' · '+esc(q.h):''}${r&&r.h?` · já feita${r.ok==null?' (marcada antes do app)':` ${r.h.length}x (${r.ok?'acertou':'errou'} da última)`}`:''}</div>
    <div class="sim-enun">${esc(q.e)}</div><div class="sim-alts">${alts}</div>
-   ${Q.ver?`<div class="sim-com"><b style="color:${Q.sel===q.g?'var(--ok)':'var(--alta)'}">${Q.sel===q.g?'Certa!':'Errada.'}</b> Gabarito: <b>${q.a.length===2?esc(q.a[QB_SL.indexOf(q.g)]||q.g):q.g}</b>${q.c?`<div style="margin-top:6px;white-space:pre-wrap">${esc(q.c)}</div>`:'<div class="sub" style="margin-top:6px">O material não traz comentário desta questão.</div>'}</div>
+   ${Q.ver?`<div class="sim-com"><b style="color:${Q.sel===q.g?'var(--ok)':'var(--alta)'}">${Q.sel===q.g?'Certa!':'Errada.'}</b> Gabarito: <b>${q.a.length===2?esc(q.a[QB_SL.indexOf(q.g)]||q.g):q.g}</b>${q.c?`<div style="margin-top:6px;white-space:pre-wrap">${esc(q.c)}</div>`:`<div class="sub" style="margin-top:6px">${q.o==='prova'?'Questão de prova oficial: só o gabarito definitivo (já com as alterações da FCC).':'O material não traz comentário desta questão.'}</div>`}</div>
      <div class="row" style="margin-top:12px"><button class="btn p grow" onclick="qsProx()">${Q.i+1<Q.ids.length?'Próxima →':'Terminar'}</button></div>`
    :`<div class="row" style="margin-top:12px"><button class="btn grow" onclick="qsPular()">Pular</button><button class="btn p grow" ${Q.sel?'':'disabled'} onclick="qsResp()">Responder</button></div>`}</div>`}
 function qsSel(L){const Q=S.qs;if(Q.ver)return;Q.sel=Q.sel===L?null:L;if(Q.risc[L])delete Q.risc[L];render()}
@@ -1577,7 +1577,10 @@ function vSim(){
   if(S.simRun){const t=S.tents.find(x=>x._id===S.simRun.tid),sim=t&&simById(t.sim);if(t&&sim)return t.fim?vSimRes(sim,t):vSimRun(sim,t);S.simRun=null}
   let h=`<h1>Simulados</h1><div class="sub">Inéditos no estilo FCC, montados para o TRT4 (AJAJ), e os simulados do Estratégia. O resultado entra nas suas sessões, por assunto.</div>`;
   if(!S.sims.length) return h+`<div class="msg">Nenhum simulado disponível ainda. Quando o Claude gravar um simulado, ele aparece aqui.</div>`;
-  for(const sim of S.sims.slice().sort((a,b)=>(a.ordem??a.n)-(b.ordem??b.n))){const gp=!simTemGab(sim);
+  // não feitos primeiro (em andamento antes); depois os feitos, do mais recente para o mais antigo
+  const simUlt=sim=>Math.max(0,...simTents(sim.id).filter(t=>t.fim).map(t=>+t.fim||0)),simAnd=sim=>simTents(sim.id).some(t=>!t.fim);
+  const ordS=S.sims.slice().sort((a,b)=>{const ua=simUlt(a),ub=simUlt(b);if(!ua!==!ub)return ua?1:-1;if(!ua)return (simAnd(b)-simAnd(a))||((a.ordem??a.n)-(b.ordem??b.n));return ub-ua});
+  for(const sim of ordS){const gp=!simTemGab(sim);
     const ts=simTents(sim.id),fin=ts.filter(t=>t.fim),and=ts.find(t=>!t.fim),last=fin[fin.length-1];
     const nG=sim.questoes.filter(q=>q.area==='G').length;
     let st='<span class="badge b-neu">não iniciado</span>',res='';
