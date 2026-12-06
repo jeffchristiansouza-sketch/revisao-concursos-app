@@ -90,7 +90,7 @@ nav button{font-size:10px;padding:6px 0}
 </style>
 <div class="wrap" id="app"><div class="empty">Carregando…</div></div>
 <nav id="nav"></nav><div id="ov"></div><div id="toast"></div>
-<script>window.RC_VER='05/12/2026 · 9621e94';window.RC_ED={pref:"rct4_",nome:"Ciclo TRT4"};</script>
+<script>window.RC_VER='05/12/2026 · 3e31e4d';window.RC_ED={pref:"rct4_",nome:"Ciclo TRT4"};</script>
 <script>
 /* Revisão Concursos — versão fora do Claude.
    Substitui o armazenamento do Claude (claude.use('db') e claude.use('downloads')) por:
@@ -1397,7 +1397,7 @@ function vQ(){if(S.qs)return qsHtml();
   h+=`<h2>Escolher questões</h2><div class="card"><label class="sub">Matéria</label>${sel('qfm',F.m,[['','Todas as matérias'],...mats.map(m=>[m,m])],"S.qF.m=this.value;S.qF.it='';render()")}
    ${F.m?`<label class="sub" style="margin-top:8px;display:block">Assunto</label>${sel('qfi',F.it,[['','Todos os assuntos'],...its.map(([k,x])=>[k,x.a+(x.s&&x.s!=='Todo o conteúdo do assunto'?' · '+x.s.slice(0,60):'')])],"S.qF.it=this.value;render()")}`:''}
    <label class="sub" style="margin-top:8px;display:block">Situação</label><div class="row" style="gap:6px;flex-wrap:wrap">${[['nf','Não feitas'],['er','Erradas'],['dv','Com dúvida'],['td','Todas']].map(([k,l])=>`<button class="btn s ${F.sit===k?'p':''}" onclick="S.qF.sit='${k}';render()">${l}</button>`).join('')}</div>
-   <label class="sub" style="margin-top:8px;display:block">Origem</label><div class="row" style="gap:6px;flex-wrap:wrap">${[['','Todas'],['passo','Passo Estratégico'],['prova','Provas anteriores'],['ined','Inéditas']].filter(([k])=>!k||all.some(q=>q.o===k)).map(([k,l])=>`<button class="btn s ${F.o===k?'p':''}" onclick="S.qF.o='${k}';render()">${l}</button>`).join('')}</div>
+   <label class="sub" style="margin-top:8px;display:block">Origem</label><div class="row" style="gap:6px;flex-wrap:wrap">${[['','Todas'],['passo','Passo Estratégico'],['curso','Cursos Estratégia'],['prova','Provas anteriores'],['ined','Inéditas']].filter(([k])=>!k||all.some(q=>q.o===k)).map(([k,l])=>`<button class="btn s ${F.o===k?'p':''}" onclick="S.qF.o='${k}';render()">${l}</button>`).join('')}</div>
    <div class="row sp" style="margin-top:12px"><b>${L.length} ${L.length===1?'questão':'questões'}</b><button class="btn p" ${L.length?'':'disabled'} onclick="qsIni(qbFiltra().map(q=>q.id))">Começar</button></div></div>`;
   /* resumo por matéria */
   h+=`<h2>Por matéria</h2><div class="card">`+mats.map(m=>{const Lm=all.filter(q=>qbAss(q).m===m),s=qbStats(Lm);return `<div class="hist row sp"><div class="grow"><b>${esc(m)}</b><div class="sub">${s.f} de ${s.n} feitas${s.fa?' · '+pc(s.ac/s.fa,0)+' de acerto na 1ª vez':''}</div></div><button class="btn s" onclick="S.qF={m:decodeURIComponent('${encodeURIComponent(m)}'),it:'',sit:'nf',o:''};render();scrollTo(0,0)">Ver</button></div>`}).join('')+`</div>`;
@@ -1417,7 +1417,7 @@ function qsHtml(){const Q=S.qs;if(Q.i>=Q.ids.length)return `<h1>Questões</h1><d
    <div class="card"><div class="row sp" style="align-items:flex-start"><div class="tag">${esc(A.m)} · ${esc(A.a)}</div><button class="btn s ${Q.dv?'p':''}" style="flex-shrink:0" onclick="S.qs.dv=!S.qs.dv;render()">Fiquei em dúvida</button></div>
    <div class="sub" style="margin-top:4px">${esc(q.f)}${q.h?' · '+esc(q.h):''}${r&&r.h?` · já feita${r.ok==null?' (marcada antes do app)':` ${r.h.length}x (${r.ok?'acertou':'errou'} da última)`}`:''}</div>
    <div class="sim-enun">${esc(q.e)}</div><div class="sim-alts">${alts}</div>
-   ${Q.ver?`<div class="sim-com"><b style="color:${Q.sel===q.g?'var(--ok)':'var(--alta)'}">${Q.sel===q.g?'Certa!':'Errada.'}</b> Gabarito: <b>${q.g}</b>${q.c?`<div style="margin-top:6px;white-space:pre-wrap">${esc(q.c)}</div>`:''}</div>
+   ${Q.ver?`<div class="sim-com"><b style="color:${Q.sel===q.g?'var(--ok)':'var(--alta)'}">${Q.sel===q.g?'Certa!':'Errada.'}</b> Gabarito: <b>${q.a.length===2?esc(q.a[QB_SL.indexOf(q.g)]||q.g):q.g}</b>${q.c?`<div style="margin-top:6px;white-space:pre-wrap">${esc(q.c)}</div>`:'<div class="sub" style="margin-top:6px">O material não traz comentário desta questão.</div>'}</div>
      <div class="row" style="margin-top:12px"><button class="btn p grow" onclick="qsProx()">${Q.i+1<Q.ids.length?'Próxima →':'Terminar'}</button></div>`
    :`<div class="row" style="margin-top:12px"><button class="btn grow" onclick="qsPular()">Pular</button><button class="btn p grow" ${Q.sel?'':'disabled'} onclick="qsResp()">Responder</button></div>`}</div>`}
 function qsSel(L){const Q=S.qs;if(Q.ver)return;Q.sel=Q.sel===L?null:L;if(Q.risc[L])delete Q.risc[L];render()}
