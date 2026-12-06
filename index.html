@@ -71,6 +71,7 @@ td{padding:9px 4px;border-top:1px solid var(--line);text-align:right}td:first-ch
 nav button{font-size:10px;padding:6px 0}
 .sim-bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:4;background:var(--bg);padding:8px 0 10px;margin-bottom:6px;border-bottom:1px solid var(--line)}
 .sim-timer{font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:20px}
+mark.hl{background:rgba(255,212,0,.55);color:inherit;border-radius:2px;padding:0 1px}.hlmode .sim-alt{-webkit-user-select:text;user-select:text}.hlmode [data-hl]{cursor:text}.btn.hlb svg{vertical-align:-3px;margin-right:4px}
 .sim-enun{white-space:pre-wrap;margin-top:8px;font-size:15.5px;line-height:1.5}
 .sim-alts{display:grid;gap:8px;margin-top:12px}
 .sim-alt{appearance:none;display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 12px;font:15px/1.4 'IBM Plex Sans',sans-serif;cursor:pointer}
@@ -90,7 +91,7 @@ nav button{font-size:10px;padding:6px 0}
 </style>
 <div class="wrap" id="app"><div class="empty">Carregando…</div></div>
 <nav id="nav"></nav><div id="ov"></div><div id="toast"></div>
-<script>window.RC_VER='05/12/2026 · 49a8355';window.RC_GH={owner:'jeffchristiansouza-sketch',repo:'revisao-concursos',branch:"dados",dir:"dados"};</script>
+<script>window.RC_VER='06/12/2026 · 25ff107';window.RC_GH={owner:'jeffchristiansouza-sketch',repo:'revisao-concursos',branch:"dados",dir:"dados"};</script>
 <script>
 /* Revisão Concursos — versão fora do Claude.
    Substitui o armazenamento do Claude (claude.use('db') e claude.use('downloads')) por:
@@ -166,7 +167,7 @@ nav button{font-size:10px;padding:6px 0}
      t = hora da última alteração; x = apagado. Na junção vence o t maior, documento a documento.
      O aparelho guarda uma cópia em localStorage e trabalha sempre nela; a rede só sincroniza. */
   var GH = window.RC_GH || { owner: '', repo: '', branch: 'dados', dir: 'dados' };
-  var BUCKETS = ['app', 'sessoes', 'ciclo', 'sim_tent', 'simulados', 'qfeito', 'flash', 'cartoes', 'qresp'];
+  var BUCKETS = ['app', 'sessoes', 'ciclo', 'sim_tent', 'simulados', 'qfeito', 'flash', 'cartoes', 'qresp', 'qprob'];
   var SLOW = { sim_tent: 90000 };           /* intervalo mínimo entre envios; o simulado grava a cada resposta */
   var MIN_GAP = 8000, DEBOUNCE = 1500, POLL = 90000, TOMB_DIAS = 90;
   var GKEY = 'rc_g1_', GMETA = 'rc_g1_meta';
@@ -644,6 +645,42 @@ function painel(model, sessions, cfg){
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* texto de questão: escapa e troca as marcas {{b}} {{i}} {{u}} (negrito, itálico, sublinhado do PDF) por tags */
+const fmtQ=t=>esc(t).replace(/\{\{(\/?)([biu])\}\}/g,'<$1$2>');
+const semMarca=t=>String(t||'').replace(/\{\{\/?[biu]\}\}/g,'');
+/* ---- marca-texto: marcações por questão, guardadas no aparelho (rc_hl) ---- */
+const ICO_HL='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg>';
+function hlLoad(){if(S.hl)return S.hl;try{S.hl=JSON.parse(localStorage.getItem('rc_hl')||'{}')}catch(e){S.hl={}}return S.hl}
+function hlSave(){try{localStorage.setItem('rc_hl',JSON.stringify(S.hl||{}))}catch(e){}}
+function hlTem(pref){const H=hlLoad();return Object.keys(H).some(k=>k.startsWith(pref)&&H[k].length)}
+function hlLimpa(pref){const H=hlLoad();Object.keys(H).forEach(k=>{if(k.startsWith(pref))delete H[k]});hlSave();render()}
+function hlBtn(pref){return `<button class="btn s hlb ${S.hlOn?'p':''}" onclick="S.hlOn=!S.hlOn;render()" title="Marca-texto: toque numa palavra ou arraste sobre um trecho; toque numa marcação para apagar">${ICO_HL}${S.hlOn?'Marcando':'Marca-texto'}</button>${S.hlOn&&hlTem(pref)?`<button class="btn s" onclick="hlLimpa('${pref}')">Limpar</button>`:''}`}
+function hlUne(L){L=L.filter(r=>r[1]>r[0]).sort((a,b)=>a[0]-b[0]);const o=[];for(const r of L){const u=o[o.length-1];if(u&&r[0]<=u[1])u[1]=Math.max(u[1],r[1]);else o.push([r[0],r[1]])}return o}
+function hlAplica(){const H=hlLoad(),app=$('#app');if(!app)return;app.classList.toggle('hlmode',!!S.hlOn);
+  app.querySelectorAll('[data-hl]').forEach(el=>{const L=H[el.dataset.hl];if(!L||!L.length)return;
+    const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),ns=[];let n,p=0;while(n=tw.nextNode()){ns.push([n,p,p+n.data.length]);p+=n.data.length}
+    for(const [node,a,b] of ns){const seg=L.filter(r=>r[0]<b&&r[1]>a);if(!seg.length)continue;
+      const f=document.createDocumentFragment();let cur=a;
+      for(const r of seg){const s0=Math.max(r[0],a),e0=Math.min(r[1],b);if(s0>cur)f.appendChild(document.createTextNode(node.data.slice(cur-a,s0-a)));
+        const m=document.createElement('mark');m.className='hl';m.textContent=node.data.slice(s0-a,e0-a);f.appendChild(m);cur=e0}
+      if(cur<b)f.appendChild(document.createTextNode(node.data.slice(cur-a)));node.parentNode.replaceChild(f,node)}})}
+function hlOff(el,node,off){const r=document.createRange();r.setStart(el,0);try{r.setEnd(node,off)}catch(e){return null}return r.toString().length}
+function hlEvento(ev){if(!S.hlOn)return;const s0=getSelection(),an=s0&&!s0.isCollapsed&&s0.anchorNode?(s0.anchorNode.nodeType===1?s0.anchorNode:s0.anchorNode.parentElement):null;
+  const el=(an&&an.closest&&an.closest('[data-hl]'))||(ev.target.closest&&ev.target.closest('[data-hl]'));if(!el)return;
+  setTimeout(()=>{const H=hlLoad(),k=el.dataset.hl,L=H[k]||[],sel=getSelection(),txt=el.textContent;let s=null,e=null;
+    if(sel&&!sel.isCollapsed&&sel.rangeCount&&(el.contains(sel.anchorNode)||el.contains(sel.focusNode))){const rg=sel.getRangeAt(0);
+      const pos=(n,o)=>el.contains(n)?hlOff(el,n,o):(el.compareDocumentPosition(n)&Node.DOCUMENT_POSITION_FOLLOWING?txt.length:0);
+      s=pos(rg.startContainer,rg.startOffset);e=pos(rg.endContainer,rg.endOffset)}
+    else{let node=null,off=0;
+      if(document.caretPositionFromPoint){const c=document.caretPositionFromPoint(ev.clientX,ev.clientY);if(c){node=c.offsetNode;off=c.offset}}
+      else if(document.caretRangeFromPoint){const c=document.caretRangeFromPoint(ev.clientX,ev.clientY);if(c){node=c.startContainer;off=c.startOffset}}
+      if(!node||!el.contains(node))return;const o=hlOff(el,node,off);if(o==null)return;
+      const dentro=L.findIndex(r=>o>=r[0]&&o<=r[1]&&r[1]>r[0]);
+      if(dentro>=0&&ev.target.closest('mark.hl')){L.splice(dentro,1);H[k]=L;hlSave();if(sel)sel.removeAllRanges();render();return}
+      const W=/[\p{L}\p{N}ºª°%§\-]/u;s=o;e=o;while(s>0&&W.test(txt[s-1]))s--;while(e<txt.length&&W.test(txt[e]))e++}
+    if(s==null||e==null||e<=s)return;if(s>e)[s,e]=[e,s];
+    const tudo=L.find(r=>s>=r[0]&&e<=r[1]);H[k]=tudo?L.filter(r=>r!==tudo):hlUne(L.concat([[s,e]]));hlSave();if(sel)sel.removeAllRanges();render()},10)}
+document.addEventListener('pointerup',hlEvento);
 const pc=(x,d=1)=>x==null?'—':(x*100).toFixed(d).replace('.',',')+'%';
 const fd=n=>{if(n==null)return '—';const s=iso(n).split('-');return s[2]+'/'+s[1]};
 const fdi=i=>{if(!i)return '—';const s=i.split('-');return s[2]+'/'+s[1]+'/'+s[0]};
@@ -709,6 +746,7 @@ function render(){
   const keepScroll=0;
   a.innerHTML=({hoje:vHoje,q:vQ,cic:vCic,sim:vSim,reg:vReg,pan:vPan,ass:vAss,mais:vMais})[S.tab]();
   if(S.tab==='reg')renderPv();
+  if(S.tab==='q'||S.tab==='sim')hlAplica();
   if(S.sel!=null) sheet();
   else if(S.cm) cicSheet();
   else if(S.cq) cicAskSheet();
@@ -1410,18 +1448,20 @@ function qsHtml(){const Q=S.qs;if(Q.i>=Q.ids.length)return `<h1>Questões</h1><d
   const q=S.qb.byId[Q.ids[Q.i]];if(!q){Q.i++;return qsHtml()}
   const A=qbAss(q),r=qrDe(q.id),rc=Q.risc;
   const alts=q.a.map((x,i)=>{const L=QB_SL[i];
-    if(Q.ver){const c=L===q.g?'gab':L===Q.sel?'err':'';return `<div class="sim-alt ro ${c}"><span class="sim-l">${L}</span><span>${esc(x)}</span></div>`}
-    return `<div class="sim-altw"><button class="sim-alt ${Q.sel===L?'on':''} ${rc[L]?'risc':''}" onclick="qsSel('${L}')"><span class="sim-l">${L}</span><span>${esc(x)}</span></button><button class="sim-tes ${rc[L]?'on':''}" aria-label="${rc[L]?'Desfazer corte':'Cortar a alternativa '+L}" onclick="qsRisc('${L}')">${ICO_TES}</button></div>`}).join('');
+    if(Q.ver){const c=L===q.g?'gab':L===Q.sel?'err':'';return `<div class="sim-alt ro ${c}"><span class="sim-l">${L}</span><span data-hl="q:${q.id}|a${i}">${fmtQ(x)}</span></div>`}
+    const tg=S.hlOn?'div':'button';
+    return `<div class="sim-altw"><${tg} class="sim-alt ${Q.sel===L?'on':''} ${rc[L]?'risc':''}" onclick="qsSel('${L}')"><span class="sim-l">${L}</span><span data-hl="q:${q.id}|a${i}">${fmtQ(x)}</span></${tg}><button class="sim-tes ${rc[L]?'on':''}" aria-label="${rc[L]?'Desfazer corte':'Cortar a alternativa '+L}" onclick="qsRisc('${L}')">${ICO_TES}</button></div>`}).join('');
   return `<div class="row sp"><h1 style="margin:0">Questões</h1><button class="btn s" onclick="qsSair()">Sair</button></div>
    <div class="sub" style="margin:4px 0 10px">${Q.i+1} de ${Q.ids.length}${Q.n?` · ${Q.ok}/${Q.n} certas`:''}</div>
-   <div class="card"><div class="row sp" style="align-items:flex-start"><div class="tag">${esc(A.m)} · ${esc(A.a)}</div><button class="btn s ${Q.dv?'p':''}" style="flex-shrink:0" onclick="S.qs.dv=!S.qs.dv;render()">Fiquei em dúvida</button></div>
+   <div class="card"><div class="row sp" style="align-items:flex-start"><div class="tag">${esc(A.m)} · ${esc(A.a)}</div><div class="row" style="gap:6px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end">${hlBtn('q:'+q.id+'|')}<button class="btn s ${Q.dv?'p':''}" onclick="S.qs.dv=!S.qs.dv;render()">Fiquei em dúvida</button></div></div>
    <div class="sub" style="margin-top:4px">${esc(q.f)}${q.h?' · '+esc(q.h):''}${r&&r.h?` · já feita${r.ok==null?' (marcada antes do app)':` ${r.h.length}x (${r.ok?'acertou':'errou'} da última)`}`:''}</div>
-   <div class="sim-enun">${esc(q.e)}</div><div class="sim-alts">${alts}</div>
-   ${Q.ver?`<div class="sim-com"><b style="color:${Q.sel===q.g?'var(--ok)':'var(--alta)'}">${Q.sel===q.g?'Certa!':'Errada.'}</b> Gabarito: <b>${q.a.length===2?esc(q.a[QB_SL.indexOf(q.g)]||q.g):q.g}</b>${q.c?`<div style="margin-top:6px;white-space:pre-wrap">${esc(q.c)}</div>`:`<div class="sub" style="margin-top:6px">${q.o==='prova'?'Questão de prova oficial: só o gabarito definitivo (já com as alterações da FCC).':'O material não traz comentário desta questão.'}</div>`}</div>
-     <div class="row" style="margin-top:12px"><button class="btn p grow" onclick="qsProx()">${Q.i+1<Q.ids.length?'Próxima →':'Terminar'}</button></div>`
+   <div class="sim-enun" data-hl="q:${q.id}|e">${fmtQ(q.e)}</div><div class="sim-alts">${alts}</div>
+   ${Q.ver?`<div class="sim-com"><b style="color:${Q.sel===q.g?'var(--ok)':'var(--alta)'}">${Q.sel===q.g?'Certa!':'Errada.'}</b> Gabarito: <b>${q.a.length===2?esc(q.a[QB_SL.indexOf(q.g)]||q.g):q.g}</b>${q.c?`<div style="margin-top:6px;white-space:pre-wrap">${fmtQ(q.c)}</div>`:`<div class="sub" style="margin-top:6px">${q.o==='prova'?'Questão de prova oficial: só o gabarito definitivo (já com as alterações da FCC).':'O material não traz comentário desta questão.'}</div>`}</div>
+     <div class="row" style="margin-top:12px"><button class="btn s" onclick="qsProb()">Texto com problema?</button><button class="btn p grow" onclick="qsProx()">${Q.i+1<Q.ids.length?'Próxima →':'Terminar'}</button></div>`
    :`<div class="row" style="margin-top:12px"><button class="btn grow" onclick="qsPular()">Pular</button><button class="btn p grow" ${Q.sel?'':'disabled'} onclick="qsResp()">Responder</button></div>`}</div>`}
-function qsSel(L){const Q=S.qs;if(Q.ver)return;Q.sel=Q.sel===L?null:L;if(Q.risc[L])delete Q.risc[L];render()}
+function qsSel(L){const Q=S.qs;if(Q.ver||S.hlOn)return;Q.sel=Q.sel===L?null:L;if(Q.risc[L])delete Q.risc[L];render()}
 function qsRisc(L){const Q=S.qs;if(Q.ver)return;if(Q.risc[L])delete Q.risc[L];else{Q.risc[L]=1;if(Q.sel===L)Q.sel=null}render()}
+async function qsProb(){const Q=S.qs,id=Q.ids[Q.i];try{await S.db.collection('qprob').doc(id.replace(/\//g,'_')).set({id,d:iso(T()),t:Date.now()});toast('Anotado: vou revisar o texto desta questão')}catch(e){toast('Não foi possível anotar agora')}}
 function qsPular(){const Q=S.qs;Q.i++;Q.sel=null;Q.risc={};Q.dv=false;Q.ver=false;render();scrollTo(0,0)}
 function qsProx(){qsPular()}
 function qsSair(){S.qs=null;render()}
@@ -1606,10 +1646,10 @@ function vSimRun(sim,t){const n=t.atual||1,q=sim.questoes.find(x=>x.n===n),tot=s
    <div class="bar" style="margin-top:6px"><i style="width:${nr/tot*100}%;background:var(--acc)"></i></div></div>`;
   if(n==='disc'){h+=simDiscHtml(sim,t,false)}
   else{const tx=q.texto&&sim.textos?sim.textos.find(x=>x.id===q.texto):null;
-   h+=`<div class="card"><div class="row sp"><div class="tag">Questão ${q.n} · ${q.area==='G'?'Conhecimentos Gerais':'Conhecimentos Específicos'} · ${esc(q.mat)}</div><button class="btn s ${t.marc&&t.marc[q.n]?'p':''}" onclick="simMarc(${q.n})">${t.marc&&t.marc[q.n]?'Em dúvida ✓':'Fiquei em dúvida'}</button></div>
-    ${tx?`<details class="sim-tx" ${S.simTx?'open':''} ontoggle="S.simTx=this.open"><summary>Texto: ${esc(tx.titulo)}</summary><div class="sim-corpo">${esc(tx.corpo)}</div></details>`:''}
-    <div class="sim-enun">${esc(q.enun)}</div>
-    <div class="sim-alts">${q.alts.map((a,i)=>{const rc=((t.risc||{})[q.n]||[]).includes(SL[i]);return `<div class="sim-altw"><button class="sim-alt ${t.resp[q.n]===SL[i]?'on':''} ${rc?'risc':''}" onclick="simResp(${q.n},'${SL[i]}')"><span class="sim-l">${SL[i]}</span><span>${esc(a)}</span></button><button class="sim-tes ${rc?'on':''}" aria-label="${rc?'Desfazer corte da alternativa '+SL[i]:'Cortar a alternativa '+SL[i]}" title="${rc?'Desfazer corte':'Cortar alternativa'}" onclick="simRisc(${q.n},'${SL[i]}')">${ICO_TES}</button></div>`}).join('')}</div><div class="sub" style="margin-top:8px">Toque na alternativa para marcar a resposta. Use a tesoura ao lado para cortar a que você considera errada (toque de novo para desfazer).</div></div>`}
+   h+=`<div class="card"><div class="row sp"><div class="tag">Questão ${q.n} · ${q.area==='G'?'Conhecimentos Gerais':'Conhecimentos Específicos'} · ${esc(q.mat)}</div><div class="row" style="gap:6px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end">${hlBtn('s:'+sim.id+':'+q.n+'|')}<button class="btn s ${t.marc&&t.marc[q.n]?'p':''}" onclick="simMarc(${q.n})">${t.marc&&t.marc[q.n]?'Em dúvida ✓':'Fiquei em dúvida'}</button></div></div>
+    ${tx?`<details class="sim-tx" ${S.simTx?'open':''} ontoggle="S.simTx=this.open"><summary>Texto: ${esc(tx.titulo)}</summary><div class="sim-corpo" data-hl="s:${sim.id}:tx${tx.id}|c">${fmtQ(tx.corpo)}</div></details>`:''}
+    <div class="sim-enun" data-hl="s:${sim.id}:${q.n}|e">${fmtQ(q.enun)}</div>
+    <div class="sim-alts">${q.alts.map((a,i)=>{const rc=((t.risc||{})[q.n]||[]).includes(SL[i]),tg=S.hlOn?'div':'button';return `<div class="sim-altw"><${tg} class="sim-alt ${t.resp[q.n]===SL[i]?'on':''} ${rc?'risc':''}" onclick="simResp(${q.n},'${SL[i]}')"><span class="sim-l">${SL[i]}</span><span data-hl="s:${sim.id}:${q.n}|a${i}">${fmtQ(a)}</span></${tg}><button class="sim-tes ${rc?'on':''}" aria-label="${rc?'Desfazer corte da alternativa '+SL[i]:'Cortar a alternativa '+SL[i]}" title="${rc?'Desfazer corte':'Cortar alternativa'}" onclick="simRisc(${q.n},'${SL[i]}')">${ICO_TES}</button></div>`}).join('')}</div><div class="sub" style="margin-top:8px">${S.hlOn?'Marca-texto ligado: toque numa palavra ou arraste sobre um trecho para destacar; toque numa marcação para apagar. Desligue para voltar a marcar a resposta.':'Toque na alternativa para marcar a resposta. Use a tesoura ao lado para cortar a que você considera errada (toque de novo para desfazer).'}</div></div>`}
   h+=`<div class="row" style="gap:8px;margin:10px 0"><button class="btn grow" onclick="simGo(-1)" ${n===1?'disabled':''}>← Anterior</button><button class="btn grow" onclick="simGo(1)">${n==='disc'?'Fim':n===tot?(sim.disc?'Estudo de caso →':'Fim'):'Próxima →'}</button></div>`;
   h+=`<div class="sim-grid">`+sim.questoes.map(x=>`<button class="sim-n ${t.resp[x.n]?'ok':''} ${t.marc&&t.marc[x.n]?'mk':''} ${x.n===n?'cur':''}" onclick="simGoTo(${x.n})">${x.n}</button>`).join('')+(sim.disc?`<button class="sim-n ${n==='disc'?'cur':''}" style="grid-column:span 2" onclick="simGoTo('disc')">Caso</button>`:'')+`</div>
    <div class="sub" style="margin-top:6px">Azul: respondida · borda laranja: fiquei em dúvida (o comentário aparece na correção, mesmo se acertar)</div>
@@ -1622,7 +1662,7 @@ const ICO_TES='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" strok
 function simRisc(n,l){const [t]=simCur();const R={...(t.risc||{})},a=new Set(R[n]||[]);
   if(a.has(l))a.delete(l);else{a.add(l);if(t.resp[n]===l){t.resp={...t.resp};delete t.resp[n]}}
   if(a.size)R[n]=[...a];else delete R[n];t.risc=R;S.simArm=false;render();simSave()}
-function simResp(n,l){const [t0]=simCur();if(((t0.risc||{})[n]||[]).includes(l)){const R={...t0.risc};R[n]=R[n].filter(x=>x!==l);if(!R[n].length)delete R[n];t0.risc=R}
+function simResp(n,l){if(S.hlOn)return;const [t0]=simCur();if(((t0.risc||{})[n]||[]).includes(l)){const R={...t0.risc};R[n]=R[n].filter(x=>x!==l);if(!R[n].length)delete R[n];t0.risc=R}
 const [t]=simCur();t.resp={...t.resp};if(t.resp[n]===l)delete t.resp[n];else t.resp[n]=l;S.simArm=false;render();simSave()}
 function simMarc(n){const [t]=simCur();t.marc={...(t.marc||{})};if(t.marc[n])delete t.marc[n];else t.marc[n]=1;render();simSave()}
 function simGoTo(n){const [t]=simCur();t.atual=n;S.simArm=false;render();scrollTo(0,0);simSave()}
@@ -1680,7 +1720,7 @@ function vSimRes(sim,t){if(!simTemGab(sim)){if(!simTemPre(sim))return vSimPend(s
   if(!qs.length) h+=`<div class="empty">${f==='erradas'?'Nenhum erro. Gabaritou!':f==='marcadas'?'Você não marcou nenhuma dúvida.':'Nada aqui.'}</div>`;
   for(const q of qs){const a=t.resp[q.n],ok=a===q.gab;
     h+=`<div class="card"><div class="row sp"><div class="tag">Questão ${q.n} · ${esc(q.mat)}</div><span>${t.marc&&t.marc[q.n]?'<span class="badge b-media">dúvida</span> ':''}<span class="badge ${ok?'b-ok':a?'b-alta':'b-neu'}">${ok?'acertou':a?'errou':'em branco'}</span></span></div>
-     <div class="sim-enun">${esc(q.enun)}</div><div class="sim-alts">${q.alts.map((x,i)=>{const L=SL[i];const c=L===q.gab?'gab':L===a?'err':'';return `<div class="sim-alt ro ${c}"><span class="sim-l">${L}</span><span>${esc(x)}</span></div>`}).join('')}</div>
+     <div class="sim-enun" data-hl="s:${sim.id}:${q.n}|e">${fmtQ(q.enun)}</div><div class="sim-alts">${q.alts.map((x,i)=>{const L=SL[i];const c=L===q.gab?'gab':L===a?'err':'';return `<div class="sim-alt ro ${c}"><span class="sim-l">${L}</span><span data-hl="s:${sim.id}:${q.n}|a${i}">${fmtQ(x)}</span></div>`}).join('')}</div>
      <div class="sim-com"><b>Gabarito ${sim._pre?'preliminar ':''}${q.gab}.</b> ${esc(q.com||'')}</div>
      <div class="sub" style="margin-top:6px">Assunto no app: ${esc(simLinkName(q.link))}${q.conferir?' · <span class="badge b-media">confira no texto oficial</span>':''}</div>
      <div style="margin-top:10px"><button class="btn s" onclick="simFc(${q.n})">${S.simFcN===q.n?'Fechar flashcard':'Criar flashcard'}</button></div>
