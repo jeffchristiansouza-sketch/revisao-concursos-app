@@ -91,7 +91,7 @@ mark.hl{background:rgba(255,212,0,.55);color:inherit;border-radius:2px;padding:0
 </style>
 <div class="wrap" id="app"><div class="empty">Carregando…</div></div>
 <nav id="nav"></nav><div id="ov"></div><div id="toast"></div>
-<script>window.RC_VER='06/12/2026 · 25ff107';window.RC_ED={pref:"rct4_",nome:"Ciclo TRT4"};</script>
+<script>window.RC_VER='07/12/2026 · a46fc25';window.RC_ED={pref:"rct4_",nome:"Ciclo TRT4"};</script>
 <script>
 /* Revisão Concursos — versão fora do Claude.
    Substitui o armazenamento do Claude (claude.use('db') e claude.use('downloads')) por:
@@ -1272,9 +1272,10 @@ function vCic(){
   h+=`<h2>Próximo bloco</h2><div class="card cic-next"><div class="row sp"><div class="tag">${esc(b.nome)}</div><span class="badge b-neu">${b.peso?'~3h':'~1h'}</span></div>
    ${cicItemHtml(b,rm)}<div class="cic-modo">${esc(b.modo)}</div>${b.sg&&b.sg.it&&!b.manut?cicFontesHtml(b.k,b.sg.it):''}${b.k==='DISC'?dcBtnHtml(b):''}
    <div class="row" style="margin-top:12px;flex-wrap:wrap"><button class="btn p" onclick="cicOpen(0)">Concluir bloco</button>${b.sg&&!b.sg.simp?`<button class="btn s" onclick="cicTrocar('${b.k}')">Outro assunto</button>`:''}<button class="btn s" onclick="cicAdiar()">Adiar</button></div></div>`;
-  if(b.k==='DISC'&&S.dcOpen)h+=dcHtml(b);
+  if(b.k==='DISC'&&S.dcOpen&&!S.dcAd)h+=dcHtml(b);
   const ad=S.cic.filter(x=>x.st==='adiado').sort((a,b)=>a.t-b.t);
-  if(ad.length){h+=`<h2>Adiados (${ad.length})</h2>`+ad.map(x=>`<div class="card row sp"><div class="grow"><div class="tag">${esc(S.ciclo.nomes[x.k]||x.k)}</div><b>${esc(x.lbl||'')}</b><div class="sub">adiado em ${fdi(x.d)}</div></div><div class="row" style="gap:6px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end">${x.f===cicFase(T()).n?`<button class="btn s" onclick="cicVoltar('${x._id}')">Voltar ao ciclo</button>`:''}<button class="btn s p" onclick="cicOpenAd('${x._id}')">Fazer</button></div></div>`).join('')}
+  if(ad.length){h+=`<h2>Adiados (${ad.length})</h2>`+ad.map(x=>`<div class="card row sp"><div class="grow"><div class="tag">${esc(S.ciclo.nomes[x.k]||x.k)}</div><b>${esc(x.lbl||'')}</b><div class="sub">adiado em ${fdi(x.d)}</div></div><div class="row" style="gap:6px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end">${x.f===cicFase(T()).n?`<button class="btn s" onclick="cicVoltar('${x._id}')">Voltar ao ciclo</button>`:''}${x.k==='DISC'&&dcFind({k:'DISC',tema:x.lbl})?`<button class="btn s" onclick="dcToggleAd('${x._id}')">${S.dcAd===x._id?'Fechar estudo de caso':'Estudo de caso'}</button>`:''}<button class="btn s p" onclick="cicOpenAd('${x._id}')">Fazer</button></div></div>`).join('')}
+  {const a=S.dcAd&&ad.find(x=>x._id===S.dcAd);if(a&&a.k==='DISC')h+=dcHtml({k:'DISC',tema:a.lbl})}
   h+=`<h2>Em seguida</h2><div class="card">`+U.out.slice(1).map(x=>{let l=x.tema||(x.sg?(x.sg.simp?x.sg.lbl:x.sg.it.a):'')||x.modo;return `<div class="hist row sp"><div class="grow"><b>${esc(x.nome)}</b><div class="sub">${esc(l)}</div></div></div>`}).join('')+`</div>`;
   h+=`<h2>Volta atual</h2><div class="cic-seq">`+f.seq.map((k,i)=>`<span class="cic-chip ${cicConsumed(f).has(U.pos-inV+i)?'ok':i===inV?'cur':''}" title="${esc(S.ciclo.nomes[k]||k)}">${esc(CIC_ABBR[k]||k)}</span>`).join('')+`</div>
    <div class="sub" style="margin-top:6px">${esc(f.txt)}</div>`;
@@ -1484,8 +1485,9 @@ function dcState(key){if(!S.dcG){try{S.dcG=JSON.parse(localStorage.getItem('rc_d
 function dcSave(){try{localStorage.setItem('rc_dc',JSON.stringify(S.dcG||{}))}catch(e){}}
 function dcBtnHtml(b){const f=dcFind(b);if(!f){if(/^Tema livre/i.test(b.tema||''))return `<div class="sub" style="margin-top:8px">Ainda não há estudo de caso com nota registrada para refazer.</div>`;return S.casos?'':`<div class="sub" style="margin-top:8px">Carregando o estudo de caso…</div>`}
   return `<div class="sub" style="margin-top:8px">${f.refazer?`Refazer o caso com a pior nota (${nf(f.refazer.nota,1)} em ${fdi(f.refazer.d)}): <b>${esc(f.c.titulo)}</b>`:`Estudo de caso pronto: <b>${esc(f.c.titulo)}</b>`}</div>
-   <div style="margin-top:8px"><button class="btn s" onclick="dcToggle()">${S.dcOpen?'Fechar estudo de caso':'Abrir estudo de caso'}</button></div>`}
-function dcToggle(){S.dcOpen=!S.dcOpen;render();if(S.dcOpen)setTimeout(()=>{const e=$('#dc-caso');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},50)}
+   <div style="margin-top:8px"><button class="btn s" onclick="dcToggle()">${S.dcOpen&&!S.dcAd?'Fechar estudo de caso':'Abrir estudo de caso'}</button></div>`}
+function dcToggleAd(id){S.dcAd=S.dcAd===id?null:id;S.dcOpen=false;render();if(S.dcAd)setTimeout(()=>{const e=$('#dc-caso');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},50)}
+function dcToggle(){if(S.dcAd){S.dcAd=null;S.dcOpen=true}else S.dcOpen=!S.dcOpen;render();if(S.dcOpen)setTimeout(()=>{const e=$('#dc-caso');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},50)}
 function dcHtml(b){const f=dcFind(b);if(!f)return '';const C=S.casos,d=f.c,G=dcState(f.key),LN=d.linhas||30,fx=x=>nf(x,1);
   let h=`<h2 id="dc-caso">Estudo de caso</h2><div class="card"><div class="ttl">${esc(d.titulo)}</div><div class="sim-enun">${esc(d.enun)}</div>
    <div class="sub" style="margin-top:8px">Escreva no papel, entre 20 e ${LN} linhas, em até 40 minutos. Depois abra a correção e use 20 minutos para conferir com a grade.</div>
@@ -1507,7 +1509,7 @@ function dcHtml(b){const f=dcFind(b);if(!f)return '';const C=S.casos,d=f.c,G=dcS
    <div class="row" style="margin-top:12px;flex-wrap:wrap"><button class="btn p" onclick="dcConcluir()">Concluir bloco com esta nota</button><button class="btn s" onclick="dcRecomecar()">Recomeçar a correção</button></div></div>`;
   setTimeout(()=>dcCalc(true),0);
   return h}
-function dcCur(){const U=cicUpcoming(1),b=U.out[0];return b&&b.k==='DISC'?dcFind(b):null}
+function dcCur(){const a=S.dcAd&&S.cic.find(x=>x._id===S.dcAd&&x.st==='adiado');if(a)return dcFind({k:'DISC',tema:a.lbl});const U=cicUpcoming(1),b=U.out[0];return b&&b.k==='DISC'?dcFind(b):null}
 function dcCorr(){const f=dcCur();if(!f)return;dcState(f.key).corr=true;dcSave();render();setTimeout(()=>{const e=$('#dc-grade');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},50)}
 function dcRecomecar(){const f=dcCur();if(!f)return;S.dcG[f.key]={c:[],n:{},corr:true};dcSave();render()}
 function dcCalc(inicial){const box=$('#dc-grade');if(!box)return;const f=dcCur();if(!f)return;const G=dcState(f.key);
@@ -1517,7 +1519,7 @@ function dcCalc(inicial){const box=$('#dc-grade');if(!box)return;const f=dcCur()
   const nota=Math.max(0,Math.min(10,Math.round((cont+ex+de)*10)/10));G.nota=nota;if(!inicial)dcSave();
   const gt=$('#dc-gt');if(gt)gt.innerHTML=`Conteúdo <b>${nf(cont,1)}</b>/8 · Estrutura e expressão <b>${nf(ex,1)}</b>/2${de?` · Descontos <b style="color:var(--alta)">${nf(de,1)}</b>`:''} · <b style="font-size:17px;color:${nota>=6?'var(--ok)':'var(--alta)'}">Nota ${nf(nota,1)}</b> ${nota>=6?'(habilitaria)':'(abaixo do mínimo de 6,0)'}`}
 function dcConcluir(){const f=dcCur();if(!f)return;const G=dcState(f.key);dcCalc();const nota=G.nota||0;
-  cicOpen(0);setTimeout(()=>{const n=$('#cm-nota');if(n)n.value=String(nota).replace('.',',');const t=$('#cm-tema');if(t&&f.refazer)t.value=f.c.tema},30)}
+  if(S.dcAd&&S.cic.some(x=>x._id===S.dcAd&&x.st==='adiado'))cicOpenAd(S.dcAd);else cicOpen(0);setTimeout(()=>{const n=$('#cm-nota');if(n)n.value=String(nota).replace('.',',');const t=$('#cm-tema');if(t&&f.refazer)t.value=f.c.tema},30)}
 function cicSheet(){
   const {b,snap}=S.cm, rm=cicRowMap(); let body='';
   if(b.k==='DISC'){
