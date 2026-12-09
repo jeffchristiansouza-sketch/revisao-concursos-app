@@ -86,12 +86,21 @@ mark.hl{background:rgba(255,212,0,.55);color:inherit;border-radius:2px;padding:0
 .sim-tx{margin-top:10px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg)}
 .sim-tx summary{cursor:pointer;font-weight:600}.sim-corpo{white-space:pre-wrap;margin-top:8px;line-height:1.55}
 .cic-passos{margin:6px 0 4px;padding-left:20px}.cic-passos li{margin:6px 0;line-height:1.45}
+.com p{margin:0 0 8px}.com p:last-child{margin-bottom:0}
+.com-lei{font-size:13px;color:var(--mut);border-left:3px solid var(--line);padding:2px 0 2px 10px;margin:2px 0 10px;line-height:1.45}
+.com-alt{border-left:4px solid var(--line);background:var(--card);border-radius:8px;padding:9px 11px;margin:10px 0}
+.com-alt.ok{border-left-color:var(--ok)}.com-alt.bad{border-left-color:var(--alta)}
+.com-h{display:flex;align-items:center;gap:8px;margin-bottom:5px;font-size:13px}
+.com-k{display:inline-flex;min-width:24px;height:24px;border-radius:12px;align-items:center;justify-content:center;font-weight:700;background:var(--soft);padding:0 6px}
+.com-alt.ok .com-k{background:var(--ok);color:#fff}.com-alt.bad .com-k{background:var(--alta);color:#fff}
+.com-alt.ok .com-h b{color:var(--ok)}.com-alt.bad .com-h b{color:var(--alta)}
+.com-g{margin-left:auto;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--acc)}
 .sim-com{background:var(--soft);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:14px;line-height:1.5}
 .btn[disabled]{opacity:.45}
 </style>
 <div class="wrap" id="app"><div class="empty">Carregando…</div></div>
 <nav id="nav"></nav><div id="ov"></div><div id="toast"></div>
-<script>window.RC_VER='07/12/2026 · a46fc25';window.RC_GH={owner:'jeffchristiansouza-sketch',repo:'revisao-concursos',branch:"dados",dir:"dados"};</script>
+<script>window.RC_VER='09/12/2026 · 085cebb';window.RC_GH={owner:'jeffchristiansouza-sketch',repo:'revisao-concursos',branch:"dados",dir:"dados"};</script>
 <script>
 /* Revisão Concursos — versão fora do Claude.
    Substitui o armazenamento do Claude (claude.use('db') e claude.use('downloads')) por:
@@ -647,6 +656,51 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 /* texto de questão: escapa e troca as marcas {{b}} {{i}} {{u}} (negrito, itálico, sublinhado do PDF) por tags */
 const fmtQ=t=>esc(t).replace(/\{\{(\/?)([biu])\}\}/g,'<$1$2>');
+/* comentário da questão: separa a explicação de cada alternativa em blocos e destaca a lei citada */
+const COM_GAB=/^\s*(?:gabarito(?:\s+oficial)?(?:\s+da\s+questão)?\s*:?\s*(?:letra\s*|alternativa\s*)?[“"'(]?(?:[a-e]|certo|errado|correta|incorreta|c|e)[”"')]?\s*\.?|(?:a\s+)?(?:alternativa|resposta|opção|assertiva)\s+(?:correta|a\s+ser\s+assinalada)\s+é\s+a\s+(?:letra\s*)?[“"'(]?[a-e][”"')]?\s*\.?|o\s+gabarito\s+(?:da\s+questão\s+)?é\s+(?:a\s+)?(?:letra|alternativa)\s*[“"'(]?[a-e][”"')]?\s*\.?|(?:portanto|logo|assim),?\s+(?:o\s+)?gabarito\s+(?:é\s+)?(?:a\s+)?(?:letra\s*)?[“"'(]?[a-e][”"')]?\s*\.?)\s*$/i;
+const COM_ST=/^\W{0,6}(?:(?:está|é|esta|foi)\s+)?(?:(in)corret[ao]s?|(errad)[ao]s?|(fals)[ao]s?|(corret)[ao]s?|(cert)[ao]s?|(verdadeir)[ao]s?)\b/i;
+const COM_LEI=/^\s*(?:art\.?\s*\d|§|parágrafo único|[IVXL]{1,6}\s*[-–—]\s|\(\.\.\.\)|súmula\s+n?º?\s*\d+\s*[-–—])/i;
+function comBlocos(t){
+  // 1) marcadores por palavra: "A alternativa B está…", "Letra C –", "Comentário sobre a alternativa D", "Item II"
+  const W=/(^|\n|[.;:!?)]\s+|\s)((?:comentário\s+sobre\s+a\s+)?(?:a\s+)?(?:alternativa|letra|assertiva|opção|itens|item|afirmativas|afirmativa|afirmação)\s*[“"(]?([A-E]|[a-e](?=[”")])|(?:I{1,3}|IV|V)(?:\s*(?:,|e)\s*(?:I{1,3}|IV|V)\b)*)\b[”")]?)(?=\s*(?:[-–—:,.)]|está|é\s|esta\s|foi\s|corret|incorret|errad|cert|fals|verdadeir))/gi;
+  // 2) "A) Correta." / "(B) Errado" / "II – Incorreta"
+  const L=/(^|\n|[.;:!?]\s+)(\(?([A-E]|I{1,3}|IV|V)\)\s*(?:[-–—:.]\s*)?)(?=(?:está\s+)?(?:corret|incorret|errad|cert[ao]|verdadeir|fals))/gi;
+  // 3) a lista das alternativas repetida no comentário: "a) …" no início da linha
+  const R=/(^|\n)(\(?([a-e])\)\s+)(?=\S)/g;
+  const achar=(re,min)=>{const out=[];let m;re.lastIndex=0;while((m=re.exec(t))){const L_=m[3];
+      if(re===W&&/^[a-e]$/.test(L_)&&!/[“"(]\s*[a-e]\s*[”")]/.test(m[2]))continue; if(/^[iv]+(\s|$)/.test(L_))continue;
+      if(/(?:\bé|seria|resposta|gabarito|portanto|logo|assim)\W*(?:a\s+|o\s+)?$/i.test(t.slice(Math.max(0,m.index+m[1].length-30),m.index+m[1].length)))continue;out.push({i:m.index+m[1].length,k:L_.toUpperCase()})}
+    const rom=out.filter(y=>!/^[A-E]$/.test(y.k)),let_=out.filter(y=>/^[A-E]$/.test(y.k)),n=a=>new Set(a.map(y=>y.k)).size;
+    const esc_=n(rom)>=2&&n(rom)>=n(let_)?rom:let_;return n(esc_)>=min?esc_:null};
+  const ms=achar(W,2)||achar(L,2)||(()=>{const x=achar(R,4);return x&&x[0].k==='A'?x:null})();
+  if(!ms)return null;
+  // um bloco por letra (a primeira vez que ela aparece); o texto vai até o próximo marcador de outra letra
+  const ord=k=>'ABCDE'.includes(k)?'ABCDE'.indexOf(k):['I','II','III','IV','V'].indexOf(k.split(/\s*(?:,|E)\s*/)[0])+10;
+  const bl=[];for(const m of ms){if(bl.some(b=>b.k===m.k))continue;bl.push(m)}
+  if(bl.length<2)return null;
+  const intro=t.slice(0,bl[0].i);
+  return {intro,blocos:bl.map((b,j)=>({k:b.k,txt:t.slice(b.i,j+1<bl.length?bl[j+1].i:t.length)})).sort((a,b)=>ord(a.k)-ord(b.k))};
+}
+function comPar(t){ // parágrafos, com a lei citada em destaque discreto
+  t=t.replace(/([.:;]) +(?=(?:Art\. ?\d+[º°]?(?:-[A-Z])?[.,]? [A-ZÀ-Ú§]|§ ?\d+º|Parágrafo único\.))/g,'$1\n').replace(/; +(?=[a-z]\) )/g,';\n');
+  const ls=t.split('\n').map(x=>x.trim()).filter(x=>x&&!COM_GAB.test(semMarca(x)));
+  let h='',lei=[];const fl=()=>{if(lei.length){h+=`<div class="com-lei">${lei.map(fmtQ).join('<br>')}</div>`;lei=[]}};
+  ls.forEach(l=>{if(COM_LEI.test(semMarca(l))||(lei.length&&/^[a-z]\)\s/.test(l)))lei.push(l);else{fl();h+=`<p>${fmtQ(l)}</p>`}});fl();return h;
+}
+function fmtCom(c,q){
+  if(!c)return '';
+  const t=c.replace(/\r/g,'').trim(),B=q.a&&q.a.length>2?comBlocos(t):null;
+  if(!B)return `<div class="com">${comPar(t)}</div>`;
+  let h=`<div class="com">${comPar(B.intro)}`;
+  B.blocos.forEach(b=>{
+    let x=b.txt.replace(/^\s*(?:comentário\s+sobre\s+a\s+)?(?:a\s+)?(?:alternativa|letra|assertiva|opção|itens|item|afirmativas|afirmativa|afirmação)?\s*[“"(]?(?:[A-Ea-e]|(?:I{1,3}|IV|V)(?:\s*(?:,|e)\s*(?:I{1,3}|IV|V)\b)*)\b[”")]?\s*(?:[-–—:,.]\s*)?/i,'');
+    const st=COM_ST.exec(semMarca(x));let cls='',lb='';
+    if(st){if(st[1]||st[2]||st[3]){cls='bad';lb='Incorreta'}else{cls='ok';lb='Correta'}
+      x=x.replace(/^\W{0,6}(?:(?:está|é|esta|foi)\s+)?(?:in)?(?:corret|errad|fals|cert|verdadeir)[ao]s?\b\s*[.:;,–—-]?\s*/i,'')}
+    const gab=b.k===q.g;
+    h+=`<div class="com-alt ${cls}${gab?' gab':''}"><div class="com-h"><span class="com-k">${esc(b.k.replace(/ E /g,' e '))}</span>${lb?`<b>${lb}</b>`:''}${gab?'<span class="com-g">gabarito</span>':''}</div>${comPar(x)}</div>`});
+  return h+'</div>';
+}
 const semMarca=t=>String(t||'').replace(/\{\{\/?[biu]\}\}/g,'');
 /* ---- marca-texto: marcações por questão, guardadas no aparelho (rc_hl) ---- */
 const ICO_HL='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg>';
@@ -1457,7 +1511,7 @@ function qsHtml(){const Q=S.qs;if(Q.i>=Q.ids.length)return `<h1>Questões</h1><d
    <div class="card"><div class="row sp" style="align-items:flex-start"><div class="tag">${esc(A.m)} · ${esc(A.a)}</div><div class="row" style="gap:6px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end">${hlBtn('q:'+q.id+'|')}<button class="btn s ${Q.dv?'p':''}" onclick="S.qs.dv=!S.qs.dv;render()">Fiquei em dúvida</button></div></div>
    <div class="sub" style="margin-top:4px">${esc(q.f)}${q.h?' · '+esc(q.h):''}${r&&r.h?` · já feita${r.ok==null?' (marcada antes do app)':` ${r.h.length}x (${r.ok?'acertou':'errou'} da última)`}`:''}</div>
    <div class="sim-enun" data-hl="q:${q.id}|e">${fmtQ(q.e)}</div><div class="sim-alts">${alts}</div>
-   ${Q.ver?`<div class="sim-com"><b style="color:${Q.sel===q.g?'var(--ok)':'var(--alta)'}">${Q.sel===q.g?'Certa!':'Errada.'}</b> Gabarito: <b>${q.a.length===2?esc(q.a[QB_SL.indexOf(q.g)]||q.g):q.g}</b>${q.c?`<div style="margin-top:6px;white-space:pre-wrap">${fmtQ(q.c)}</div>`:`<div class="sub" style="margin-top:6px">${q.o==='prova'?'Questão de prova oficial: só o gabarito definitivo (já com as alterações da FCC).':'O material não traz comentário desta questão.'}</div>`}</div>
+   ${Q.ver?`<div class="sim-com"><b style="color:${Q.sel===q.g?'var(--ok)':'var(--alta)'}">${Q.sel===q.g?'Certa!':'Errada.'}</b> Gabarito: <b>${q.a.length===2?esc(q.a[QB_SL.indexOf(q.g)]||q.g):q.g}</b>${q.c?`<div style="margin-top:8px">${fmtCom(q.c,q)}</div>`:`<div class="sub" style="margin-top:6px">${q.o==='prova'?'Questão de prova oficial: só o gabarito definitivo (já com as alterações da FCC).':'O material não traz comentário desta questão.'}</div>`}</div>
      <div class="row" style="margin-top:12px"><button class="btn s" onclick="qsProb()">Texto com problema?</button><button class="btn p grow" onclick="qsProx()">${Q.i+1<Q.ids.length?'Próxima →':'Terminar'}</button></div>`
    :`<div class="row" style="margin-top:12px"><button class="btn grow" onclick="qsPular()">Pular</button><button class="btn p grow" ${Q.sel?'':'disabled'} onclick="qsResp()">Responder</button></div>`}</div>`}
 function qsSel(L){const Q=S.qs;if(Q.ver||S.hlOn)return;Q.sel=Q.sel===L?null:L;if(Q.risc[L])delete Q.risc[L];render()}
