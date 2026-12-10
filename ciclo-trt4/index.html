@@ -100,7 +100,7 @@ mark.hl{background:rgba(255,212,0,.55);color:inherit;border-radius:2px;padding:0
 </style>
 <div class="wrap" id="app"><div class="empty">Carregando…</div></div>
 <nav id="nav"></nav><div id="ov"></div><div id="toast"></div>
-<script>window.RC_VER='09/12/2026 · 085cebb';window.RC_ED={pref:"rct4_",nome:"Ciclo TRT4"};</script>
+<script>window.RC_VER='10/12/2026 · 28c877f';window.RC_ED={pref:"rct4_",nome:"Ciclo TRT4"};</script>
 <script>
 /* Revisão Concursos — versão fora do Claude.
    Substitui o armazenamento do Claude (claude.use('db') e claude.use('downloads')) por:
@@ -707,6 +707,7 @@ const ICO_HL='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke
 function hlLoad(){if(S.hl)return S.hl;try{S.hl=JSON.parse(localStorage.getItem('rc_hl')||'{}')}catch(e){S.hl={}}return S.hl}
 function hlSave(){try{localStorage.setItem('rc_hl',JSON.stringify(S.hl||{}))}catch(e){}}
 function hlTem(pref){const H=hlLoad();return Object.keys(H).some(k=>k.startsWith(pref)&&H[k].length)}
+function hlApaga(prefs){const H=hlLoad();let m=0;Object.keys(H).forEach(k=>{if(prefs.some(p=>k.startsWith(p))){delete H[k];m=1}});if(m)hlSave()}
 function hlLimpa(pref){const H=hlLoad();Object.keys(H).forEach(k=>{if(k.startsWith(pref))delete H[k]});hlSave();render()}
 function hlBtn(pref){return `<button class="btn s hlb ${S.hlOn?'p':''}" onclick="S.hlOn=!S.hlOn;render()" title="Marca-texto: toque numa palavra ou arraste sobre um trecho; toque numa marcação para apagar">${ICO_HL}${S.hlOn?'Marcando':'Marca-texto'}</button>${S.hlOn&&hlTem(pref)?`<button class="btn s" onclick="hlLimpa('${pref}')">Limpar</button>`:''}`}
 function hlUne(L){L=L.filter(r=>r[1]>r[0]).sort((a,b)=>a[0]-b[0]);const o=[];for(const r of L){const u=o[o.length-1];if(u&&r[0]<=u[1])u[1]=Math.max(u[1],r[1]);else o.push([r[0],r[1]])}return o}
@@ -1497,9 +1498,15 @@ function vQ(){if(S.qs)return qsHtml();
   return h}
 function qbRevHoje(){const td=iso(T());return S.qb.all.filter(q=>{const r=qrDe(q.id);return r&&r.rev&&r.rev<=td}).map(q=>q.id)}
 /* sessão: uma questão por vez */
-function qsIni(ids,ori){if(!ids||!ids.length)return toast('Nenhuma questão nesse filtro');S.qs={ids,i:0,sel:null,ver:false,risc:{},dv:false,ok:0,n:0,ori:ori||null};go('q')}
+function qsIni(ids,ori){if(!ids||!ids.length)return toast('Nenhuma questão nesse filtro');
+  hlApaga(ids.filter(id=>{const r=qrDe(id);return r&&r.h&&r.h.length}).map(id=>'q:'+id+'|'));   // refazer: as marcações da vez anterior não voltam
+  S.qs={ids,i:0,sel:null,ver:false,risc:{},dv:false,ok:0,n:0,ori:ori||null,st:{}};go('q')}
+/* navegação livre: cada questão da sessão guarda o próprio estado (resposta, cortes, dúvida) */
+function qsVai(i){const Q=S.qs;if(i<0||i>Q.ids.length)return;Q.st=Q.st||{};Q.st[Q.i]={sel:Q.sel,ver:Q.ver,risc:Q.risc,dv:Q.dv};
+  const o=Q.st[i]||{sel:null,ver:false,risc:{},dv:false};Q.i=i;Q.sel=o.sel;Q.ver=o.ver;Q.risc=o.risc||{};Q.dv=o.dv;render();scrollTo(0,0)}
+function qsNav(){const Q=S.qs;return `<div class="row" style="gap:8px;margin-top:8px"><button class="btn grow" ${Q.i>0?'':'disabled'} onclick="qsVai(S.qs.i-1)">← Anterior</button><button class="btn grow" onclick="qsVai(S.qs.i+1)">${Q.i+1<Q.ids.length?'Próxima →':'Terminar'}</button></div>`}
 function qsHtml(){const Q=S.qs;if(Q.i>=Q.ids.length)return `<h1>Questões</h1><div class="card"><div class="ttl">Fim da lista</div><div class="sub" style="margin-top:6px">Você respondeu ${Q.n} ${Q.n===1?'questão':'questões'} e acertou ${Q.ok}${Q.n?' ('+pc(Q.ok/Q.n,0)+')':''}. As erradas voltam para refazer em 2 dias; as certas com dúvida, em 7.</div>
-   <div class="row" style="margin-top:12px">${Q.ori?`<button class="btn p" onclick="S.qs=null;go('cic')">Voltar ao ciclo</button>`:''}<button class="btn ${Q.ori?'':'p'}" onclick="S.qs=null;render()">Fechar</button></div></div>`;
+   <div class="row" style="margin-top:12px;flex-wrap:wrap"><button class="btn" onclick="qsVai(S.qs.ids.length-1)">← Voltar às questões</button>${Q.ori?`<button class="btn p" onclick="S.qs=null;go('cic')">Voltar ao ciclo</button>`:''}<button class="btn ${Q.ori?'':'p'}" onclick="S.qs=null;render()">Fechar</button></div></div>`;
   const q=S.qb.byId[Q.ids[Q.i]];if(!q){Q.i++;return qsHtml()}
   const A=qbAss(q),r=qrDe(q.id),rc=Q.risc;
   const alts=q.a.map((x,i)=>{const L=QB_SL[i];
@@ -1507,17 +1514,17 @@ function qsHtml(){const Q=S.qs;if(Q.i>=Q.ids.length)return `<h1>Questões</h1><d
     const tg=S.hlOn?'div':'button';
     return `<div class="sim-altw"><${tg} class="sim-alt ${Q.sel===L?'on':''} ${rc[L]?'risc':''}" onclick="qsSel('${L}')"><span class="sim-l">${L}</span><span data-hl="q:${q.id}|a${i}">${fmtQ(x)}</span></${tg}><button class="sim-tes ${rc[L]?'on':''}" aria-label="${rc[L]?'Desfazer corte':'Cortar a alternativa '+L}" onclick="qsRisc('${L}')">${ICO_TES}</button></div>`}).join('');
   return `<div class="row sp"><h1 style="margin:0">Questões</h1><button class="btn s" onclick="qsSair()">Sair</button></div>
-   <div class="sub" style="margin:4px 0 10px">${Q.i+1} de ${Q.ids.length}${Q.n?` · ${Q.ok}/${Q.n} certas`:''}</div>
+   <div class="sub row" style="margin:4px 0 10px;gap:6px"><select aria-label="Ir para a questão" style="width:auto;min-height:34px;padding:4px 8px;font-size:14px" onchange="qsVai(+this.value)">${Q.ids.map((_,j)=>{const o=(Q.st||{})[j],f=j===Q.i?Q.ver:o&&o.ver;return `<option value="${j}" ${j===Q.i?'selected':''}>${j+1}${f?' ✓':''}</option>`}).join('')}</select><span>de ${Q.ids.length}${Q.n?` · ${Q.ok}/${Q.n} certas`:''}</span></div>
    <div class="card"><div class="row sp" style="align-items:flex-start"><div class="tag">${esc(A.m)} · ${esc(A.a)}</div><div class="row" style="gap:6px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end">${hlBtn('q:'+q.id+'|')}<button class="btn s ${Q.dv?'p':''}" onclick="S.qs.dv=!S.qs.dv;render()">Fiquei em dúvida</button></div></div>
    <div class="sub" style="margin-top:4px">${esc(q.f)}${q.h?' · '+esc(q.h):''}${r&&r.h?` · já feita${r.ok==null?' (marcada antes do app)':` ${r.h.length}x (${r.ok?'acertou':'errou'} da última)`}`:''}</div>
    <div class="sim-enun" data-hl="q:${q.id}|e">${fmtQ(q.e)}</div><div class="sim-alts">${alts}</div>
    ${Q.ver?`<div class="sim-com"><b style="color:${Q.sel===q.g?'var(--ok)':'var(--alta)'}">${Q.sel===q.g?'Certa!':'Errada.'}</b> Gabarito: <b>${q.a.length===2?esc(q.a[QB_SL.indexOf(q.g)]||q.g):q.g}</b>${q.c?`<div style="margin-top:8px">${fmtCom(q.c,q)}</div>`:`<div class="sub" style="margin-top:6px">${q.o==='prova'?'Questão de prova oficial: só o gabarito definitivo (já com as alterações da FCC).':'O material não traz comentário desta questão.'}</div>`}</div>
-     <div class="row" style="margin-top:12px"><button class="btn s" onclick="qsProb()">Texto com problema?</button><button class="btn p grow" onclick="qsProx()">${Q.i+1<Q.ids.length?'Próxima →':'Terminar'}</button></div>`
-   :`<div class="row" style="margin-top:12px"><button class="btn grow" onclick="qsPular()">Pular</button><button class="btn p grow" ${Q.sel?'':'disabled'} onclick="qsResp()">Responder</button></div>`}</div>`}
+     <div class="row" style="margin-top:12px"><button class="btn s" onclick="qsProb()">Texto com problema?</button></div>${qsNav()}`
+   :`<div class="row" style="margin-top:12px"><button class="btn p grow" ${Q.sel?'':'disabled'} onclick="qsResp()">Responder</button></div>${qsNav()}`}</div>`}
 function qsSel(L){const Q=S.qs;if(Q.ver||S.hlOn)return;Q.sel=Q.sel===L?null:L;if(Q.risc[L])delete Q.risc[L];render()}
 function qsRisc(L){const Q=S.qs;if(Q.ver)return;if(Q.risc[L])delete Q.risc[L];else{Q.risc[L]=1;if(Q.sel===L)Q.sel=null}render()}
 async function qsProb(){const Q=S.qs,id=Q.ids[Q.i];try{await S.db.collection('qprob').doc(id.replace(/\//g,'_')).set({id,d:iso(T()),t:Date.now()});toast('Anotado: vou revisar o texto desta questão')}catch(e){toast('Não foi possível anotar agora')}}
-function qsPular(){const Q=S.qs;Q.i++;Q.sel=null;Q.risc={};Q.dv=false;Q.ver=false;render();scrollTo(0,0)}
+function qsPular(){qsVai(S.qs.i+1)}
 function qsProx(){qsPular()}
 function qsSair(){S.qs=null;render()}
 async function qsResp(){const Q=S.qs,q=S.qb.byId[Q.ids[Q.i]];if(!Q.sel||Q.ver)return;
@@ -1690,7 +1697,7 @@ function vSim(){
      <div class="row" style="margin-top:10px;flex-wrap:wrap">${and?`<button class="btn p s" onclick="simOpen('${and._id}')">Continuar</button>`:`<button class="btn p s" onclick="simStart('${sim.id}')">${fin.length?'Refazer':'Começar'}</button>`}${last?`<button class="btn s" onclick="simOpen('${last._id}')">${gp&&!simTemPre(sim)?'Ver respostas':'Ver correção'}</button>`:''}</div></div>`}
   h+=`<div class="sub" style="margin-top:10px">Como funciona: faça as objetivas com o cronômetro correndo e escreva o estudo de caso no papel. Ao entregar, o app corrige, mostra os comentários e registra cada assunto nas suas sessões. Depois, você mesmo dá a nota do estudo de caso usando o espelho.</div>`;
   return h}
-async function simStart(sid){const id='t'+Date.now().toString(36);const t={sim:sid,ini:Date.now(),gasto:0,resp:{},marc:{},atual:1};
+async function simStart(sid){hlApaga(['s:'+sid+':']);const id='t'+Date.now().toString(36);const t={sim:sid,ini:Date.now(),gasto:0,resp:{},marc:{},atual:1};
   S.tents.push({...t,_id:id});S.simRun={tid:id,t0:Date.now()};render();try{await S.db.collection('sim_tent').doc(id).set(t)}catch(e){toast('Não foi possível iniciar: tente de novo')}}
 function simOpen(tid){S.simRun={tid,t0:Date.now(),filtro:'todas'};render();scrollTo(0,0)}
 function simExit(){simFlush();S.simRun=null;render()}
