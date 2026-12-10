@@ -100,7 +100,7 @@ mark.hl{background:rgba(255,212,0,.55);color:inherit;border-radius:2px;padding:0
 </style>
 <div class="wrap" id="app"><div class="empty">Carregando…</div></div>
 <nav id="nav"></nav><div id="ov"></div><div id="toast"></div>
-<script>window.RC_VER='10/12/2026 · 28c877f';window.RC_GH={owner:'jeffchristiansouza-sketch',repo:'revisao-concursos',branch:"dados",dir:"dados"};</script>
+<script>window.RC_VER='10/12/2026 · 6e0df99';window.RC_GH={owner:'jeffchristiansouza-sketch',repo:'revisao-concursos',branch:"dados",dir:"dados"};</script>
 <script>
 /* Revisão Concursos — versão fora do Claude.
    Substitui o armazenamento do Claude (claude.use('db') e claude.use('downloads')) por:
@@ -763,7 +763,9 @@ async function init(){
   S.db.collection('simulados').onSnapshot(sn=>{ const dbs=sn.docs.map(d=>({...clean(d.data()),id:d.id})); S.simsDb=dbs; S.sims=simMerge(); bgRender(); });
   simLoadFiles();
   dcLoad();
-  qbLoad();
+  qbLoad();S.qbT=Date.now();
+  /* questões corrigidas (gabarito, texto) chegam também com o app já aberto: recarrega ao voltar para ele (no máximo a cada 2 min; só baixa a matéria cuja versão mudou) */
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-(S.qbT||0)>120000){S.qbT=Date.now();qbLoad()}});
   dspLoad();
   S.db.collection('cartoes').onSnapshot(sn=>{ const f={}; sn.docs.forEach(d=>{ f[d.id]=clean(d.data()); }); S.cart=f; bgRender(); });
   S.db.collection('sim_tent').onSnapshot(sn=>{ const keep=S.simRun&&S.tents.find(x=>x._id===S.simRun.tid); S.tents=sn.docs.map(d=>({...clean(d.data()),_id:d.id})); if(keep){const db=S.tents.find(x=>x._id===keep._id); if(!db) S.tents.push(keep); else if(keep.fim||!db.fim){ /* nota do estudo de caso gravada fora deste aparelho (correção feita na conversa) */ if(keep.fim&&db.discNota!=null&&(keep.discNota!==db.discNota||JSON.stringify(keep.discGrade||null)!==JSON.stringify(db.discGrade||null))){keep.discNota=db.discNota;keep.discGrade=db.discGrade;if(S.discG)delete S.discG[keep._id]} S.tents=S.tents.map(x=>x._id===keep._id?keep:x)} } bgRender(); });
