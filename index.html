@@ -101,7 +101,7 @@ mark.hl{background:rgba(255,212,0,.55);color:inherit;border-radius:2px;padding:0
 </style>
 <div class="wrap" id="app"><div class="empty">Carregando…</div></div>
 <nav id="nav"></nav><div id="ov"></div><div id="toast"></div>
-<script>window.RC_VER='15/12/2026 · fdff9fe';window.RC_GH={owner:'jeffchristiansouza-sketch',repo:'revisao-concursos',branch:"dados",dir:"dados"};</script>
+<script>window.RC_VER='15/12/2026 · a5a2b53';window.RC_GH={owner:'jeffchristiansouza-sketch',repo:'revisao-concursos',branch:"dados",dir:"dados"};</script>
 <script>
 /* Revisão Concursos — versão fora do Claude.
    Substitui o armazenamento do Claude (claude.use('db') e claude.use('downloads')) por:
@@ -1291,7 +1291,7 @@ function cicUpcoming(n){
     const k0=f.seq[p%f.seq.length]; const o0=cntK0[k0]||0; cntK0[k0]=o0+1;
     const k=cicResolve(k0,o0); const ord=cnt[k]||0; cnt[k]=ord+1;
     const b={f:f.n,p,k0,k,nome:S.ciclo.nomes[k]||k};
-    if(k==='DISC'){const nd=S.cic.filter(x=>x.k==='DISC'&&!x.simTent).length+ord;b.tema=S.ciclo.disc[nd%S.ciclo.disc.length];b.modo='Estudo de caso: 40 min escrevendo + 20 min corrigindo com o espelho. Antes, 5 min no baralho Discursiva TRT do Anki'}
+    if(k==='DISC'){const nd=S.cic.filter(x=>x.k==='DISC'&&!x.simTent).length+ord;b.nd=nd;b.tema0=S.ciclo.disc[nd%S.ciclo.disc.length];b.tema=dcTroca()[nd]||b.tema0;b.modo='Estudo de caso: 40 min escrevendo + 20 min corrigindo com o espelho. Antes, 5 min no baralho Discursiva TRT do Anki'}
     else if(k==='MANUT'){b.modo='Revisões vencidas no app de assuntos fora do edital do TRT (pensando no próximo TRT)';b.manut='manut'}
     else if(k==='REVE'){b.modo='Questões dos assuntos com pior acerto nas últimas 3 semanas (inclui o que você registrou na correção dos simulados)';b.manut='reve'}
     else if(k==='SIM'){const n=S.cic.filter(x=>x.k==='SIM').length+ord+1;b.tema='Simulado completo nº '+n;b.modo='Faça o próximo simulado inédito da aba Simulados (60 objetivas + estudo de caso, 4h). Ao entregar, o app oferece concluir este bloco. Conta 3 blocos.';b.peso=3}
@@ -1380,7 +1380,7 @@ function cicDiscHtml(){const l=S.cic.filter(x=>x.k==='DISC'&&x.st==='feito'&&x.n
   const med=l.reduce((s,x)=>s+(+x.nota),0)/l.length, last=l.slice(-3), mL=last.reduce((s,x)=>s+(+x.nota),0)/last.length;
   return `<div class="row sp" style="margin:22px 0 10px"><h2 style="margin:0">Discursiva</h2>${btn}</div><div class="tiles t3"><div class="tile"><div class="n">${l.length}</div><div class="l">Registradas</div></div><div class="tile"><div class="n">${med.toFixed(1).replace('.',',')}</div><div class="l">Média</div></div><div class="tile"><div class="n" style="color:${mL>=6?'var(--ok)':'var(--alta)'}">${mL.toFixed(1).replace('.',',')}</div><div class="l">Últimas 3</div></div></div>
   <div class="card cic-bars">`+l.slice(-12).map(x=>`<div class="cic-bar" title="${esc(x.lbl)}"><i style="height:${Math.max(4,x.nota*10)}%;background:${x.nota>=6?'var(--ok)':'var(--alta)'}"></i><span>${String(x.nota).replace('.',',')}</span></div>`).join('')+`</div><div class="sub">Mínimo para habilitar: 6,0 (4,8 nas vagas reservadas).</div>`}
-function cicDiscOpen(){const nd=S.cic.filter(x=>x.k==='DISC'&&!x.simTent).length;S.cm={b:{k:'DISC',k0:'DISC',nome:'Discursiva',tema:S.ciclo.disc[nd%S.ciclo.disc.length],free:true},snap:{lbl:''}};render()}
+function cicDiscOpen(){const nd=S.cic.filter(x=>x.k==='DISC'&&!x.simTent).length;S.cm={b:{k:'DISC',k0:'DISC',nome:'Discursiva',tema:dcTroca()[nd]||S.ciclo.disc[nd%S.ciclo.disc.length],free:true},snap:{lbl:''}};render()}
 function cicMatName(b){return (b.sg&&b.sg.it&&b.sg.it.m)||S.ciclo.nomes[b.k]}
 function cicVenc(b){if(!b.sg||b.sg.simp||!M)return [];const m=cicMatName(b),t=T(),cur=b.sg.it?keyOf(b.sg.it.m||m,b.sg.it.a,b.sg.it.s):'';
   const pl=r=>r.plan==null?1e9:r.plan;
@@ -1549,9 +1549,18 @@ function dcFind(b){const C=S.casos;if(!C||!C.casos)return null;const tema=b.tema
   const c=C.casos.find(c=>c.tema===tema);return c?{c,key:tema}:null}
 function dcState(key){if(!S.dcG){try{S.dcG=JSON.parse(localStorage.getItem('rc_dc')||'{}')}catch(e){S.dcG={}}}if(!S.dcG[key])S.dcG[key]={c:[],n:{},corr:false};return S.dcG[key]}
 function dcSave(){try{localStorage.setItem('rc_dc',JSON.stringify(S.dcG||{}))}catch(e){}}
+// trocar o caso de um bloco de Discursiva por qualquer caso do banco (fica no aparelho: rc_dctroca = {nº do bloco: tema})
+function dcTroca(){try{return JSON.parse(localStorage.getItem('rc_dctroca')||'{}')}catch(e){return {}}}
+function dcTrocaSet(nd,tema){const t=dcTroca();if(tema)t[nd]=tema;else delete t[nd];try{localStorage.setItem('rc_dctroca',JSON.stringify(t))}catch(e){}S.dcOpen=false;render()}
+function dcTrocaSel(b){const C=S.casos;if(!C||!C.casos||b.nd==null)return '';const feitos=new Set(S.cic.filter(x=>x.k==='DISC'&&x.st==='feito').map(x=>x.lbl));
+  const g=(nome,l)=>l.length?`<optgroup label="${esc(nome)}">${l.map(c=>`<option value="${esc(c.tema)}" ${c.tema===b.tema?'selected':''}>${feitos.has(c.tema)?'✓ ':''}${esc(c.tema)}</option>`).join('')}</optgroup>`:'';
+  const plano=C.casos.filter(c=>!c.pago&&!/Estratégia/.test(c.fonte||'')),est=C.casos.filter(c=>/Estratégia/.test(c.fonte||'')),cad=C.casos.filter(c=>c.pago);
+  return `<div style="margin-top:8px"><label class="sub">Trocar o caso deste bloco</label><select onchange="dcTrocaSet(${b.nd},this.value===${JSON.stringify(b.tema0||'')}?'':this.value)" style="width:100%;margin-top:4px">
+    <option value="${esc(b.tema0||'')}">Do plano: ${esc(b.tema0||'')}</option>${g('Casos do app',plano.filter(c=>c.tema!==b.tema0))}${g('Simulados do Estratégia',est)}${g('Caderno de 74 casos (com espelho)',cad)}</select>
+    ${b.tema!==b.tema0?`<div class="sub">Trocado. O tema do plano (${esc(b.tema0)}) volta no próximo bloco de Discursiva.</div>`:''}</div>`}
 function dcBtnHtml(b){const f=dcFind(b);if(!f){if(/^Tema livre/i.test(b.tema||''))return `<div class="sub" style="margin-top:8px">Ainda não há estudo de caso com nota registrada para refazer.</div>`;return S.casos?'':`<div class="sub" style="margin-top:8px">Carregando o estudo de caso…</div>`}
   return `<div class="sub" style="margin-top:8px">${f.refazer?`Refazer o caso com a pior nota (${nf(f.refazer.nota,1)} em ${fdi(f.refazer.d)}): <b>${esc(f.c.titulo)}</b>`:`Estudo de caso pronto: <b>${esc(f.c.titulo)}</b>`}</div>
-   <div style="margin-top:8px"><button class="btn s" onclick="dcToggle()">${S.dcOpen&&!S.dcAd?'Fechar estudo de caso':'Abrir estudo de caso'}</button></div>`}
+   <div style="margin-top:8px"><button class="btn s" onclick="dcToggle()">${S.dcOpen&&!S.dcAd?'Fechar estudo de caso':'Abrir estudo de caso'}</button></div>${dcTrocaSel(b)}`}
 function dcToggleAd(id){S.dcAd=S.dcAd===id?null:id;S.dcOpen=false;render();if(S.dcAd)setTimeout(()=>{const e=$('#dc-caso');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},50)}
 function dcToggle(){if(S.dcAd){S.dcAd=null;S.dcOpen=true}else S.dcOpen=!S.dcOpen;render();if(S.dcOpen)setTimeout(()=>{const e=$('#dc-caso');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},50)}
 function dcHtml(b){const f=dcFind(b);if(!f)return '';const C=S.casos,d=f.c,G=dcState(f.key),LN=d.linhas||30,fx=x=>nf(x,1);
