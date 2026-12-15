@@ -196,7 +196,7 @@
    "m": "Direito do Trabalho",
    "p": "O chefe da tomadora aplica advertência ao terceirizado. O que isso revela?",
    "r": "Subordinação direta ao tomador: terceirização irregular, com vínculo com a tomadora (salvo se for a Administração).",
-   "d": "Súmula 331, I e III, do TST"
+   "d": "CLT, art. 9º; Súmula 331, III, do TST (o item I foi cancelado em 2025)"
   },
   {
    "id": "ter3",
@@ -266,7 +266,7 @@
    "m": "Processo do Trabalho",
    "p": "Antes da Reforma, quando cabiam honorários na Justiça do Trabalho?",
    "r": "Só com assistência sindical e hipossuficiência; hoje basta a sucumbência.",
-   "d": "Súmula 219, I, do TST; Lei 5.584/1970"
+   "d": "Súmula 219, I, do TST (cancelada em 2025); Lei 5.584/1970"
   },
   {
    "id": "rr1",
@@ -391,8 +391,8 @@
    "id": "alt3",
    "m": "Direito do Trabalho",
    "p": "Revertido ao cargo efetivo após 12 anos de função de confiança, o empregado incorpora a gratificação?",
-   "r": "Após a Reforma, não, qualquer que seja o tempo (salvo quem completou 10 anos antes de 11/11/2017).",
-   "d": "CLT, art. 468, §§ 1º e 2º; Súmula 372"
+   "r": "Após a Reforma, não, qualquer que seja o tempo na função.",
+   "d": "CLT, art. 468, §§ 1º e 2º (o item I da Súmula 372 do TST foi cancelado em 2025)"
   },
   {
    "id": "alt4",
@@ -938,14 +938,14 @@
    "m": "Processo do Trabalho",
    "p": "Gratificação prevista só em regulamento foi suprimida em 2018. Que prescrição se aplica?",
    "r": "Prescrição total, contada da lesão, porque a parcela não está prevista em lei.",
-   "d": "CLT, art. 11, § 2º; Súmula 294 do TST"
+   "d": "CLT, art. 11, § 2º (incorporou a antiga Súmula 294 do TST, cancelada em 2025)"
   },
   {
    "id": "pre5",
    "m": "Processo do Trabalho",
    "p": "Reclamação arquivada interrompe a prescrição? De quais pedidos?",
    "r": "Sim, mas só dos pedidos idênticos; a interrupção ocorre uma vez e o prazo recomeça.",
-   "d": "CLT, art. 11, § 3º; Súmula 268 do TST"
+   "d": "CLT, art. 11, § 3º (incorporou a antiga Súmula 268 do TST, cancelada em 2025)"
   },
   {
    "id": "pre6",
@@ -1350,8 +1350,8 @@
    "id": "jor6",
    "m": "Direito do Trabalho",
    "p": "Entre duas jornadas houve só 8 horas de descanso. O que é devido?",
-   "r": "As 3 horas subtraídas do intervalo mínimo de 11h, pagas como extras.",
-   "d": "CLT, art. 66; OJ 355 da SDI-1"
+   "r": "As 3 horas subtraídas do mínimo de 11h, com adicional de 50%, de natureza indenizatória (art. 71, § 4º, por analogia).",
+   "d": "CLT, arts. 66 e 71, § 4º (a OJ 355 da SDI-1, que as pagava como extras, foi cancelada em 2025)"
   },
   {
    "id": "ri5",
