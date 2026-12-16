@@ -1,5 +1,5 @@
 /* Service worker: guarda o app para abrir sem internet. A versão é carimbada pelo build.py a cada publicação. */
-const V = 'rceng-e2d6181';
+const V = 'rceng-e4c2339';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'simulados/index.json'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V && /^rceng-/.test(k) === /^rceng-/.test(V)).map(k => caches.delete(k)))).then(() => self.clients.claim())); });

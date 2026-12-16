@@ -101,7 +101,7 @@ mark.hl{background:rgba(255,212,0,.55);color:inherit;border-radius:2px;padding:0
 </style>
 <div class="wrap" id="app"><div class="empty">Carregando…</div></div>
 <nav id="nav"></nav><div id="ov"></div><div id="toast"></div>
-<script>window.RC_VER='15/12/2026 · e2d6181';window.RC_ED={"pref": "rceng_", "nome": "Ciclo Engenharia", "perfil": "eng", "kit": "simulados/kit.json", "desc": "Ciclo de estudos, questões e simulado para Engenheiro Químico da INB (FGV) e, depois da prova, para Engenharia de Petróleo da Petrobras."};</script>
+<script>window.RC_VER='15/12/2026 · e4c2339';window.RC_ED={"pref": "rceng_", "nome": "Ciclo Engenharia", "perfil": "eng", "kit": "simulados/kit.json", "desc": "Ciclo de estudos, questões e simulado para Engenheiro Químico da INB (FGV) e, depois da prova, para Engenharia de Petróleo da Petrobras."};</script>
 <script>
 /* Revisão Concursos — versão fora do Claude.
    Substitui o armazenamento do Claude (claude.use('db') e claude.use('downloads')) por:
@@ -1363,7 +1363,7 @@ function vCic(){
   h+=`<h2>Volta atual</h2><div class="cic-seq">`+(()=>{const feitos={};for(const x of S.cic)if(x.f===f.n&&x.p!=null&&!x.fora)feitos[x.p]=x.k0||x.k;
     /* posição já feita mostra a matéria que foi feita nela (o plano pode ter mudado depois) */
     return f.seq.map((k0,i)=>{const pos=U.pos-inV+i,k=feitos[pos]||k0;return `<span class="cic-chip ${pos in feitos?'ok':i===inV?'cur':''}" title="${esc(S.ciclo.nomes[k]||k)}">${esc(CIC_ABBR[k]||k)}</span>`}).join('')})()+`</div>
-   <div class="sub" style="margin-top:6px">${esc(f.txt)}</div>`;
+   <div class="sub" style="margin-top:8px;line-height:1.7">${Object.entries(f.seq.reduce((m,k)=>(m[k]=(m[k]||0)+1,m),{})).sort((a,b)=>b[1]-a[1]||(S.ciclo.nomes[a[0]]||a[0]).localeCompare(S.ciclo.nomes[b[0]]||b[0])).map(([k,n])=>`<span style="white-space:nowrap"><b>${esc(CIC_ABBR[k]||k)}</b> ${esc(S.ciclo.nomes[k]||k)}: ${n}×</span>`).join(' · ')} <span style="white-space:nowrap">· <b>Total: ${f.seq.length} blocos</b></span></div>`;
   if(!ENG)h+=cicDiscHtml();
   const hist=S.cic.filter(x=>x.st==='feito').sort((a,b)=>b.t-a.t).slice(0,12);
   h+=`<h2>Últimos blocos</h2>`+(hist.length?hist.map(x=>`<div class="card row sp"><div class="grow"><div class="tag">${esc(S.ciclo.nomes[x.k]||x.k)} · ${fdi(x.d)}</div><b>${esc(x.lbl||'')}</b>${x.q?`<div class="sub">${x.ac}/${x.q} · ${pc(x.ac/x.q,0)}${x.fonte&&x.fonte.startsWith('sim:')?' · '+esc((S.ciclo.simp[x.fonte.split(':')[1]]||[])[+x.fonte.split(':')[2]]?.lbl||'Simulado do Passo'):x.fonte==='tec'?' · TEC':x.fonte==='passo+tec'?' · Passo + TEC':''}</div>`:''}${x.nota!=null?`<div class="sub">Nota ${String(x.nota).replace('.',',')}</div>`:''}</div><div class="row" style="gap:6px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end">${x.st==='feito'&&x.k!=='DISC'?`<button class="btn s" onclick="cicEd('${x._id}')">Editar</button>`:''}<button class="btn s d" onclick="cicDel('${x._id}')">Desfazer</button></div></div>`).join(''):'<div class="empty">Nenhum bloco concluído ainda. Comece pelo próximo bloco acima.</div>');
