@@ -101,7 +101,7 @@ mark.hl{background:rgba(255,212,0,.55);color:inherit;border-radius:2px;padding:0
 </style>
 <div class="wrap" id="app"><div class="empty">Carregando…</div></div>
 <nav id="nav"></nav><div id="ov"></div><div id="toast"></div>
-<script>window.RC_VER='15/12/2026 · e4c2339';window.RC_ED={"pref": "rceng_", "nome": "Ciclo Engenharia", "perfil": "eng", "kit": "simulados/kit.json", "desc": "Ciclo de estudos, questões e simulado para Engenheiro Químico da INB (FGV) e, depois da prova, para Engenharia de Petróleo da Petrobras."};</script>
+<script>window.RC_VER='15/12/2026 · 766d5ec';window.RC_ED={"pref": "rceng_", "nome": "Ciclo Engenharia", "perfil": "eng", "sync": 1, "kit": "simulados/kit.json", "desc": "Ciclo de estudos, questões e simulado para Engenheiro Químico da INB (FGV) e, depois da prova, para Engenharia de Petróleo da Petrobras."};window.RC_GH={owner:'jeffchristiansouza-sketch',repo:'ciclo-engenharia-dados',branch:"main",dir:"dados"};</script>
 <script>
 /* Revisão Concursos — versão fora do Claude.
    Substitui o armazenamento do Claude (claude.use('db') e claude.use('downloads')) por:
@@ -180,7 +180,7 @@ mark.hl{background:rgba(255,212,0,.55);color:inherit;border-radius:2px;padding:0
   var BUCKETS = ['app', 'sessoes', 'ciclo', 'sim_tent', 'simulados', 'qfeito', 'flash', 'cartoes', 'qresp', 'qprob'];
   var SLOW = { sim_tent: 90000 };           /* intervalo mínimo entre envios; o simulado grava a cada resposta */
   var MIN_GAP = 8000, DEBOUNCE = 1500, POLL = 90000, TOMB_DIAS = 90;
-  var GKEY = 'rc_g1_', GMETA = 'rc_g1_meta';
+  var GKEY = PRE + 'rc_g1_', GMETA = PRE + 'rc_g1_meta';
 
   function b64enc(str) {
     var u = new TextEncoder().encode(str), s = '', i;
@@ -370,8 +370,17 @@ mark.hl{background:rgba(255,212,0,.55);color:inherit;border-radius:2px;padding:0
         };
       }
     };
+    /* põe no aparelho documentos que ainda não existem aqui ({caminho: dados}); os de app/ entram com data antiga, para nunca vencer o que já estiver no GitHub */
+    function seed(docs) {
+      Object.keys(docs || {}).forEach(function (p) {
+        var s = split(p), b = s[0], id = s[1]; if (!B[b]) { B[b] = {}; L[b] = new Set(); BUCKETS.push(b); }
+        if (B[b][id]) return;
+        B[b][id] = { t: b === 'app' ? 1 : Date.now(), d: cp(docs[p]) }; saveB(b); meta.dirty[b] = 1;
+      });
+      saveMeta();
+    }
     return {
-      db: db, run: run,
+      db: db, run: run, seed: seed, tem: function (p) { var s = split(p); return !!live(s[0], s[1]); },
       now: function () { sync.force = true; return run(); },
       first: !meta.ok,
       markOk: function () { meta.ok = 1; saveMeta(); },
@@ -382,7 +391,7 @@ mark.hl{background:rgba(255,212,0,.55);color:inherit;border-radius:2px;padding:0
   /* aceita a chave do GitHub (github_pat_… ou ghp_…) ou o código de conexão copiado do outro aparelho */
   function parseConn(txt) {
     txt = String(txt || '').trim(); if (!txt) return null;
-    if (/^rc2:/.test(txt)) { try { var o = JSON.parse(b64dec(txt.slice(4))); return o && o.token ? o : null; } catch (e) { return null; } }
+    if (/^rc2:/.test(txt)) { try { var o = JSON.parse(b64dec(txt.slice(4))); return o && o.token && (!ED || (o.owner === GH.owner && o.repo === GH.repo)) ? o : null; } catch (e) { return null; } }
     var m = txt.match(/(github_pat_[A-Za-z0-9_]{20,}|gh[pousr]_[A-Za-z0-9]{20,})/);
     return m ? { owner: GH.owner, repo: GH.repo, token: m[1] } : null;
   }
@@ -404,16 +413,39 @@ mark.hl{background:rgba(255,212,0,.55);color:inherit;border-radius:2px;padding:0
   }
   function closeScreen() { var el = document.getElementById('rc-setup'); if (el) el.remove(); }
 
+  /* edição sincronizada (RC_ED.sync): a chave abre só o repositório de dados dela (RC_GH) */
+  var CHAVE = '<textarea id="rc-cfg" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="github_pat_…  ou  rc2:…"></textarea><div class="err" id="rc-e1"></div><button class="p" id="rc-go">Entrar com a chave</button>';
+  function ligaChave(el, ok) {
+    el.querySelector('#rc-go').onclick = function () {
+      var c = parseConn(el.querySelector('#rc-cfg').value), E = el.querySelector('#rc-e1');
+      if (!c) { E.textContent = 'Não reconheci. Cole a chave inteira: ela começa com github_pat_ (ou rc2:, se for o código copiado do outro aparelho).'; return; }
+      E.textContent = 'Conferindo…';
+      fetch('https://api.github.com/repos/' + c.owner + '/' + c.repo, { cache: 'no-store', headers: { 'Authorization': 'Bearer ' + c.token, 'Accept': 'application/vnd.github+json' } }).then(function (r) {
+        if (r.status === 401) { E.textContent = 'O GitHub recusou a chave: ela está incompleta, vencida ou foi apagada.'; return; }
+        if (r.status === 403 || r.status === 404) { E.textContent = 'A chave funciona, mas não abre o repositório ' + c.repo + '. Peça uma chave com acesso a ele e permissão Contents: Read and write.'; return; }
+        if (!r.ok) { E.textContent = 'O GitHub respondeu com erro ' + r.status + '. Tente de novo em instantes.'; return; }
+        setConn({ modo: 'gh', owner: c.owner, repo: c.repo, token: c.token }); ok();
+      }, function () { E.textContent = 'Sem internet. A primeira conexão precisa de rede.'; });
+    };
+  }
+  window.RC_LIGAR = function () {
+    var el = screen('<h1>Sincronizar</h1><p>Cole a chave que você recebeu. O que você já fez neste aparelho vai junto.</p><div class="c">' + CHAVE + ' <button id="rc-volta">Agora não</button></div>');
+    el.querySelector('#rc-volta').onclick = closeScreen;
+    ligaChave(el, function () { location.reload(); });
+  };
+  function kitDocs() { return fetch(ED.kit, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); }).then(function (k) { return k.docs; }); }
   /* edição com plano público (RC_ED.kit): começa com um toque, sem arquivo */
   function showSetupKit(start) {
     var el = screen('<h1>' + esc(ED.nome) + '</h1><p>' + esc(ED.desc || '') + '</p>' +
-      '<div class="c"><h2>Começar</h2><p>O plano de estudos, os assuntos do edital e as questões já vêm prontos.</p><button class="p" id="rc-ini">Começar a estudar</button><div class="err" id="rc-e2"></div></div>' +
-      '<div class="c"><h2>Já usava em outro aparelho?</h2><p>Toque em Começar e, depois, restaure o seu arquivo em Mais › Backup completo.</p></div>' +
-      '<p>Os dados ficam só no navegador deste aparelho. Baixe um backup toda semana, e sempre antes de limpar o navegador ou trocar de aparelho.</p>');
+      (ED.sync ? '<div class="c"><h2>Entrar com a sua chave</h2><p>Sincroniza celular e computador. O plano e as questões já vêm prontos.</p>' + CHAVE + '</div>' : '') +
+      '<div class="c"><h2>' + (ED.sync ? 'Começar sem a chave' : 'Começar') + '</h2><p>O plano de estudos, os assuntos do edital e as questões já vêm prontos.</p>' + (ED.sync ? '<p>Os dados ficam só neste aparelho até você colar a chave em Mais › Conta. O que fizer agora não se perde.</p>' : '') + '<button id="rc-ini">Começar a estudar</button><div class="err" id="rc-e2"></div></div>' +
+      (ED.sync ? '' : '<div class="c"><h2>Já usava em outro aparelho?</h2><p>Toque em Começar e, depois, restaure o seu arquivo em Mais › Backup completo.</p></div>' +
+      '<p>Os dados ficam só no navegador deste aparelho. Baixe um backup toda semana, e sempre antes de limpar o navegador ou trocar de aparelho.</p>'));
+    if (ED.sync) ligaChave(el, function () { boot(start); });
     el.querySelector('#rc-ini').onclick = function () {
       var E = el.querySelector('#rc-e2'); E.textContent = 'Preparando…';
-      fetch(ED.kit, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); }).then(function (k) {
-        if (!LS.get(LOCAL_KEY) && !LS.set(LOCAL_KEY, JSON.stringify({ docs: k.docs }))) { E.textContent = 'O navegador não deixou guardar os dados.'; return; }
+      kitDocs().then(function (docs) {
+        if (!LS.get(LOCAL_KEY) && !LS.set(LOCAL_KEY, JSON.stringify({ docs: docs }))) { E.textContent = 'O navegador não deixou guardar os dados.'; return; }
         setConn({ modo: 'local' }); boot(start);
       }).catch(function () { E.textContent = 'Não consegui carregar o plano. Confira a internet e tente de novo.'; });
     };
@@ -471,16 +503,22 @@ mark.hl{background:rgba(255,212,0,.55);color:inherit;border-radius:2px;padding:0
     RC.modo = 'gh'; RC.conn = c;
     var g = RC.git = GitDB(c);
     if (!g.first) { go(start, g.db); g.run(); return; }
+    /* edição sincronizada: o que já foi feito neste aparelho entra na junção com o GitHub */
+    if (ED) { try { g.seed((JSON.parse(LS.get(LOCAL_KEY) || '{}') || {}).docs); } catch (e) {} }
     /* primeira vez neste aparelho: baixa tudo antes de abrir, para o app não começar vazio e gravar por cima */
-    screen('<h1>Revisão Concursos</h1><p>Baixando seus dados…</p>');
+    screen('<h1>' + esc(ED ? ED.nome : 'Revisão Concursos') + '</h1><p>Baixando seus dados…</p>');
     g.run().then(function () {
+      /* repositório ainda vazio: começa com o plano inicial */
+      if (ED && ED.kit && RC.sync.st !== 'err' && !RC.sync.msg && !g.tem('app/assuntos')) return kitDocs().then(g.seed).then(g.now).catch(function () { RC.sync.msg = 'Não consegui carregar o plano. Confira a internet.'; });
+    }).then(function () {
       if (RC.sync.st === 'err' || RC.sync.msg) {
         var el = screen('<h1>Não foi possível baixar</h1><p>' + esc(RC.sync.msg || 'Sem conexão.') + '</p><button class="p" id="rc-rt">Tentar de novo</button> <button id="rc-ot">Trocar a chave</button>');
         el.querySelector('#rc-rt').onclick = function () { location.reload(); };
         el.querySelector('#rc-ot').onclick = function () { LS.del(CONN_KEY); location.reload(); };
         return;
       }
-      g.markOk(); go(start, g.db);
+      g.markOk(); if (ED && LS.get(LOCAL_KEY)) { LS.set(LOCAL_KEY + '_antes', LS.get(LOCAL_KEY)); LS.del(LOCAL_KEY); }
+      go(start, g.db);
     });
   }
   window.RC_BOOT = boot;
@@ -520,10 +558,12 @@ mark.hl{background:rgba(255,212,0,.55);color:inherit;border-radius:2px;padding:0
     return 'Tudo sincronizado' + (s.at ? ' às ' + hora(s.at) : '') + '.' + (s.msg ? ' ' + esc(s.msg) + '.' : '');
   };
   window.RC_CONTA = function () {
+    if (RC.modo === 'local' && ED && ED.sync) return '<h2>Conta</h2><div class="card"><div class="sub">Os dados estão <b>só neste aparelho</b>. Com a sua chave, eles ficam guardados na internet e aparecem também no computador. O que você já fez vai junto.</div>' +
+      '<div class="row" style="margin-top:10px"><button class="btn p" onclick="RC_LIGAR()">Sincronizar com a chave</button></div><div class="sub" style="margin-top:8px">Versão do app: ' + esc(window.RC_VER || '') + '</div></div>';
     if (RC.modo === 'local' && ED) return '<h2>Conta</h2><div class="card"><div class="sub">Os dados ficam <b>só neste aparelho</b>. Para não perder nada (troca de celular, limpeza do navegador), baixe o backup completo abaixo de vez em quando e guarde o arquivo. Versão do app: ' + esc(window.RC_VER || '') + '</div></div>';
     if (RC.modo === 'local') return '<h2>Conta</h2><div class="card"><div class="sub">Modo: <b>só neste aparelho</b>. Os dados não sincronizam.</div>' +
       '<div class="row" style="margin-top:10px;flex-wrap:wrap"><button class="btn" onclick="RC_TROCAR()">Conectar ao GitHub</button></div></div>';
-    if (RC.modo === 'gh') return '<h2>Conta</h2><div class="card"><div class="sub">Dados guardados no seu repositório privado <b>' + esc(RC.conn.owner + '/' + RC.conn.repo) + '</b>.</div>' +
+    if (RC.modo === 'gh') return '<h2>Conta</h2><div class="card"><div class="sub">' + (ED ? 'Dados guardados em um repositório privado' : 'Dados guardados no seu repositório privado') + ' <b>' + esc(RC.conn.owner + '/' + RC.conn.repo) + '</b>.</div>' +
       '<div class="sub" id="rc-sync" style="margin-top:6px">' + RC_SYNCTXT() + '</div>' +
       '<div class="row" style="margin-top:10px;flex-wrap:wrap"><button class="btn p" onclick="RC_AGORA()">Sincronizar agora</button><button class="btn" onclick="RC_CODIGO()">Copiar código de conexão</button><button class="btn" onclick="RC_TROCAR()">Trocar a chave</button></div>' +
       '<div class="sub" style="margin-top:8px">O código de conexão contém a sua chave: use só para ligar outro aparelho seu. Versão do app: ' + esc(window.RC_VER || '') + '</div></div>';
@@ -1086,7 +1126,7 @@ function vMais(){
   <h2>Exportar</h2><div class="card"><div class="sub">${ENG?'Leve suas sessões para uma planilha, se quiser.':'O app guarda seus dados próprios; não sincroniza sozinho com o Google Sheets. Exporte as sessões para colar no HISTÓRICO da planilha.'}</div>
   <div class="row" style="margin-top:10px;flex-wrap:wrap"><button class="btn" onclick="expCsv()">Baixar sessões (CSV)</button><button class="btn" onclick="expTsv()">Copiar sessões</button><button class="btn" onclick="expCad()">Copiar cadastro</button></div>
   <div class="sub" style="margin-top:8px${ENG?';display:none':''}">Cadastro: colunas Matéria, Assunto, Subassunto, Peso, Questões, Acertos, % informado, Observação, Verificação (vazia), Data de estudo — a mesma ordem da aba CADASTRO.</div></div>
-  <h2>Backup completo</h2><div class="card"><div class="sub">Guarda tudo em um único arquivo: assuntos, sessões, parâmetros, ciclo, simulados feitos, questões feitas e flashcards.${ENG?' Restaurar em outro aparelho':' Restaurar num aparelho (ou no artefato do Claude)'} deixa os dados iguais aos do arquivo. Os dados ficam só neste aparelho: faça de vez em quando e guarde o arquivo em outro lugar.</div>
+  <h2>Backup completo</h2><div class="card"><div class="sub">Guarda tudo em um único arquivo: assuntos, sessões, parâmetros, ciclo, simulados feitos, questões feitas e flashcards.${ENG?' Restaurar em outro aparelho':' Restaurar num aparelho (ou no artefato do Claude)'} deixa os dados iguais aos do arquivo. ${window.RC&&RC.modo==='gh'?'Seus dados já ficam sincronizados; o arquivo é uma cópia extra.':'Os dados ficam só neste aparelho: faça de vez em quando e guarde o arquivo em outro lugar.'}</div>
   <div class="row" style="margin-top:10px;flex-wrap:wrap"><button class="btn p" onclick="expBackup()">Baixar backup</button><button class="btn" onclick="$('#bk').click()">Restaurar backup</button></div>
   <input id="bk" type="file" accept=".json,application/json" style="display:none" onchange="impBackup(this)"><div class="sub" style="margin-top:8px">Restaurar substitui todos os dados atuais pelos do arquivo.</div></div>
   ${orph.length?`<h2>Sessões sem assunto cadastrado (${orph.length})</h2>`+orph.map(s=>`<div class="card"><b>${esc(s.a)}</b><div class="sub">${esc(s.m)} · ${esc(s.s)} · ${fdi(s.d)}</div></div>`).join(''):''}`;
