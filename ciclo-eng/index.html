@@ -101,7 +101,7 @@ mark.hl{background:rgba(255,212,0,.55);color:inherit;border-radius:2px;padding:0
 </style>
 <div class="wrap" id="app"><div class="empty">Carregando…</div></div>
 <nav id="nav"></nav><div id="ov"></div><div id="toast"></div>
-<script>window.RC_VER='15/12/2026 · 766d5ec';window.RC_ED={"pref": "rceng_", "nome": "Ciclo Engenharia", "perfil": "eng", "sync": 1, "kit": "simulados/kit.json", "desc": "Ciclo de estudos, questões e simulado para Engenheiro Químico da INB (FGV) e, depois da prova, para Engenharia de Petróleo da Petrobras."};window.RC_GH={owner:'jeffchristiansouza-sketch',repo:'ciclo-engenharia-dados',branch:"main",dir:"dados"};</script>
+<script>window.RC_VER='16/12/2026 · 73ce96c';window.RC_ED={"pref": "rceng_", "nome": "Ciclo Engenharia", "perfil": "eng", "sync": 1, "kit": "simulados/kit.json", "desc": "Ciclo de estudos, questões e simulado para Engenheiro Químico da INB (FGV) e, depois da prova, para Engenharia de Petróleo da Petrobras."};window.RC_GH={owner:'jeffchristiansouza-sketch',repo:'ciclo-engenharia-dados',branch:"main",dir:"dados"};</script>
 <script>
 /* Revisão Concursos — versão fora do Claude.
    Substitui o armazenamento do Claude (claude.use('db') e claude.use('downloads')) por:
@@ -846,7 +846,7 @@ async function migratePesos(){if(S.cfg.pesosV2||S._mig)return;S._mig=true;let n=
 
 async function saveItems(){S.items=clean(S.items);try{await S.db.doc('app/assuntos').set({items:S.items});return true}catch(e){toast('Não foi possível salvar o assunto. Tente de novo.');return false}}
 function digitando(){const e=document.activeElement;return !!(e&&/^(INPUT|SELECT|TEXTAREA)$/.test(e.tagName)&&(e.closest('#app')||e.closest('#ov')))}
-function bgRender(){if(!S.ready)return; if(S.sel!=null||S.cm||S.cq||S.simCq||S.es||S.cicEdId||S.dsp||(S.simRun&&S.tab==='sim')||(S.qs&&S.tab==='q'&&S.qb)){S.pend=true;return}
+function bgRender(){if(!S.ready)return; if(S.sel!=null||S.cm||S.cq||S.simCq||S.es||S.cicEdId||S.dsp||(S.simRun&&S.tab==='sim')||(S.qs&&S.tab==='q'&&S.qb)||(S.qqS&&S.tab==='q')){S.pend=true;return}
   if(S.tab==='reg'&&digitando()){S.pendR=true;return} render()}
 document.addEventListener('focusout',()=>setTimeout(()=>{if(S.pendR&&!digitando()&&!S.es){S.pendR=false;render()}},400));
 const saveCfg=()=>S.db.doc('app/config').set(clean(S.cfg));
@@ -1527,10 +1527,50 @@ async function cicAskYes(){const {s,b,snap,adId}=S.cq;S.cq=null;
 const QB_SL='ABCDE';
 async function qbLoad(){const all=[];
   try{const r=await fetch('simulados/ineditas.json',{cache:'no-store'});if(r.ok)all.push(...(await r.json()).qs)}catch(e){}
-  if(window.RC_PRIV){try{const ix=await RC_PRIV('src/privado/q/index.json');
+  if(window.RC_PRIV){try{const ix=await RC_PRIV('src/privado/q/index.json');S.qqIx=ix&&ix.qq||null;
     for(const a of (ix&&ix.arquivos)||[]){const j=await RC_PRIV('src/privado/q/'+a.arq,{big:true,v:a.v});if(j&&j.qs)all.push(...j.qs)}}catch(e){}}
   const byIt={},byId={};all.forEach(q=>{byId[q.id]=q;(byIt[q.it]=byIt[q.it]||[]).push(q)});
   S.qb={all,byIt,byId};bgRender()}
+/* ===== Questionários de revisão do Estratégia (perguntas abertas com resposta; material pago, privado) =====
+   src/privado/questionarios.json {v, mats:[{m, aulas:[{n,t,sec:[{t,qs:[{id,g?,p,r}]}]}]}]} (tools/questionarios.py), baixado só ao abrir.
+   respostas na coleção qresp, ids QR.*: {h:[{d,ok}], ok, rev, n} (o que não sabia volta em 3 dias) */
+async function qqLoad(){if(S.qq||S.qqCarr||!window.RC_PRIV)return;S.qqCarr=true;
+  try{const j=await RC_PRIV('src/privado/questionarios.json',{big:true,v:S.qqIx&&S.qqIx.v});
+    if(j&&j.mats){const byId={};j.mats.forEach(m=>m.aulas.forEach(a=>a.sec.forEach(s=>s.qs.forEach(q=>{byId[q.id]={q,m:m.m,a:a.t,s:a.sec.length>1?s.t:''}}))));S.qq={mats:j.mats,byId}}}catch(e){}
+  S.qqCarr=false;if(!S.qq)S.qqErr=true;render()}
+function qqDue(){const td=iso(T());return Object.keys(S.qr||{}).filter(id=>id.startsWith('QR.')&&S.qr[id].rev&&S.qr[id].rev<=td)}
+function qqAbre(){S.qqOn=true;S.qqErr=false;qqLoad();render();scrollTo(0,0)}
+function qqUnid(a){return a.sec.map((s,i)=>({t:a.t+(a.sec.length>1&&s.t?' · '+s.t:''),ids:s.qs.map(q=>q.id)}))}
+function qqHtml(){const top=`<div class="row sp"><h1 style="margin:0">Questionários</h1><button class="btn s" onclick="S.qqOn=false;render();scrollTo(0,0)">← Questões</button></div>`;
+  if(!S.qq)return top+`<div class="${S.qqErr?'msg':'empty'}" style="margin-top:10px">${S.qqErr?'Não foi possível baixar os questionários agora. Tente de novo com internet.':'Baixando os questionários (só na primeira vez)…'}</div>`;
+  const td=iso(T()),due=qqDue(),M=S.qq.mats,m=M.find(x=>x.m===S.qqM)||M[0];S.qqM=m.m;
+  let h=top+`<div class="sub" style="margin:4px 0 10px">Perguntas abertas do Passo Estratégico. Responda de cabeça, veja a resposta e diga se sabia: o que você não sabia volta em 3 dias.</div>`;
+  if(due.length)h+=`<div class="card row sp"><div><b>Rever hoje</b><div class="sub">${due.length} ${due.length===1?'pergunta que você não sabia':'perguntas que você não sabia'}</div></div><button class="btn p s" onclick="qqIni(qqDue())">Rever</button></div>`;
+  h+=`<div class="card" style="margin-top:10px"><label class="sub" for="qqm">Matéria</label><select id="qqm" onchange="S.qqM=this.value;render()">${M.map(x=>{const n=x.aulas.reduce((s,a)=>s+a.sec.reduce((t,c)=>t+c.qs.length,0),0);return `<option value="${esc(x.m)}" ${x===m?'selected':''}>${esc(x.m)} (${n})</option>`}).join('')}</select>`;
+  m.aulas.forEach(a=>qqUnid(a).forEach(u=>{const vis=u.ids.filter(id=>qrDe(id)).length,rv=u.ids.filter(id=>{const r=qrDe(id);return r&&r.rev&&r.rev<=td}).length,nao=u.ids.filter(id=>{const r=qrDe(id);return r&&r.ok===false}).length;
+    h+=`<div class="hist row sp"><div class="grow"><b>${esc(u.t)}</b><div class="sub">${vis?`${vis} de ${u.ids.length} vistas${nao?` · ${nao} não sabia`:''}${rv?` · <b>${rv} para rever</b>`:''}`:`${u.ids.length} perguntas`}</div></div><button class="btn s ${vis&&vis<u.ids.length?'p':''}" onclick='qqIni(${JSON.stringify(u.ids)},1)'>${!vis?'Começar':vis<u.ids.length?'Continuar':'Refazer'}</button></div>`}));
+  return h+`</div>`}
+function qqIni(ids,cont){if(!ids||!ids.length)return toast('Nada para rever');let i=0;if(cont){const k=ids.findIndex(id=>!qrDe(id));if(k>0)i=k}
+  S.qqS={ids,i,ver:false,ok:0,n:0,m:{}};S.qqOn=true;render();scrollTo(0,0)}
+function qqVai(i){const Q=S.qqS;if(i<0)return;Q.i=Math.min(i,Q.ids.length);Q.ver=!!Q.m[Q.i];render();scrollTo(0,0)}
+function qqSesHtml(){const Q=S.qqS;
+  if(Q.i>=Q.ids.length)return `<h1>Questionários</h1><div class="card"><div class="ttl">Fim desta lista</div><div class="sub" style="margin-top:6px">${Q.n?`Você sabia ${Q.ok} de ${Q.n}. As que não sabia voltam para rever em 3 dias.`:'Nenhuma pergunta marcada nesta vez.'}</div><div class="row" style="margin-top:12px;flex-wrap:wrap"><button class="btn" onclick="qqVai(S.qqS.ids.length-1)">← Voltar às perguntas</button><button class="btn p" onclick="S.qqS=null;render();scrollTo(0,0)">Fechar</button></div></div>`;
+  const x=S.qq&&S.qq.byId[Q.ids[Q.i]];if(!x){if(!S.qq){qqLoad();return `<h1>Questionários</h1><div class="empty">Carregando…</div>`}Q.i++;return qqSesHtml()}
+  const q=x.q,r=qrDe(q.id),mk=Q.m[Q.i],br=t=>esc(t).replace(/\n/g,'<br>');
+  return `<div class="row sp"><h1 style="margin:0">Questionários</h1><button class="btn s" onclick="S.qqS=null;render();scrollTo(0,0)">Sair</button></div>
+   <div class="sub" style="margin:4px 0 10px">${Q.i+1} de ${Q.ids.length}${Q.n?` · sabia ${Q.ok} de ${Q.n}`:''}</div>
+   <div class="card"><div class="tag">${esc(x.m)} · ${esc(x.a)}</div>${x.s||q.g?`<div class="sub" style="margin-top:2px">${esc([x.s,q.g].filter(Boolean).join(' · '))}</div>`:''}${r&&r.h?`<div class="sub" style="margin-top:2px">já vista ${r.h.length}x (${r.ok?'sabia':'não sabia'} da última)</div>`:''}
+   <div class="sim-enun" style="margin-top:8px">${br(q.p)}</div>
+   ${Q.ver?`<div class="sim-com"><b>Resposta</b><div style="margin-top:6px">${br(q.r)}</div></div>
+     <div class="row" style="gap:8px;margin-top:12px"><button class="btn grow ${mk==='n'?'p':''}" onclick="qqMarca(false)">Não sabia</button><button class="btn grow ${mk==='s'?'p':''}" onclick="qqMarca(true)">Sabia</button></div>
+     <div class="row" style="margin-top:10px"><button class="btn s" onclick="qqProb()">Texto com problema?</button></div>`
+   :`<div class="row" style="margin-top:12px"><button class="btn p grow" onclick="S.qqS.ver=true;render()">Mostrar resposta</button></div>`}
+   <div class="row" style="gap:8px;margin-top:8px"><button class="btn grow" ${Q.i>0?'':'disabled'} onclick="qqVai(S.qqS.i-1)">← Anterior</button><button class="btn grow" onclick="qqVai(S.qqS.i+1)">${Q.i+1<Q.ids.length?'Pular →':'Terminar'}</button></div></div>`}
+async function qqMarca(ok){const Q=S.qqS,id=Q.ids[Q.i],td=iso(T());if(Q.m[Q.i])return qqVai(Q.i+1);
+  Q.m[Q.i]=ok?'s':'n';Q.n++;if(ok)Q.ok++;
+  const o=qrDe(id)||{h:[]},n={h:[...(o.h||[]),{d:td,ok}].slice(-6),ok,rev:ok?null:iso(T()+3),n:(o.n||0)+1};S.qr=S.qr||{};S.qr[id]=n;qqVai(Q.i+1);
+  try{await S.db.collection('qresp').doc(id).set(n)}catch(e){toast('Não foi possível salvar')}}
+async function qqProb(){const id=S.qqS.ids[S.qqS.i];try{await S.db.collection('qprob').doc(id).set({id,d:iso(T()),t:Date.now()});toast('Anotado: vou revisar o texto desta pergunta')}catch(e){toast('Não foi possível anotar agora')}}
 function qbItKey(it){return it&&(it.appId||it.id||it.cid)}
 /* questões do banco ligadas a um assunto do ciclo (pelo id do assunto ou pelo cid do conteúdo novo) */
 function qbDoIt(it){if(!S.qb||!it)return [];const s=new Set();const out=[];for(const k of [it.appId,it.id,it.cid])if(k&&S.qb.byIt[k])for(const q of S.qb.byIt[k])if(!s.has(q.id)){s.add(q.id);out.push(q)}return out}
@@ -1547,7 +1587,7 @@ function qbFiltra(){const F=S.qF||(S.qF={m:'',it:'',sit:'nf',o:''}),td=iso(T());
     if(F.it){if(q.it!==F.it)return false}else if(F.m&&qbAss(q).m!==F.m)return false;
     const r=qrDe(q.id);
     if(F.sit==='nf')return !r;if(F.sit==='er')return r&&r.ok===false;if(F.sit==='dv')return r&&r.dv;if(F.sit==='rv')return r&&r.rev&&r.rev<=td;return true})}
-function vQ(){if(S.qs)return qsHtml();
+function vQ(){if(S.qs)return qsHtml();if(S.qqS)return qqSesHtml();if(S.qqOn)return qqHtml();
   if(!S.qb)return `<h1>Questões</h1><div class="empty">Carregando o banco de questões…</div>`;
   const F=S.qF||(S.qF={m:'',it:'',sit:'nf',o:''}),td=iso(T()),all=S.qb.all;
   if(!all.length)return `<h1>Questões</h1><div class="msg">Nenhuma questão disponível neste aparelho ainda. Com internet, o app baixa o banco na próxima abertura.</div>`;
@@ -1563,6 +1603,7 @@ function vQ(){if(S.qs)return qsHtml();
    <label class="sub" style="margin-top:8px;display:block">Situação</label><div class="row" style="gap:6px;flex-wrap:wrap">${[['nf','Não feitas'],['er','Erradas'],['dv','Com dúvida'],['td','Todas']].map(([k,l])=>`<button class="btn s ${F.sit===k?'p':''}" onclick="S.qF.sit='${k}';render()">${l}</button>`).join('')}</div>
    <label class="sub" style="margin-top:8px;display:block">Origem</label><div class="row" style="gap:6px;flex-wrap:wrap">${[['','Todas'],['est','Estratégia'],['prova','Provas anteriores'],['ined','Inéditas'],['sim','Outros simulados']].filter(([k])=>!k||all.some(q=>k==='est'?(q.o==='passo'||q.o==='curso'):q.o===k)).map(([k,l])=>`<button class="btn s ${F.o===k?'p':''}" onclick="S.qF.o='${k}';render()">${l}</button>`).join('')}</div>
    <div class="row sp" style="margin-top:12px"><b>${L.length} ${L.length===1?'questão':'questões'}</b><button class="btn p" ${L.length?'':'disabled'} onclick="qsIni(qbFiltra().map(q=>q.id))">Começar</button></div></div>`;
+  if(S.qqIx&&S.qqIx.n){const d=qqDue().length;h+=`<div class="card row sp" style="margin-top:10px;padding:10px 14px"><div class="sub"><b style="color:var(--fg,inherit)">Questionários de revisão</b> · ${S.qqIx.n} perguntas abertas do Estratégia${d?` · <b>${d} para rever</b>`:''}</div><button class="btn s" onclick="qqAbre()">Abrir</button></div>`}
   /* resumo por matéria */
   h+=`<h2>Por matéria</h2><div class="card">`+mats.map(m=>{const Lm=all.filter(q=>qbAss(q).m===m),s=qbStats(Lm);return `<div class="hist row sp"><div class="grow"><b>${esc(m)}</b><div class="sub">${s.f} de ${s.n} feitas${s.fa?' · '+pc(s.ac/s.fa,0)+' de acerto na 1ª vez':''}</div></div><button class="btn s" onclick="S.qF={m:decodeURIComponent('${encodeURIComponent(m)}'),it:'',sit:'nf',o:''};render();scrollTo(0,0)">Ver</button></div>`}).join('')+`</div>`;
   return h}
