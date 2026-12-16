@@ -1,0 +1,25 @@
+{
+  "name": "Ciclo Engenharia",
+  "short_name": "Ciclo Engenharia",
+  "description": "Ciclo de estudos, questões e simulado para Engenheiro Químico da INB (FGV) e, depois da prova, para Engenharia de Petróleo da Petrobras.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f4ef",
+  "theme_color": "#1f5eff",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
