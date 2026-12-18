@@ -101,7 +101,7 @@ mark.hl{background:rgba(255,212,0,.55);color:inherit;border-radius:2px;padding:0
 </style>
 <div class="wrap" id="app"><div class="empty">Carregando…</div></div>
 <nav id="nav"></nav><div id="ov"></div><div id="toast"></div>
-<script>window.RC_VER='17/12/2026 · 439dfef';window.RC_GH={owner:'jeffchristiansouza-sketch',repo:'revisao-concursos',branch:"dados",dir:"dados"};</script>
+<script>window.RC_VER='18/12/2026 · 90cce08';window.RC_GH={owner:'jeffchristiansouza-sketch',repo:'revisao-concursos',branch:"dados",dir:"dados"};</script>
 <script>
 /* Revisão Concursos — versão fora do Claude.
    Substitui o armazenamento do Claude (claude.use('db') e claude.use('downloads')) por:
@@ -1358,7 +1358,7 @@ function cicUpcoming(n){
     if(k==='DISC'){const nd=S.cic.filter(x=>x.k==='DISC'&&!x.simTent).length+ord;b.nd=nd;b.tema0=S.ciclo.disc[nd%S.ciclo.disc.length];b.tema=dcTroca()[nd]||b.tema0;b.modo='Estudo de caso: 40 min escrevendo + 20 min corrigindo com o espelho. Antes, 5 min no baralho Discursiva TRT do Anki'}
     else if(k==='MANUT'){b.modo='Revisões vencidas no app de assuntos fora do edital do TRT (pensando no próximo TRT)';b.manut='manut'}
     else if(k==='REVE'){b.modo='Questões dos assuntos com pior acerto nas últimas 3 semanas (inclui o que você registrou na correção dos simulados)';b.manut='reve'}
-    else if(k==='SIM'){const n=S.cic.filter(x=>x.k==='SIM').length+ord+1;b.tema='Simulado completo nº '+n;b.modo=ENG?'Faça o simulado da aba Simulados: 60 questões em até 4 horas, como na prova. Se não couber em um dia, use Pausar e sair. Ao entregar, o app oferece concluir este bloco. Conta 3 blocos.':'Faça o próximo simulado inédito da aba Simulados (60 objetivas + estudo de caso, 4h). Ao entregar, o app oferece concluir este bloco. Conta 3 blocos.';b.peso=3}
+    else if(k==='SIM'){const n=S.cic.filter(x=>x.k==='SIM').length+ord+1;const ns=(S.sims||[]).filter(x=>/^sim\d/.test(x.id)&&!(S.tents||[]).some(t=>t.sim===x.id&&t.fim)).sort((a,b)=>(a.n||0)-(b.n||0))[ord];b.tema=ns?(ns.nome||ns.titulo||'Simulado inédito nº '+ns.n):'Simulado completo nº '+n;b.modo=ENG?'Faça o simulado da aba Simulados: 60 questões em até 4 horas, como na prova. Se não couber em um dia, use Pausar e sair. Ao entregar, o app oferece concluir este bloco. Conta 3 blocos.':'Faça o próximo simulado inédito da aba Simulados (60 objetivas + estudo de caso, 4h). Ao entregar, o app oferece concluir este bloco. Conta 3 blocos.';b.peso=3}
     else if(k==='CORR'){b.modo='Corrija o simulado, registre os erros por assunto no app e crie flashcards'}
     else if(k==='SUM'){b.modo='Súmulas e OJs do TST mais cobradas (processo e direito material) + teses do STF'}
     else if(k==='ERR'){b.modo='Releia só o que você errou ou grifou. Nada de conteúdo novo.'}
