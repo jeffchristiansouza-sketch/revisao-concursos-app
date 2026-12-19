@@ -101,7 +101,7 @@ mark.hl{background:rgba(255,212,0,.55);color:inherit;border-radius:2px;padding:0
 </style>
 <div class="wrap" id="app"><div class="empty">Carregando…</div></div>
 <nav id="nav"></nav><div id="ov"></div><div id="toast"></div>
-<script>window.RC_VER='18/12/2026 · c6b609e';window.RC_ED={"pref": "rceng_", "nome": "Ciclo Engenharia", "perfil": "eng", "sync": 1, "kit": "simulados/kit.json", "desc": "Ciclo de estudos, questões e simulado para Engenheiro Químico da INB (FGV) e, depois da prova, para Engenharia de Petróleo da Petrobras."};window.RC_GH={owner:'jeffchristiansouza-sketch',repo:'ciclo-engenharia-dados',branch:"main",dir:"dados"};</script>
+<script>window.RC_VER='19/12/2026 · 2957ce1';window.RC_ED={"pref": "rceng_", "nome": "Ciclo Engenharia", "perfil": "eng", "sync": 1, "kit": "simulados/kit.json", "desc": "Ciclo de estudos, questões e simulado para Engenheiro Químico da INB (FGV) e, depois da prova, para Engenharia de Petróleo da Petrobras."};window.RC_GH={owner:'jeffchristiansouza-sketch',repo:'ciclo-engenharia-dados',branch:"main",dir:"dados"};</script>
 <script>
 /* Revisão Concursos — versão fora do Claude.
    Substitui o armazenamento do Claude (claude.use('db') e claude.use('downloads')) por:
@@ -1288,7 +1288,7 @@ function cicBancoHtml(k,it,QB){const meta=k==='INB'||ENG?15:20,td=iso(T());
   let passos=ler.map(x=>`<li><b>${esc(x.f.replace(/^\d+\.\s*/,''))}</b>: ${esc(x.q)}</li>`).join('');
   const ids=JSON.stringify(falta.map(q=>q.id)).replace(/"/g,"'"),idsR=JSON.stringify(rv.map(q=>q.id)).replace(/"/g,"'");
   passos+=`<li><b>Questões no app</b>: ${feitas.length} de ${QB.length} feitas${aval?` (${ac1} de ${aval} certas na 1ª vez)`:''}
-    <div class="row" style="gap:6px;margin-top:6px;flex-wrap:wrap">${falta.length?`<button class="btn p s" onclick="qsIni(${ids},'cic')">${falta.length===1?'Fazer a que falta':`Fazer as ${falta.length} que faltam`}</button>`:''}${rv.length?`<button class="btn s" onclick="qsIni(${idsR},'cic')">Refazer ${rv.length} ${rv.length===1?'errada':'erradas'}</button>`:''}</div></li>`+(ENG?'':qqCicHtml(QB));
+    <div class="row" style="gap:6px;margin-top:6px;flex-wrap:wrap">${falta.length?`<button class="btn p s" onclick="qsIni(${ids},'cic')">${falta.length===1?'Fazer a que falta':`Fazer as ${falta.length} que faltam`}</button>`:''}${rv.length?`<button class="btn s" onclick="qsIni(${idsR},'cic')">Refazer ${rv.length} ${rv.length===1?'errada':'erradas'}</button>`:''}</div></li>`
   const resto=Math.max(0,meta-H.q-(H.q?0:falta.length));
   passos+=H.q>=meta?`<li>Com as ${H.q} questões de hoje, o bloco está completo.</li>`
     :`<li><b>TEC Concursos</b> (${filt}): ${H.q?`faltam ${meta-H.q} para fechar o bloco`:falta.length>=meta?'só se sobrar tempo':`umas ${resto} para completar ${meta}`}.</li>`;
@@ -1393,7 +1393,7 @@ function vCic(){
   if(!ENG)h+=cicFlash();
   /* Dispositivos-chave: desligado em 21/11/2026 (os cartões foram para o Anki, baralho Discursiva TRT) */
   h+=`<h2>Próximo bloco</h2><div class="card cic-next"><div class="row sp"><div class="tag">${esc(b.nome)}</div><span class="badge b-neu">${b.peso?'~3h':'~1h'}</span></div>
-   ${cicItemHtml(b,rm)}<div class="cic-modo">${esc(b.modo)}</div>${b.sg&&b.sg.it&&!b.manut?cicFontesHtml(b.k,b.sg.it):''}${b.k==='DISC'?dcBtnHtml(b):''}
+   ${cicItemHtml(b,rm)}<div class="cic-modo">${esc(b.modo)}</div>${b.sg&&b.sg.it&&!b.manut?cicFontesHtml(b.k,b.sg.it):''}${b.sg&&b.sg.it&&!b.manut?qqMetaHtml(b):''}${b.k==='DISC'?dcBtnHtml(b):''}
    <div class="row" style="margin-top:12px;flex-wrap:wrap"><button class="btn p" onclick="cicOpen(0)">Concluir bloco</button>${b.sg&&!b.sg.simp?`<button class="btn s" onclick="cicTrocar('${b.k}')">Outro assunto</button>`:''}<button class="btn s" onclick="cicAdiar()">Adiar</button></div></div>`;
   if(b.k==='DISC'&&S.dcOpen&&!S.dcAd)h+=dcHtml(b);
   const ad=S.cic.filter(x=>x.st==='adiado').sort((a,b)=>a.t-b.t);
@@ -1542,6 +1542,24 @@ async function qqLoad_(){S.qqCarr=true;
 /* ciclo: questionário da aula do Passo que tem mais questões do banco ligadas ao assunto do bloco (index.json qq.k = perguntas por capítulo) */
 function qqKeys(QB){const K=(S.qqIx&&S.qqIx.k)||{},c={};QB.forEach(q=>{const m=/^PE\.([A-Z]+)\.(\d+)\./.exec(q.id);if(m&&K[m[1]+'.'+m[2]]){const k=m[1]+'.'+m[2];c[k]=(c[k]||0)+1}});
   const mx=Math.max(0,...Object.values(c));return Object.keys(c).filter(k=>c[k]===mx)}
+/* meta do bloco: 5 perguntas do questionário (as "Não sabia" vencidas primeiro, depois as novas, depois as vistas há mais tempo) */
+const QQ_META=5;
+function qqKeysIt(it,QB){const K=(S.qqIx&&S.qqIx.k)||{},L=(S.qqIx&&S.qqIx.it)||{},o=new Set(qqKeys(QB||[]));
+  [it.cid,it.id,it.appId].forEach(x=>{if(x&&L[x])L[x].forEach(k=>{if(K[k])o.add(k)})});
+  if(!o.size&&QQ_SIG[it.m]){const TT=(S.qqIx&&S.qqIx.t)||{},pal=t=>new Set((t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').split(/[^a-z0-9]+/).filter(w=>w.length>4)),P=pal(it.a+' '+(it.s||''));
+    let best=null,bs=0;Object.keys(TT).forEach(k=>{if(!k.startsWith(QQ_SIG[it.m]+'.'))return;const W=pal(TT[k]);let c=0;W.forEach(w=>{if(P.has(w))c++});if(c>bs){bs=c;best=k}});if(best)o.add(best)}   // sem questões ligadas: aula de nome mais parecido
+  return [...o]}
+function qqMetaIds(ids){const td=iso(T()),R=id=>qrDe(id),ult=id=>{const r=R(id);return r&&r.h&&r.h.length?r.h[r.h.length-1].d:''};
+  const due=ids.filter(id=>{const r=R(id);return r&&r.rev&&r.rev<=td}),nov=ids.filter(id=>!R(id)),vis=ids.filter(id=>{const r=R(id);return r&&!(r.rev&&r.rev<=td)}).sort((a,b)=>ult(a)<ult(b)?-1:ult(a)>ult(b)?1:0);
+  return [...due,...nov,...vis].slice(0,QQ_META)}
+function qqMetaHtml(b){if(ENG||['SIM','CORR','DISC'].includes(b.k)||!S.qqIx)return '';const it=b.sg.it,ks=qqKeysIt(it,qbDoIt(it));if(!ks.length)return '';
+  if(!S.qq)qqLoad();const td=iso(T()),ids=S.qq?qqIdsK(ks):[],n=S.qq?ids.length:ks.reduce((t,k)=>t+(S.qqIx.k[k]||0),0);
+  const hoje=ids.filter(id=>{const r=qrDe(id);return r&&r.h&&r.h.some(x=>x.d===td)}).length,due=ids.filter(id=>{const r=qrDe(id);return r&&r.rev&&r.rev<=td}).length,ok=hoje>=QQ_META;
+  const prop=ks.some(k=>k.startsWith('P.'));
+  return `<div class="card" style="margin-top:8px;padding:10px 12px"><div class="row sp" style="gap:8px;align-items:center"><div class="grow"><b>Questionário de revisão</b> · meta: ${QQ_META} perguntas
+    <div class="sub">${ok?'✓ Meta de hoje cumprida':`${hoje} de ${QQ_META} hoje`} · ${n} perguntas ${prop?'do app':'do Estratégia'}${due?` · <b>${due} para rever</b>`:''}</div></div>
+    <button class="btn s ${ok?'':'p'}" onclick='qqMeta(${JSON.stringify(ks)})'>${ok?'Fazer mais 5':`Fazer ${QQ_META} perguntas`}</button></div></div>`}
+async function qqMeta(ks){if(!S.qq){toast('Baixando o questionário…');await qqLoad()}const ids=qqMetaIds(qqIdsK(ks));if(!ids.length)return toast('Não foi possível abrir o questionário agora');qqIni(ids);S.qqS.ori='cic';go('q')}
 function qqIdsK(keys){const o=[];if(S.qq)S.qq.mats.forEach(m=>m.aulas.forEach(a=>a.sec.forEach(s=>{if((s.k||[]).some(k=>keys.includes(k)))s.qs.forEach(q=>o.push(q.id))})));return o}
 function qqCicHtml(QB){const ks=qqKeys(QB);if(!ks.length)return '';const n=ks.reduce((t,k)=>t+S.qqIx.k[k],0);
   if(!S.qq)qqLoad();const ids=qqIdsK(ks),vis=ids.filter(id=>qrDe(id)).length,nao=ids.filter(id=>{const r=qrDe(id);return r&&r.ok===false}).length;
