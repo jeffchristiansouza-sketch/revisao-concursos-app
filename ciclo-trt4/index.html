@@ -102,7 +102,7 @@ mark.hl{background:rgba(255,212,0,.55);color:inherit;border-radius:2px;padding:0
 </style>
 <div class="wrap" id="app"><div class="empty">Carregando…</div></div>
 <nav id="nav"></nav><div id="ov"></div><div id="toast"></div>
-<script>window.RC_VER='25/12/2026 · 66cf75a';window.RC_ED={pref:"rct4_",nome:"Ciclo TRT4"};</script>
+<script>window.RC_VER='25/12/2026 · 0bc7905';window.RC_ED={pref:"rct4_",nome:"Ciclo TRT4"};</script>
 <script>
 /* Revisão Concursos — versão fora do Claude.
    Substitui o armazenamento do Claude (claude.use('db') e claude.use('downloads')) por:
@@ -1546,10 +1546,10 @@ async function qqLoad_(){S.qqCarr=true;
 function qqKeys(QB){const K=(S.qqIx&&S.qqIx.k)||{},c={};QB.forEach(q=>{const m=/^PE\.([A-Z]+)\.(\d+)\./.exec(q.id);if(m&&K[m[1]+'.'+m[2]]){const k=m[1]+'.'+m[2];c[k]=(c[k]||0)+1}});
   const mx=Math.max(0,...Object.values(c));return Object.keys(c).filter(k=>c[k]===mx)}
 /* meta do bloco: 5 perguntas do questionário (as "Não sabia" vencidas primeiro, depois as novas, depois as vistas há mais tempo) */
-const QQ_META=5;
+const QQ_META=5,QQ_GEN=new Set(['direito','direitos','processo','parte','geral','gerais','disposicoes','teoria','codigo','civil','sobre','jurisprudencia']);   // palavras que não identificam o assunto
 function qqKeysIt(it,QB){const K=(S.qqIx&&S.qqIx.k)||{},L=(S.qqIx&&S.qqIx.it)||{},o=new Set(qqKeys(QB||[]));
   [it.cid,it.id,it.appId].forEach(x=>{if(x&&L[x])L[x].forEach(k=>{if(K[k])o.add(k)})});
-  if(!o.size&&QQ_SIG[it.m]){const TT=(S.qqIx&&S.qqIx.t)||{},pal=t=>new Set((t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').split(/[^a-z0-9]+/).filter(w=>w.length>4)),P=pal(it.a+' '+(it.s||''));
+  if(!o.size&&QQ_SIG[it.m]){const TT=(S.qqIx&&S.qqIx.t)||{},pal=t=>new Set((t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').split(/[^a-z0-9]+/).filter(w=>w.length>4&&!QQ_GEN.has(w))),P=pal(it.a+' '+(it.s||''));
     let best=null,bs=0;Object.keys(TT).forEach(k=>{if(!k.startsWith(QQ_SIG[it.m]+'.'))return;const W=pal(TT[k]);let c=0;W.forEach(w=>{if(P.has(w))c++});if(c>bs){bs=c;best=k}});if(best)o.add(best)}   // sem questões ligadas: aula de nome mais parecido
   return [...o]}
 function qqMetaIds(ids){const td=iso(T()),R=id=>qrDe(id),ult=id=>{const r=R(id);return r&&r.h&&r.h.length?r.h[r.h.length-1].d:''};
