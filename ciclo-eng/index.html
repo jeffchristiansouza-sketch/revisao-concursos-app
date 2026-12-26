@@ -102,7 +102,7 @@ mark.hl{background:rgba(255,212,0,.55);color:inherit;border-radius:2px;padding:0
 </style>
 <div class="wrap" id="app"><div class="empty">Carregando…</div></div>
 <nav id="nav"></nav><div id="ov"></div><div id="toast"></div>
-<script>window.RC_VER='26/12/2026 · 455512d';window.RC_ED={"pref": "rceng_", "nome": "Ciclo Engenharia", "perfil": "eng", "sync": 1, "kit": "simulados/kit.json", "desc": "Ciclo de estudos, questões e simulado para Engenheiro Químico da INB (FGV) e, depois da prova, para Engenharia de Petróleo da Petrobras."};window.RC_GH={owner:'jeffchristiansouza-sketch',repo:'ciclo-engenharia-dados',branch:"main",dir:"dados"};</script>
+<script>window.RC_VER='26/12/2026 · a84b222';window.RC_ED={"pref": "rceng_", "nome": "Ciclo Engenharia", "perfil": "eng", "sync": 1, "kit": "simulados/kit.json", "desc": "Ciclo de estudos, questões e simulado para Engenheiro Químico da INB (FGV) e, depois da prova, para Engenharia de Petróleo da Petrobras."};window.RC_GH={owner:'jeffchristiansouza-sketch',repo:'ciclo-engenharia-dados',branch:"main",dir:"dados"};</script>
 <script>
 /* Revisão Concursos — versão fora do Claude.
    Substitui o armazenamento do Claude (claude.use('db') e claude.use('downloads')) por:
@@ -1186,8 +1186,8 @@ function cicRowMap(){const m=new Map();if(M)for(const r of M.rows)m.set(r.key,r)
 function cicFeito(pred){return S.cic.filter(x=>x.st==='feito'&&pred(x)).length}
 function cicResolve(k0,ord){
   if(k0==='RLINF'){const n=S.cic.filter(x=>x.k0==='RLINF').length+ord;return n%2?'INF':'RL'}
-  if(k0==='ESP'){const n=S.cic.filter(x=>x.k0==='ESP').length+ord;return ['ADM','DH','CON','CIV'][n%4]}   /* reta final: específica da vez */
-  if(k0==='GER'){const n=S.cic.filter(x=>x.k0==='GER').length+ord;return ['POR','RL','INF'][n%3]}
+  if(k0==='ESP'){const n=S.cic.filter(x=>x.k0==='ESP').length+ord;return ['ADM','DH','CIV','ADM','CON'][n%5]}   /* reta final: específica da vez */
+  if(k0==='GER'){const n=S.cic.filter(x=>x.k0==='GER').length+ord;return (ENG?['POR','RL','INF']:['INF','RL','POR'])[n%3]}
   return k0}
 function cicMatsCiclo(){if(!S._cicMats||S._cicMatsN!==S.items.length){const s=new Set();for(const [k,l] of Object.entries(S.ciclo.filas)){if(k==='INB'&&iso(T())>'2027-01-10')continue;for(const x of l)s.add(cicLive(k,x).m)}S._cicMats=s;S._cicMatsN=S.items.length}return S._cicMats}
 /* nome atual da matéria k no cadastro (acompanha renomeações, ex.: Raciocínio Lógico -> Raciocínio Lógico-Matemático) */
@@ -1211,26 +1211,32 @@ function cicIncNum(k,raw){const s=raw.inc||'';let m=s.match(/([\d]+(?:,\d+)?)\s*
   if(/Edital/.test(s))return 10;return 3}
 const CIC_W={inc:0.55,weak:0.45,novo:0.6,gap:21,due:0.3};
 function cicLastMap(){const st=S.cic.length;if(S._lt&&S._lt.st===st)return S._lt.m;const m=new Map();
-  for(const x of S.cic)if(x.st==='feito'&&x.m){const key=keyOf(x.m,x.a,x.s),d=dn(x.d);if(!(m.get(key)>=d))m.set(key,d)}
+  for(const x of S.cic)if(x.st==='feito')for(const y of [x,...(x.jt||[])]){if(!y.m)continue;const key=keyOf(y.m,y.a,y.s),d=dn(x.d);if(!(m.get(key)>=d))m.set(key,d)}
   S._lt={st,m};return m}
+/* bloco com assuntos curtos juntos: item da fila com junto:[ids]. Sai da lista o que já teve bloco */
+function cicJunto(k,it){if(!it||!it.junto||!it.junto.length)return [];const lt=cicLastMap();return it.junto.map(id=>cicLive(k,{id})).filter(x=>x.appId&&!lt.has(cicItemKey(k,x)))}
+/* pouco estudado: nenhum bloco no ciclo e no máximo CIC_POUCO questões (1 de 1 em simulado não é domínio) */
+const CIC_POUCO=6;
+function cicPouco(k,it,rm,lt){const key=cicItemKey(k,it),r=rm.get(key);return !lt.has(key)&&(!r||(r.qTot||0)<=CIC_POUCO)}
 /* prioridade dinâmica: (incidência + fraqueza atual) × tempo desde o último bloco do ciclo; assunto ainda sem bloco ganha bônus */
 function cicRank(k){const fila=S.ciclo.filas[k]||[],t=T(),rm=cicRowMap(),lt=cicLastMap(),seen=new Set(),out=[],W=CIC_W;
   fila.forEach((raw,idx)=>{const it=cicLive(k,raw),key=cicItemKey(k,it);if(seen.has(key))return;seen.add(key);
-    const r=rm.get(key),inc=cicIncNum(k,raw),p=r&&r.pHist!=null?r.pHist:null,last=lt.has(key)?lt.get(key):null;
-    /* integra com a aba Hoje: sessão registrada fora do ciclo também conta como estudo recente; revisão vencida no app sobe na fila */
+    const r=rm.get(key),inc=cicIncNum(k,raw),jl=ENG?[]:cicJunto(k,it),eu=!ENG&&cicPouco(k,it,rm,lt),pouco=eu||jl.some(x=>cicPouco(k,x,rm,lt)),p=!eu&&r&&r.pHist!=null?r.pHist:null,last=lt.has(key)?lt.get(key):null;
+    /* sessão registrada fora do ciclo também conta como estudo recente; revisão vencida no app sobe na fila */
     const appLast=r&&r.U?r.M:null, any=Math.max(last==null?-1e9:last,appLast==null?-1e9:appLast), age=any<-1e8?null:t-any;
     const venc=!!(r&&r.ativo&&r.AS!=null&&r.AS<=t), atraso=venc?t-r.AS:0;
     const base=W.inc*Math.min(inc,25)/25+W.weak*Math.min(1,(p==null?0.3:1-p)/0.4)+0.02*(fila.length-idx)/fila.length;
     /* conteúdo novo = nunca estudado (nem no ciclo nem fora dele); o que já foi estudado no app entra como revisão */
-    const nov=last==null&&appLast==null&&p==null;
+    const nov=pouco||(last==null&&appLast==null&&p==null);
     let sc=nov?base+W.novo:(age==null?base:base*Math.min(1,age/W.gap));
     if(venc) sc+=W.due*(0.5+0.5*Math.min(1,atraso/14));
-    out.push({it,idx,key,sc,inc,p,age,last,appLast,venc,atraso,nov,recent:age!=null&&age<4})});
+    if(pouco) sc+=0.4;   /* nenhum assunto do edital pode ficar para trás: o pouco estudado passa à frente de qualquer revisão */
+    out.push({it,idx,key,sc,inc,p,age,last,appLast,venc,atraso,nov,pouco,q:r&&r.qTot||0,recent:!pouco&&age!=null&&age<4})});
   out.sort((a,b)=>(a.recent-b.recent)||(b.sc-a.sc));return out}
-function cicWhy(x){const parts=[];if(x.it.inc)parts.push('incidência '+x.it.inc);parts.push(x.p==null?'acerto ainda não medido':'acerto '+pc(x.p,0));
+function cicWhy(x){const parts=[];if(x.it.inc)parts.push('incidência '+x.it.inc);parts.push(x.pouco?(x.q?`só ${x.q} ${x.q===1?'questão feita':'questões feitas'}`:'nunca estudado'):x.p==null?'acerto ainda não medido':'acerto '+pc(x.p,0));
   parts.push(x.last==null?'ainda sem bloco no ciclo':(t=>t===0?'último bloco hoje':'último bloco há '+t+(t===1?' dia':' dias'))(T()-x.last));
   if(x.venc) parts.push(x.atraso>0?'revisão vencida há '+x.atraso+(x.atraso===1?' dia':' dias'):'revisão vence hoje');
-  else if(x.appLast!=null&&(x.last==null||x.appLast>x.last)&&T()-x.appLast<7) parts.push('revisado na aba Hoje há '+(T()-x.appLast)+' d');
+  else if(x.appLast!=null&&(x.last==null||x.appLast>x.last)&&T()-x.appLast<7) parts.push('estudado fora do ciclo há '+(T()-x.appLast)+' d');
   return parts.join(' · ')}
 /* sugestão de assunto para a matéria k; ord = quantos blocos da mesma matéria vêm antes na fila */
 function cicSuggest(k,ord,f){
@@ -1383,7 +1389,7 @@ function cicItemHtml(b,rm){
   const sub=it.s&&it.s!=='Todo o conteúdo do assunto'?it.s:'';
   return `<div class="ttl">${esc(it.a)}</div>${sub?`<div class="sub">${esc(sub)}</div>`:''}
   <div class="meta">${it.inc?`<span>Incidência <b>${esc(it.inc)}</b></span>`:''}${r?`<span>Acerto <b>${pc(r.pHist,0)}</b></span><span>Questões <b>${r.qTot}</b></span>`:`<span style="color:var(--media)"><b>Ainda não está no app</b></span>`}</div>
-  ${it.nota?`<div class="sub" style="margin-top:4px">${esc(it.nota)}</div>`:''}${sg.why?`<div class="sub" style="margin-top:4px"><b>Por que agora:</b> ${esc(sg.why)}</div>`:''}`;
+  ${it.nota?`<div class="sub" style="margin-top:4px">${esc(it.nota)}</div>`:''}${cicJunto(b.k,it).map(x=>{const y={nota:(S.ciclo.juntoNota||{})[x.appId]};return `<div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--line)"><div class="tag">E, no mesmo bloco</div><b>${esc(x.a)}</b><div class="sub">${esc(x.s)}</div>${y.nota?`<div class="sub" style="margin-top:4px">${esc(y.nota)}</div>`:''}</div>`}).join('')}${sg.why?`<div class="sub" style="margin-top:4px"><b>Por que agora:</b> ${esc(sg.why)}</div>`:''}`;
 }
 function provaTxt(){const x=provaAtual();if(!x)return '';if(!x.data)return esc(x.nome)+' · sem data';const d=dn(x.data)-T();return esc(x.nome)+' · '+(d>0?d+(d===1?' dia':' dias'):'é hoje')}
 function vCic(){
@@ -1461,8 +1467,8 @@ function cicPick(k,idx){const r=M&&M.rows.find(r=>r.idx===idx);if(!r)return toas
   S.cicPick={k,m:r.it.m,a:r.it.a,s:r.it.s,d:iso(T())};try{localStorage.setItem(LP+'rc_cicpick',JSON.stringify(S.cicPick))}catch(e){}render();scrollTo(0,0)}
 function cicTrocar(k){S.cicPick=null;S.cicAlt=S.cicAlt||{};S.cicAlt[k+'|0']=(S.cicAlt[k+'|0']||0)+1;render()}
 /* ---- concluir / adiar ---- */
-function cicSnap(b){const o={f:b.f,p:b.p,k0:b.k0,k:b.k,lbl:b.tema||(b.sg?(b.sg.simp?b.sg.lbl:b.sg.it.a+(b.sg.it.s&&b.sg.it.s!=='Todo o conteúdo do assunto'?' · '+b.sg.it.s:'')):b.nome)};
-  if(b.sg&&b.sg.simp)o.tipo='simpasso'; if(b.sg&&b.sg.it){o.m=b.sg.it.m||S.ciclo.nomes[b.k];o.a=b.sg.it.a;o.s=b.sg.it.s;o.qi=b.sg.idx} return o}
+function cicSnap(b){const o={f:b.f,p:b.p,k0:b.k0,k:b.k,lbl:b.tema||(b.sg?(b.sg.simp?b.sg.lbl:b.sg.it.a+(b.sg.it.s&&b.sg.it.s!=='Todo o conteúdo do assunto'?' · '+b.sg.it.s:'')+cicJunto(b.k,b.sg.it).map(x=>' + '+(x.a===b.sg.it.a?x.s:x.a)).join('')):b.nome)};
+  if(b.sg&&b.sg.simp)o.tipo='simpasso'; if(b.sg&&b.sg.it){o.m=b.sg.it.m||S.ciclo.nomes[b.k];o.a=b.sg.it.a;o.s=b.sg.it.s;o.qi=b.sg.idx;const j=cicJunto(b.k,b.sg.it);if(j.length)o.jt=j.map(x=>({id:x.appId,m:x.m,a:x.a,s:x.s}))} return o}
 function cicOpen(i){const U=cicUpcoming(1);S.cm={b:U.out[0],snap:cicSnap(U.out[0])};render()}
 /* desfaz o adiamento: o bloco volta a ser o próximo da sequência (a posição dele fica livre de novo) */
 async function cicVoltar(id){const x=S.cic.find(y=>y._id===id);if(!x)return;
@@ -1493,7 +1499,7 @@ function cicEdClose(){S.cicEdId=null;render()}
 async function cicEdSave(){const x=S.cic.find(y=>y._id===S.cicEdId);if(!x)return cicEdClose();const q=Math.floor(+$('#ce-q').value||0),ac=Math.floor(+$('#ce-ac').value||0);
   if(ac<0||ac>q)return toast('Acertos inválidos');const se=cicSesDo(x);
   const {_id,...d}=x;d.q=q;d.ac=ac;Object.assign(x,{q,ac});
-  if(se){se.q=q;se.ac=ac}S.cicEdId=null;recalc();render();
+  if(se){se.q=Math.max(0,q-(x.jq||0));se.ac=Math.min(se.q,Math.max(0,ac-(x.jac||0)))}S.cicEdId=null;recalc();render();
   try{await S.db.collection('ciclo').doc(_id).set(clean(d));if(se){const {_id:sid,...sd}=se;await S.db.collection('sessoes').doc(sid).set(clean(sd))}toast('Bloco corrigido'+(se?proxTxt(se.m,se.a,se.s):''))}catch(e){toast('Não foi possível salvar')}}
 function cicSomaTec(){const b=S.cm&&S.cm.b;if(!b||!b.sg||!b.sg.it)return;const ph=cicPassoHoje(b.sg.it),tq=+($('#cm-tq').value||0),ta=+($('#cm-tac').value||0);
   $('#cm-q').value=ph.q+tq;if(ph.acOk)$('#cm-ac').value=ph.ac+ta}
@@ -1556,14 +1562,14 @@ function qqKeysIt(it,QB){const K=(S.qqIx&&S.qqIx.k)||{},L=(S.qqIx&&S.qqIx.it)||{
 function qqMetaIds(ids){const td=iso(T()),R=id=>qrDe(id),ult=id=>{const r=R(id);return r&&r.h&&r.h.length?r.h[r.h.length-1].d:''};
   const due=ids.filter(id=>{const r=R(id);return r&&r.rev&&r.rev<=td}),nov=ids.filter(id=>!R(id)),vis=ids.filter(id=>{const r=R(id);return r&&!(r.rev&&r.rev<=td)}).sort((a,b)=>ult(a)<ult(b)?-1:ult(a)>ult(b)?1:0);
   return [...due,...nov,...vis].slice(0,QQ_META)}
-function qqMetaHtml(b){if(ENG||['SIM','CORR','DISC'].includes(b.k)||!S.qqIx)return '';const it=b.sg.it,ks=qqKeysIt(it,qbDoIt(it));if(!ks.length)return '';
+function qqMetaHtml(b){if(ENG||['SIM','CORR','DISC'].includes(b.k)||!S.qqIx)return '';const it=b.sg.it,ks=[...new Set([{...it,junto:null},...cicJunto(b.k,it)].flatMap(x=>qqKeysIt(x,qbDoIt(x))))];if(!ks.length)return '';
   if(!S.qq)qqLoad();const td=iso(T()),ids=S.qq?qqIdsK(ks):[],n=S.qq?ids.length:ks.reduce((t,k)=>t+(S.qqIx.k[k]||0),0);
   const hoje=ids.filter(id=>{const r=qrDe(id);return r&&r.h&&r.h.some(x=>x.d===td)}).length,due=ids.filter(id=>{const r=qrDe(id);return r&&r.rev&&r.rev<=td}).length,ok=hoje>=QQ_META;
   const prop=ks.some(k=>k.startsWith('P.'));
   return `<div class="card" style="margin-top:8px;padding:10px 12px"><div class="row sp" style="gap:8px;align-items:center"><div class="grow"><b>Questionário de revisão</b> · meta: ${QQ_META} perguntas
     <div class="sub">${ok?'✓ Meta de hoje cumprida':`${hoje} de ${QQ_META} hoje`} · ${n} perguntas ${prop?'do app':'do Estratégia'}${due?` · <b>${due} para rever</b>`:''}</div></div>
-    <button class="btn s ${ok?'':'p'}" onclick='qqMeta(${JSON.stringify(ks)})'>${ok?'Fazer mais 5':`Fazer ${QQ_META} perguntas`}</button></div></div>`}
-async function qqMeta(ks){if(!S.qq){toast('Baixando o questionário…');await qqLoad()}const ids=qqMetaIds(qqIdsK(ks));if(!ids.length)return toast('Não foi possível abrir o questionário agora');qqIni(ids);S.qqS.ori='cic';go('q')}
+    <button class="btn s ${ok?'':'p'}" onclick='qqMeta(${JSON.stringify(ks)})'>${ok?'Fazer mais 5':`Fazer ${QQ_META} perguntas`}</button></div>${ks.some(k=>k.startsWith('P.'))?`<button class="btn s" style="margin-top:8px" onclick='qqCic(${JSON.stringify(ks.filter(k=>k.startsWith('P.')))})'>Ler todas as perguntas do app sobre o assunto</button>`:''}</div>`}
+async function qqMeta(ks){if(!S.qq){toast('Baixando o questionário…');await qqLoad()}const LL=ks.map(k=>qqIdsK([k])),mix=[];for(let i=0;LL.some(l=>i<l.length);i++)LL.forEach(l=>{if(i<l.length&&!mix.includes(l[i]))mix.push(l[i])});const ids=qqMetaIds(mix);if(!ids.length)return toast('Não foi possível abrir o questionário agora');qqIni(ids);S.qqS.ori='cic';go('q')}
 function qqIdsK(keys){const o=[];if(S.qq)S.qq.mats.forEach(m=>m.aulas.forEach(a=>a.sec.forEach(s=>{if((s.k||[]).some(k=>keys.includes(k)))s.qs.forEach(q=>o.push(q.id))})));return o}
 function qqCicHtml(QB){const ks=qqKeys(QB);if(!ks.length)return '';const n=ks.reduce((t,k)=>t+S.qqIx.k[k],0);
   if(!S.qq)qqLoad();const ids=qqIdsK(ks),vis=ids.filter(id=>qrDe(id)).length,nao=ids.filter(id=>{const r=qrDe(id);return r&&r.ok===false}).length;
@@ -1612,7 +1618,7 @@ async function qqMarca(ok){const Q=S.qqS,id=Q.ids[Q.i],td=iso(T());if(Q.m[Q.i])r
 async function qqProb(){const id=S.qqS.ids[S.qqS.i];try{await S.db.collection('qprob').doc(id).set({id,d:iso(T()),t:Date.now()});toast('Anotado: vou revisar o texto desta pergunta')}catch(e){toast('Não foi possível anotar agora')}}
 function qbItKey(it){return it&&(it.appId||it.id||it.cid)}
 /* questões do banco ligadas a um assunto do ciclo (pelo id do assunto ou pelo cid do conteúdo novo) */
-function qbDoIt(it){if(!S.qb||!it)return [];const s=new Set();const out=[];for(const k of [it.appId,it.id,it.cid])if(k&&S.qb.byIt[k])for(const q of S.qb.byIt[k])if(!s.has(q.id)){s.add(q.id);out.push(q)}return out}
+function qbDoIt(it){if(!S.qb||!it)return [];const s=new Set();const out=[];for(const k of [it.appId,it.id,it.cid,...(it.junto||[])])if(k&&S.qb.byIt[k])for(const q of S.qb.byIt[k])if(!s.has(q.id)){s.add(q.id);out.push(q)}return out}
 function qbMatDe(q){if(q.o==='ined'||!S.items)return qbAss(q).m;return qbAss(q).m}
 function qbAss(q){const x=S.items.find(i=>i.id===q.it||i.cic===q.it);if(x)return {m:x.m,a:x.a,s:x.s};
   for(const [k,fila] of Object.entries((S.ciclo&&S.ciclo.filas)||{})){const r=fila.find(i=>i.id===q.it||i.cid===q.it);if(r)return {m:r.m||(S.ciclo.nomes[k]||k),a:r.a,s:r.s}}
@@ -1780,15 +1786,18 @@ function cicSelChange(){const e=$('#cm-new');if(!e)return;const sel=$('#cm-it');
   else e.innerHTML=''}
 async function cicSave(){
   const {b,snap,adId}=S.cm; const today=iso(T()); const d={...snap,st:'feito',d:today,t:Date.now()}; delete d._id;
-  let ses=null, cad=null;
+  let ses=null, cad=null; const sesJ=[];
   if(b.k==='DISC'){const n=parseFloat(String($('#cm-nota').value).replace(',','.'));if(isNaN(n)||n<0||n>10)return toast('Informe a nota de 0 a 10');d.nota=Math.round(n*10)/10;d.lbl=$('#cm-tema').value.trim()||d.lbl;
     if(b.free){const dt=$('#cm-dt')&&$('#cm-dt').value;if(dt)d.d=dt;const f=cicFase(T());d.f=f.n;d.k0='DISC';d.k='DISC';
       if($('#cm-antes')&&$('#cm-antes').checked){d.fora=true;delete d.p}
       else{const c=cicConsumed(f);let p=cicFirstFree(f),g=0;while(g<f.seq.length*3&&(c.has(p)||f.seq[p%f.seq.length]!=='DISC')){p++;g++}
         if(f.seq[p%f.seq.length]==='DISC'&&!c.has(p))d.p=p;else{d.fora=true;delete d.p}}}}
-  else {const qe=$('#cm-q'),ae=$('#cm-ac');const q=qe?+qe.value||0:0,ac=ae?+ae.value||0:0;if(ac>q)return toast('Acertos maior que questões');if(q){d.q=q;d.ac=ac}
+  else {const qe=$('#cm-q'),ae=$('#cm-ac');let q=qe?+qe.value||0:0,ac=ae?+ae.value||0:0;if(ac>q)return toast('Acertos maior que questões');if(q){d.q=q;d.ac=ac}
     const sel=$('#cm-it');
     if(sel){const i=+sel.value;if(i>=0){const o=S.cmOpts[i];d.m=o.m;d.a=o.a;d.s=o.s;d.lbl=o.a+(o.s&&o.s!=='Todo o conteúdo do assunto'?' · '+o.s:'');
+      /* assuntos juntos: as questões do app vão para o assunto de cada uma; o resto fica no principal */
+      if(d.jt&&!(o.a===snap.a&&o.s===snap.s))delete d.jt;
+      if(d.jt){d.lbl+=d.jt.map(x=>' + '+(x.a===o.a?x.s:x.a)).join('');let sq=0,sa=0;for(const x of d.jt){const h=qbHoje({id:x.id});if(h.q&&sq+h.q<=q&&sa+h.ac<=ac&&q-sq-h.q>=ac-sa-h.ac){sq+=h.q;sa+=h.ac;sesJ.push({m:x.m,a:x.a,s:x.s,q:h.q,ac:h.ac})}}if(sq){d.jq=sq;d.jac=sa;q-=sq;ac-=sa}}
       const fila=S.ciclo.filas[b.k]||[];const qi=fila.findIndex(x=>{const l=cicLive(b.k,x);return l.a===o.a&&l.s===o.s&&l.m===o.m});if(qi>=0)d.qi=qi;
       const exists=M.rows.some(r=>r.key===keyOf(o.m,o.a,o.s)); const cb=$('#cm-cad');
       if(!exists&&cb&&cb.checked){cad={id:'n'+Date.now().toString(36),m:o.m,a:o.a,s:o.s,peso:(o.m==='Legislação TRT4/CNJ'?3:o.peso||3),d0:today};if(o.cid)cad.cic=o.cid;}
@@ -1803,6 +1812,7 @@ async function cicSave(){
     else{const id='c'+Date.now().toString(36);S.cic.push({...d,_id:id});render();await S.db.collection('ciclo').doc(id).set(d)}
     if(cad){S.items.push(cad);recalc();await saveItems()}
     if(ses) await addSes(ses);
+    for(const x of sesJ){await new Promise(r=>setTimeout(r,3));await addSes({d:today,...x,tipo:'Questões',motivo:'',obs:CICLO+' · bloco com assuntos juntos',n:S.ses.filter(s=>s.d===today).length+1})}
     S.cicAlt={};S.cicPick=null;try{localStorage.removeItem(LP+'rc_cicpick')}catch(e){}toast(ses?'Bloco concluído e revisão registrada'+proxTxt(ses.m,ses.a,ses.s):cad?'Bloco concluído e assunto cadastrado':'Bloco concluído');
   }catch(e){toast('Não foi possível salvar: tente de novo')}
   render();
