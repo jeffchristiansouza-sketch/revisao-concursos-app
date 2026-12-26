@@ -102,7 +102,7 @@ mark.hl{background:rgba(255,212,0,.55);color:inherit;border-radius:2px;padding:0
 </style>
 <div class="wrap" id="app"><div class="empty">Carregando…</div></div>
 <nav id="nav"></nav><div id="ov"></div><div id="toast"></div>
-<script>window.RC_VER='25/12/2026 · 0bc7905';window.RC_ED={pref:"rct4_",nome:"Ciclo TRT4"};</script>
+<script>window.RC_VER='26/12/2026 · 6bb394f';window.RC_ED={pref:"rct4_",nome:"Ciclo TRT4"};</script>
 <script>
 /* Revisão Concursos — versão fora do Claude.
    Substitui o armazenamento do Claude (claude.use('db') e claude.use('downloads')) por:
@@ -1588,7 +1588,7 @@ function qqHtml(){const top=`<div class="row sp"><h1 style="margin:0">Questioná
     h+=`<div class="hist row sp"><div class="grow"><b>${esc(u.t)}</b><div class="sub">${vis?`${vis} de ${u.ids.length} vistas${nao?` · ${nao} não sabia`:''}${rv?` · <b>${rv} para rever</b>`:''}`:`${u.ids.length} perguntas`}</div></div><button class="btn s ${vis&&vis<u.ids.length?'p':''}" onclick='qqIni(${JSON.stringify(u.ids)},1)'>${!vis?'Começar':vis<u.ids.length?'Continuar':'Refazer'}</button></div>`}));
   return h+`</div>`}
 function qqIni(ids,cont){if(!ids||!ids.length)return toast('Nada para rever');let i=0;if(cont){const k=ids.findIndex(id=>!qrDe(id));if(k>0)i=k}
-  S.qqS={ids,i,ver:false,ok:0,n:0,m:{}};S.qqOn=true;render();scrollTo(0,0)}
+  S.qqS={ids,i,ver:false,ok:0,n:0,m:{}};S.qFoco='qq';S.qqOn=true;render();scrollTo(0,0)}
 function qqVai(i){const Q=S.qqS;if(i<0)return;Q.i=Math.min(i,Q.ids.length);Q.ver=!!Q.m[Q.i];render();scrollTo(0,0)}
 function qqSesHtml(){const Q=S.qqS;
   if(Q.i>=Q.ids.length)return `<h1>Questionários</h1><div class="card"><div class="ttl">Fim desta lista</div><div class="sub" style="margin-top:6px">${Q.n?`Você sabia ${Q.ok} de ${Q.n}. As que não sabia voltam para rever em 3 dias.`:'Nenhuma pergunta marcada nesta vez.'}</div><div class="row" style="margin-top:12px;flex-wrap:wrap"><button class="btn" onclick="qqVai(S.qqS.ids.length-1)">← Voltar às perguntas</button>${Q.ori?`<button class="btn p" onclick="S.qqS=null;S.qqOn=false;go('cic')">Voltar ao ciclo</button>`:''}<button class="btn ${Q.ori?'':'p'}" onclick="S.qqS=null;render();scrollTo(0,0)">Fechar</button></div></div>`;
@@ -1625,7 +1625,8 @@ function qbFiltra(){const F=S.qF||(S.qF={m:'',it:'',sit:'nf',o:''}),td=iso(T());
     if(F.it){if(q.it!==F.it)return false}else if(F.m&&qbAss(q).m!==F.m)return false;
     const r=qrDe(q.id);
     if(F.sit==='nf')return !r;if(F.sit==='er')return r&&r.ok===false;if(F.sit==='dv')return r&&r.dv;if(F.sit==='rv')return r&&r.rev&&r.rev<=td;return true})}
-function vQ(){if(S.qs)return qsHtml();if(S.qqS)return qqSesHtml();if(S.qqOn)return qqHtml();
+function vQ(){if(S.qqS&&(S.qFoco==='qq'||!S.qs))return qqSesHtml();if(S.qs)return qsHtml();if(S.qqS)return qqSesHtml();   /* a lista aberta por último fica na frente; ao fechá-la, volta a outra */
+if(S.qqOn)return qqHtml();
   if(!S.qb)return `<h1>Questões</h1><div class="empty">Carregando o banco de questões…</div>`;
   const F=S.qF||(S.qF={m:'',it:'',sit:'nf',o:''}),td=iso(T()),all=S.qb.all;
   if(!all.length)return `<h1>Questões</h1><div class="msg">Nenhuma questão disponível neste aparelho ainda. Com internet, o app baixa o banco na próxima abertura.</div>`;
@@ -1649,7 +1650,7 @@ function qbRevHoje(){const td=iso(T());return S.qb.all.filter(q=>{const r=qrDe(q
 /* sessão: uma questão por vez */
 function qsIni(ids,ori){if(!ids||!ids.length)return toast('Nenhuma questão nesse filtro');
   hlApaga(ids.filter(id=>{const r=qrDe(id);return r&&r.h&&r.h.length}).map(id=>'q:'+id+'|'));   // refazer: as marcações da vez anterior não voltam
-  S.qs={ids,i:0,sel:null,ver:false,risc:{},dv:false,ok:0,n:0,ori:ori||null,st:{}};go('q')}
+  S.qFoco='qs';S.qs={ids,i:0,sel:null,ver:false,risc:{},dv:false,ok:0,n:0,ori:ori||null,st:{}};go('q')}
 /* navegação livre: cada questão da sessão guarda o próprio estado (resposta, cortes, dúvida) */
 function qsVai(i){const Q=S.qs;if(i<0||i>Q.ids.length)return;Q.st=Q.st||{};Q.st[Q.i]={sel:Q.sel,ver:Q.ver,risc:Q.risc,dv:Q.dv};
   const o=Q.st[i]||{sel:null,ver:false,risc:{},dv:false};Q.i=i;Q.sel=o.sel;Q.ver=o.ver;Q.risc=o.risc||{};Q.dv=o.dv;render();scrollTo(0,0)}
