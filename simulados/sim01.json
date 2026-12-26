@@ -1,6 +1,6 @@
 {
  "id": "sim01",
- "versao": 3,
+ "versao": 4,
  "n": 1,
  "titulo": "Simulado inédito nº 1",
  "criado": "2026-10-31",
@@ -47,9 +47,9 @@
    "enun": "No contexto, a expressão \"vigilância difusa\" (2º parágrafo) refere-se a",
    "alts": [
     "a fiscalização exercida pelo Estado sobre o cumprimento da jornada de trabalho.",
-    "o controle de ponto realizado nas fábricas do século XX.",
-    "uma pressão dispersa e constante, que não tem forma definida, mas faz o trabalhador sentir-se sempre disponível.",
-    "a liberdade efetivamente conquistada pelo trabalhador que atua em casa.",
+    "o controle de ponto realizado nas fábricas do século XX, agora transferido para a casa.",
+    "uma pressão dispersa e constante, que mantém o trabalhador sempre disponível.",
+    "a liberdade efetivamente conquistada pelo trabalhador que passou a atuar em casa.",
     "um sistema formal de monitoramento instalado pelas empresas nos equipamentos dos empregados."
    ],
    "gab": "C",
@@ -72,10 +72,10 @@
    },
    "enun": "A frase final do texto — \"um relógio que nunca para não marca o tempo: apenas o consome\" — funciona, na argumentação, como",
    "alts": [
-    "refutação da tese apresentada no 1º parágrafo.",
-    "digressão sem relação com o restante do texto.",
-    "síntese metafórica da ideia de que o trabalho ininterrupto esvazia o tempo de vida.",
-    "concessão a um argumento contrário, que o autor passa a admitir.",
+    "refutação, por meio de metáfora, da tese apresentada no 1º parágrafo do texto.",
+    "digressão de tom poético, sem relação com a argumentação desenvolvida no texto.",
+    "síntese metafórica de que o trabalho ininterrupto esvazia o tempo de vida.",
+    "concessão a um argumento contrário, que o autor passa a admitir ao concluir o texto.",
     "exemplo concreto que comprova estatisticamente a tese do autor."
    ],
    "gab": "C",
@@ -412,7 +412,7 @@
     "O processo não foi distribuído ou o juiz despachou."
    ],
    "gab": "D",
-   "com": "A negação de \"Se p, então q\" é \"p e não q\". (E) e (A) são EQUIVALENTES à condicional (não q → não p; não p ou q), não negações. Seu acerto em equivalências está em 63%: vale um flashcard com as três formas.",
+   "com": "A negação de \"Se p, então q\" é \"p e não q\". (E) e (A) são EQUIVALENTES à condicional (não q → não p; não p ou q), não negações.",
    "fc": {
     "f": "Negação e equivalências de \"Se p, então q\".",
     "v": "Negação: p E não q (mantém a primeira e nega a segunda).\nEquivalentes: \"Se não q, então não p\" (contrapositiva) e \"não p OU q\".\nA FCC costuma oferecer as equivalentes como se fossem a negação."
@@ -430,11 +430,11 @@
    },
    "enun": "Nos termos do Regimento Interno do Tribunal Regional do Trabalho da 4ª Região, para efeitos legais e regimentais, a antiguidade dos Desembargadores será determinada, sucessivamente,",
    "alts": [
-    "pela nomeação ou promoção, pela posse, pelo tempo de serviço público federal e pelo tempo de serviço na magistratura.",
-    "pela idade, pela posse, pelo tempo de serviço na magistratura e pela nomeação ou promoção.",
-    "pelo tempo de serviço na magistratura, pela posse e pela idade, vedado o critério do tempo de serviço público federal.",
-    "pela posse, pela nomeação ou promoção, pelo tempo de serviço na magistratura, pelo tempo de serviço público federal e, havendo empate pelos demais critérios, pela idade.",
-    "pela posse e, havendo empate, por sorteio realizado pelo Tribunal Pleno."
+    "pela nomeação ou promoção, pela posse, pelo tempo de serviço na magistratura, pelo tempo de serviço público federal e pela idade.",
+    "pela posse, pela nomeação ou promoção, pelo tempo de serviço público federal, pelo tempo de serviço na magistratura e pela idade.",
+    "pela posse, pelo tempo de serviço na magistratura, pela nomeação ou promoção, pelo tempo de serviço público federal e pela idade.",
+    "pela posse, pela nomeação ou promoção, pelo tempo de serviço na magistratura, pelo tempo de serviço público federal e pela idade.",
+    "pela posse, pela nomeação ou promoção, pela idade, pelo tempo de serviço na magistratura e pelo tempo de serviço público federal."
    ],
    "gab": "D",
    "com": "Art. 9º do RI-TRT4: I – posse; II – nomeação ou promoção; III – tempo de serviço na magistratura; IV – tempo de serviço público federal; V – idade, quando houver empate pelos demais critérios. Pelo parágrafo único, o exercício prevalece quando não for concomitante com a posse, desde que formalmente prorrogado.",
@@ -455,10 +455,10 @@
    },
    "enun": "De acordo com o Regimento Interno do TRT da 4ª Região, com as alterações do Assento Regimental nº 05/2025, constituem cargos de direção do Tribunal os de",
    "alts": [
-    "Presidente, Corregedor Regional, Ouvidor e Ouvidor da Mulher e das Ações Afirmativas.",
-    "Presidente, Vice-Presidente Jurisdicional, Corregedor Regional e Ouvidor.",
-    "Presidente e Vice-Presidente Institucional, apenas, sendo os demais cargos de assessoramento.",
-    "Presidente, Vice-Presidente, Corregedor Regional e Vice-Corregedor Regional.",
+    "Presidente, Vice-Presidente Institucional e de Atuação em Demandas Coletivas, Corregedor Regional e Ouvidor da Mulher e das Ações Afirmativas.",
+    "Presidente, Vice-Presidente Institucional e de Atuação em Demandas Coletivas, Vice-Presidente Jurisdicional e Ouvidor.",
+    "Presidente, Vice-Presidente Institucional e de Atuação em Demandas Coletivas, Vice-Presidente Jurisdicional e Diretor da Escola Judicial.",
+    "Presidente, Vice-Presidente Institucional e de Atuação em Demandas Coletivas, Corregedor Regional e Vice-Corregedor Regional.",
     "Presidente, Vice-Presidente Institucional e de Atuação em Demandas Coletivas, Vice-Presidente Jurisdicional e Corregedor Regional."
    ],
    "gab": "E",
@@ -480,14 +480,14 @@
    },
    "enun": "Segundo o Código de Conduta e Valores Éticos do TRT4, com as alterações da Portaria GP.TRT4 nº 2.808/2025, após analisar os elementos disponíveis sobre potencial infração, o Comitê de Ética e Integridade remeterá o processo",
    "alts": [
-    "sempre à Corregedoria Regional, qualquer que seja o agente apontado como infrator.",
-    "ao Órgão Especial, quando o apontado for o Presidente do Tribunal.",
-    "à Presidência do Tribunal, quando o apontado for desembargador ou servidor com atuação nas unidades vinculadas ao segundo grau; à Corregedoria Regional, quando for magistrado de primeiro grau ou servidor com atuação nas unidades vinculadas ao primeiro grau; e à Vice-Presidência Institucional e de Atuação em Demandas Coletivas, quando o apontado for o Presidente do Tribunal.",
-    "ao Conselho Nacional de Justiça, quando o apontado for magistrado de qualquer grau.",
-    "à Ouvidoria, que decidirá sobre a aplicação de penalidade."
+    "à Corregedoria Regional, quando o apontado for desembargador ou magistrado de primeiro grau.",
+    "ao Órgão Especial, quando o apontado for o Presidente do Tribunal ou o Corregedor Regional.",
+    "à Presidência do Tribunal, quando o apontado for desembargador ou servidor do segundo grau.",
+    "à Presidência do Tribunal, quando o apontado for magistrado ou servidor do primeiro grau.",
+    "à Vice-Presidência Jurisdicional, quando o apontado for o Presidente do Tribunal."
    ],
    "gab": "C",
-   "com": "Art. 18, I a III, do Código (redação da Portaria 2.808/2025). O procedimento começa de ofício ou por denúncia fundamentada (art. 16), e o processo tramita com sigilo (art. 17). Não constatada a infração, o processo é arquivado (art. 21).",
+   "com": "Art. 18, I a III, do Código (redação da Portaria 2.808/2025). O procedimento começa de ofício ou por denúncia fundamentada (art. 16), e o processo tramita com sigilo (art. 17). Não constatada a infração, o processo é arquivado (art. 21). Vai à Presidência do Tribunal: desembargador ou servidor com atuação nas unidades vinculadas ao segundo grau. À Corregedoria Regional: magistrado de primeiro grau ou servidor das unidades vinculadas ao primeiro grau. À Vice-Presidência Institucional e de Atuação em Demandas Coletivas: o Presidente do Tribunal.",
    "fc": {
     "f": "Código de Conduta do TRT4: para onde o Comitê de Ética remete o processo, conforme o apontado (art. 18)?",
     "v": "À Presidência: desembargador ou servidor de unidade vinculada ao 2º grau.\nÀ Corregedoria Regional: magistrado de 1º grau ou servidor de unidade vinculada ao 1º grau.\nÀ Vice-Presidência Institucional e de Atuação em Demandas Coletivas: quando o apontado for o Presidente do Tribunal.\nO procedimento começa de ofício ou por denúncia fundamentada (art. 16) e tramita em sigilo (art. 17)."
@@ -530,10 +530,10 @@
    },
    "enun": "De acordo com a Resolução CNJ nº 400/2021, com as alterações posteriores, a Comissão Gestora do Plano de Logística Sustentável (PLS) deve ser presidida por",
    "alts": [
-    "servidor indicado pelo CNJ e composta por representantes da sociedade civil.",
-    "magistrado e composta exclusivamente por magistrados de primeiro grau.",
-    "magistrado e composta por, no mínimo, 5 servidores titulares de unidade, abrangendo necessariamente as áreas de gestão estratégica, sustentabilidade e compras ou aquisições.",
-    "servidor titular da unidade de sustentabilidade e composta por, no mínimo, 3 servidores.",
+    "magistrado e composta por, no mínimo, 3 servidores da unidade de sustentabilidade.",
+    "magistrado e composta exclusivamente por magistrados de primeiro e de segundo graus.",
+    "magistrado e composta por, no mínimo, 5 servidores titulares de unidade.",
+    "servidor titular da unidade de sustentabilidade e composta por, no mínimo, 5 servidores.",
     "Presidente do Tribunal e composta por, no mínimo, 7 servidores de qualquer área."
    ],
    "gab": "C",
@@ -555,11 +555,11 @@
    },
    "enun": "Sobre a hierarquia dos tratados internacionais de direitos humanos no ordenamento brasileiro, é correto afirmar:",
    "alts": [
-    "os tratados de direitos humanos aprovados em cada Casa do Congresso Nacional, em dois turnos, por três quintos dos votos dos respectivos membros, equivalem às emendas constitucionais.",
-    "todos os tratados de direitos humanos ratificados pelo Brasil têm status de emenda constitucional, independentemente do rito de aprovação.",
-    "a Convenção Americana sobre Direitos Humanos foi aprovada pelo rito do art. 5º, § 3º, da Constituição.",
-    "segundo o STF, os tratados de direitos humanos não aprovados pelo rito especial têm status de lei ordinária.",
-    "os tratados de direitos humanos têm hierarquia inferior à das leis ordinárias, por exigirem decreto presidencial."
+    "os aprovados em cada Casa do Congresso Nacional, em dois turnos, por três quintos dos votos dos respectivos membros, equivalem às emendas constitucionais.",
+    "os aprovados em cada Casa do Congresso Nacional, em turno único, por três quintos dos votos dos respectivos membros, equivalem às emendas constitucionais.",
+    "a Convenção Americana sobre Direitos Humanos equivale às emendas constitucionais, por ter sido aprovada pelo rito especial do art. 5º, § 3º, da Constituição Federal.",
+    "segundo o STF, os não aprovados pelo rito especial têm status de lei ordinária, podendo ser revogados por lei posterior com eles incompatível.",
+    "segundo o STF, os não aprovados pelo rito especial têm status constitucional, por força da cláusula aberta do art. 5º, § 2º, da Constituição."
    ],
    "gab": "A",
    "com": "Art. 5º, § 3º, da CF. Os aprovados sem esse rito têm status SUPRALEGAL (STF, RE 466.343 — prisão do depositário infiel), acima das leis e abaixo da CF. A Convenção Americana (1992) é anterior à EC 45/2004 e tem status supralegal.",
@@ -580,11 +580,11 @@
    },
    "enun": "De acordo com a Convenção Americana sobre Direitos Humanos (Pacto de São José da Costa Rica), têm direito de submeter um caso à decisão da Corte Interamericana de Direitos Humanos",
    "alts": [
-    "somente a Comissão Interamericana, vedada a iniciativa dos Estados.",
-    "os tribunais nacionais, por meio de consulta prejudicial.",
-    "qualquer pessoa ou grupo de pessoas, diretamente.",
+    "somente a Comissão Interamericana de Direitos Humanos, vedada a iniciativa dos Estados-Partes.",
+    "os Estados-Partes, a Comissão Interamericana e os tribunais nacionais, em consulta prejudicial.",
+    "qualquer pessoa ou grupo de pessoas, depois de esgotados os recursos da jurisdição interna.",
     "somente os Estados-Partes e a Comissão Interamericana de Direitos Humanos.",
-    "apenas as organizações não governamentais legalmente reconhecidas."
+    "os Estados-Partes e as organizações não governamentais legalmente reconhecidas."
    ],
    "gab": "D",
    "com": "Art. 61.1 da Convenção: \"Somente os Estados-Partes e a Comissão têm direito de submeter caso à decisão da Corte.\" O indivíduo peticiona à COMISSÃO (art. 44), não diretamente à Corte. Tema de alta incidência (Pacto de São José: 35% no Bizu).",
@@ -630,11 +630,11 @@
    },
    "enun": "A Convenção sobre os Direitos das Pessoas com Deficiência, incorporada ao ordenamento brasileiro com equivalência de emenda constitucional, considera pessoas com deficiência aquelas que têm impedimentos",
    "alts": [
-    "que dispensam qualquer interação com o meio para sua caracterização.",
-    "de longo prazo de natureza física, mental, intelectual ou sensorial, os quais, em interação com diversas barreiras, podem obstruir sua participação plena e efetiva na sociedade em igualdade de condições com as demais pessoas.",
-    "exclusivamente de natureza física, atestados por junta médica oficial.",
-    "temporários decorrentes de acidente de trabalho.",
-    "de qualquer duração que impeçam totalmente o exercício de atividades laborais."
+    "de longo prazo de natureza física, mental, intelectual ou sensorial, que obstruem sua participação na sociedade, independentemente da interação com barreiras.",
+    "de longo prazo de natureza física, mental, intelectual ou sensorial, que, em interação com diversas barreiras, podem obstruir sua participação na sociedade.",
+    "de qualquer duração, de natureza física, mental, intelectual ou sensorial, que, em interação com diversas barreiras, podem obstruir sua participação na sociedade.",
+    "permanentes e irreversíveis, de natureza física ou sensorial, que, em interação com diversas barreiras, podem obstruir sua participação na sociedade.",
+    "de longo prazo de natureza física, mental, intelectual ou sensorial, que as incapacitam para o trabalho e para a vida independente, conforme laudo médico."
    ],
    "gab": "B",
    "com": "Art. 1 da Convenção (Decreto 6.949/2009), reproduzido no art. 2º da Lei 13.146/2015: modelo SOCIAL da deficiência — o impedimento de longo prazo em interação com barreiras. A Convenção foi aprovada pelo rito do art. 5º, § 3º (status de emenda constitucional).",
@@ -655,11 +655,11 @@
    },
    "enun": "A Declaração Universal dos Direitos Humanos, de 1948,",
    "alts": [
-    "é um tratado internacional ratificado pelo Brasil com status de emenda constitucional.",
-    "foi elaborada pela Organização dos Estados Americanos e instituiu a Corte Interamericana.",
-    "previu mecanismos de petições individuais perante o Comitê de Direitos Humanos.",
-    "foi adotada por resolução da Assembleia Geral das Nações Unidas e, embora não seja formalmente um tratado, é reconhecida como expressão de normas de direito internacional consuetudinário.",
-    "trata apenas de direitos civis e políticos, excluídos os direitos sociais."
+    "é tratado internacional ratificado pelo Brasil, com status supralegal, segundo a jurisprudência do Supremo Tribunal Federal.",
+    "foi elaborada pela Organização dos Estados Americanos e instituiu a Corte Interamericana de Direitos Humanos.",
+    "previu o sistema de petições individuais dirigidas ao Comitê de Direitos Humanos das Nações Unidas.",
+    "é resolução da Assembleia Geral das Nações Unidas e expressa normas de direito internacional consuetudinário.",
+    "trata apenas de direitos civis e políticos, tendo remetido os direitos sociais a pacto internacional específico."
    ],
    "gab": "D",
    "com": "A DUDH é a Resolução 217-A (III) da AGNU. Não é tratado, mas tem força de costume internacional e de princípios gerais. Também prevê direitos sociais (arts. 22 a 27). Mecanismos de petição vêm do PIDCP e do seu Protocolo Facultativo.",
@@ -755,11 +755,11 @@
    },
    "enun": "Sobre cópias de segurança (backup), é correto afirmar:",
    "alts": [
-    "a autenticação em dois fatores é um tipo de backup em nuvem.",
-    "o backup diferencial copia os arquivos alterados desde o último backup completo, de modo que a restauração exige o último completo e o último diferencial.",
-    "o backup incremental copia todos os arquivos, alterados ou não, desde o último backup completo.",
-    "o backup incremental exige, na restauração, apenas o último backup incremental realizado.",
-    "o backup completo dispensa armazenamento em local diferente do original."
+    "o backup completo dispensa o armazenamento em local diferente do original, por conter todos os arquivos.",
+    "o backup diferencial copia os arquivos alterados desde o último backup completo.",
+    "o backup incremental copia sempre os arquivos alterados desde o último backup completo.",
+    "a restauração com backups incrementais exige o último completo e apenas o último incremental.",
+    "a restauração com backups diferenciais exige o último completo e todos os diferenciais em sequência."
    ],
    "gab": "B",
    "com": "Diferencial: tudo o que mudou desde o último COMPLETO (restauração = completo + último diferencial). Incremental: o que mudou desde o último backup de QUALQUER tipo (restauração = completo + todos os incrementais em sequência).",
@@ -805,14 +805,14 @@
    },
    "enun": "As empresas Alfa Ltda. e Beta Ltda. têm os mesmos sócios, mas atuam em ramos distintos, com administração e clientes independentes. Um ex-empregado da Alfa pretende responsabilizar a Beta pelos créditos trabalhistas. Nos termos da CLT,",
    "alts": [
-    "não há grupo econômico pela mera identidade de sócios, sendo necessárias a demonstração do interesse integrado, a efetiva comunhão de interesses e a atuação conjunta das empresas.",
-    "o grupo econômico só pode ser reconhecido na fase de execução.",
-    "a Beta responde subsidiariamente, por ser tomadora indireta dos serviços.",
-    "há grupo econômico somente se houver relação de hierarquia, com uma empresa dirigindo as demais.",
-    "há grupo econômico, pois a mera identidade de sócios é suficiente para caracterizá-lo."
+    "não há grupo econômico pela mera identidade de sócios, exigindo-se, entre outros requisitos, a atuação conjunta das empresas.",
+    "há grupo econômico, mas a Beta somente responderá pelos créditos de forma subsidiária, após esgotados os bens da Alfa.",
+    "não há grupo econômico, mas a Beta responde subsidiariamente, por ser beneficiária indireta dos serviços prestados à Alfa.",
+    "não há grupo econômico, pois este exige relação de hierarquia, com uma empresa sob a direção, o controle ou a administração da outra.",
+    "há grupo econômico, pois a identidade de sócios basta para caracterizá-lo, ainda que as empresas tenham administração independente."
    ],
    "gab": "A",
-   "com": "Art. 2º, § 3º, da CLT: \"Não caracteriza grupo econômico a mera identidade de sócios, sendo necessárias, para a configuração do grupo, a demonstração do interesse integrado, a efetiva comunhão de interesses e a atuação conjunta das empresas dele integrantes.\" O § 2º admite o grupo por coordenação, mesmo sem hierarquia. Seu acerto em Responsabilidade Trabalhista está em 78%.",
+   "com": "Art. 2º, § 3º, da CLT: \"Não caracteriza grupo econômico a mera identidade de sócios, sendo necessárias, para a configuração do grupo, a demonstração do interesse integrado, a efetiva comunhão de interesses e a atuação conjunta das empresas dele integrantes.\" O § 2º admite o grupo por coordenação, mesmo sem hierarquia.",
    "fc": {
     "f": "A identidade de sócios basta para caracterizar grupo econômico?",
     "v": "Não. Exigem-se interesse integrado, efetiva comunhão de interesses e atuação conjunta das empresas (art. 2º, § 3º, da CLT).\nO grupo pode ser por subordinação ou por coordenação (§ 2º), e a responsabilidade é solidária."
@@ -831,13 +831,13 @@
    "enun": "Sobre o fracionamento das férias, nos termos da CLT, é correto afirmar que, desde que haja concordância do empregado, as férias poderão ser usufruídas em até",
    "alts": [
     "três períodos, sendo um deles não inferior a 14 dias corridos e os demais não inferiores a 5 dias corridos cada um.",
-    "três períodos, sendo vedado o fracionamento para empregados maiores de 50 anos.",
-    "quatro períodos, sendo um deles não inferior a 14 dias corridos.",
-    "três períodos, cada um não inferior a 10 dias corridos.",
-    "dois períodos, sendo um deles não inferior a 10 dias corridos."
+    "três períodos, sendo um deles não inferior a 10 dias corridos e os demais não inferiores a 5 dias corridos cada um.",
+    "três períodos, sendo um deles não inferior a 14 dias corridos e os demais não inferiores a 7 dias corridos cada um.",
+    "três períodos, não inferiores a 10 dias corridos cada um, vedado o fracionamento aos maiores de 50 anos.",
+    "dois períodos, sendo um deles não inferior a 14 dias corridos, vedado o fracionamento aos maiores de 50 anos."
    ],
    "gab": "A",
-   "com": "Art. 134, § 1º, da CLT. O § 3º veda o início das férias no período de dois dias que antecede feriado ou dia de repouso semanal remunerado. A antiga vedação para menores de 18 e maiores de 50 anos foi revogada pela Reforma. Férias são 37% das questões de duração do trabalho (Passo).",
+   "com": "Art. 134, § 1º, da CLT. O § 3º veda o início das férias no período de dois dias que antecede feriado ou dia de repouso semanal remunerado. A antiga vedação para menores de 18 e maiores de 50 anos foi revogada pela Reforma. Férias são 37% das questões de duração do trabalho (Passo). Regra: até três períodos, um de pelo menos 14 dias e os demais de pelo menos 5 dias corridos cada um.",
    "fc": {
     "f": "Como as férias podem ser fracionadas e quando não podem começar?",
     "v": "Com concordância do empregado, em até 3 períodos: um de no mínimo 14 dias corridos e os demais de no mínimo 5 dias corridos cada (art. 134, § 1º).\nNão podem começar nos 2 dias que antecedem feriado ou repouso semanal remunerado (§ 3º)."
@@ -855,11 +855,11 @@
    },
    "enun": "Pedro trabalha exposto, de forma permanente, a inflamáveis e, ao mesmo tempo, a agente insalubre em grau médio, conforme laudo pericial. Nos termos da CLT,",
    "alts": [
-    "receberá o adicional de periculosidade de 40% sobre o salário mínimo.",
-    "receberá cumulativamente o adicional de periculosidade de 30% e o de insalubridade de 20%.",
-    "não terá direito a adicional, por se tratar de risco inerente à função.",
-    "receberá o adicional de periculosidade de 30% sobre o salário, sem os acréscimos resultantes de gratificações, prêmios ou participações nos lucros, podendo optar pelo adicional de insalubridade que porventura lhe seja devido.",
-    "receberá apenas o adicional de insalubridade, por ser mais específico."
+    "receberá o adicional de periculosidade de 40% sobre o salário mínimo, podendo optar pelo adicional de insalubridade.",
+    "receberá cumulativamente os adicionais de periculosidade, de 30%, e de insalubridade, de 20%, por serem distintos os fatos geradores.",
+    "receberá o adicional de periculosidade de 30% sobre a remuneração, incluídos gratificações, prêmios e participações nos lucros.",
+    "receberá o adicional de periculosidade de 30% sobre o salário, podendo optar pelo adicional de insalubridade.",
+    "receberá apenas o adicional de insalubridade de 20%, que prevalece por ser mais específico, vedada a opção pelo de periculosidade."
    ],
    "gab": "D",
    "com": "Art. 193, §§ 1º e 2º, da CLT: periculosidade de 30% sobre o salário-base, sem acréscimos, e o empregado pode OPTAR pelo de insalubridade (não há cumulação; o TST, no IRR 239-55, afastou a cumulação mesmo por fatos geradores distintos). Insalubridade: 10%, 20% ou 40% (graus mínimo, médio e máximo). Tema de 48% das questões de remuneração.",
@@ -880,11 +880,11 @@
    },
    "enun": "Empregado e empregador decidem, de comum acordo, extinguir o contrato de trabalho, nos termos do art. 484-A da CLT. Nessa hipótese, o empregado",
    "alts": [
-    "receberá por metade o aviso prévio, se indenizado, e a indenização sobre o saldo do FGTS; as demais verbas trabalhistas, na integralidade; poderá movimentar até 80% do FGTS, sem direito ao seguro-desemprego.",
-    "poderá movimentar 100% do FGTS, mas não receberá a indenização de 40%.",
-    "receberá integralmente o aviso prévio e metade das férias proporcionais.",
-    "receberá todas as verbas da dispensa sem justa causa e poderá habilitar-se no seguro-desemprego.",
-    "receberá apenas o saldo de salário e as férias vencidas, sem movimentar o FGTS."
+    "receberá por metade o aviso prévio, se indenizado, e poderá movimentar até 80% do FGTS, sem direito ao seguro-desemprego.",
+    "receberá por metade o aviso prévio, se indenizado, e poderá movimentar até 100% do FGTS, sem direito ao seguro-desemprego.",
+    "receberá integralmente o aviso prévio, se indenizado, e poderá movimentar até 80% do FGTS, sem direito ao seguro-desemprego.",
+    "receberá por metade o aviso prévio, se indenizado, e poderá movimentar até 80% do FGTS, com direito ao seguro-desemprego.",
+    "receberá por metade as férias proporcionais e o décimo terceiro salário e poderá movimentar até 80% do FGTS."
    ],
    "gab": "A",
    "com": "Art. 484-A da CLT: metade do aviso prévio indenizado e da multa do FGTS (20%), demais verbas integrais, saque de até 80% do FGTS (§ 1º) e sem seguro-desemprego (§ 2º). Extinção do contrato é o 2º tema mais cobrado em Direito do Trabalho (18,9%).",
@@ -905,11 +905,11 @@
    },
    "enun": "De acordo com o art. 461 da CLT, com a redação dada pela Lei nº 13.467/2017, para que haja direito à equiparação salarial, é necessário, entre outros requisitos, que",
    "alts": [
-    "o paradigma seja indicado entre empregados que já tenham deixado a empresa há mais de dois anos.",
-    "a diferença de tempo de serviço para o mesmo empregador não seja superior a quatro anos e a diferença de tempo na função não seja superior a dois anos.",
-    "empregado e paradigma trabalhem na mesma localidade, ainda que para empregadores distintos.",
-    "haja quadro de carreira homologado no Ministério do Trabalho.",
-    "a diferença de tempo na função não seja superior a quatro anos, independentemente do tempo de serviço."
+    "a diferença de tempo na função não seja superior a quatro anos e a de tempo de serviço para o mesmo empregador, a dois anos.",
+    "a diferença de tempo na função não seja superior a dois anos e a de tempo de serviço para o mesmo empregador, a quatro anos.",
+    "empregado e paradigma trabalhem na mesma localidade, ainda que em estabelecimentos distintos do mesmo empregador.",
+    "o empregador tenha quadro de carreira homologado no órgão competente, do qual conste a função exercida por ambos.",
+    "o paradigma, contemporâneo ou remoto na função, tenha obtido a vantagem em ação judicial transitada em julgado."
    ],
    "gab": "B",
    "com": "Art. 461, caput e § 1º: mesmo empregador, mesmo estabelecimento empresarial, diferença de tempo de serviço de até 4 anos e na função de até 2 anos. O quadro de carreira AFASTA a equiparação e dispensa homologação (§ 2º); é vedada a indicação de paradigmas remotos (§ 5º).",
@@ -930,11 +930,11 @@
    },
    "enun": "Joana foi dispensada sem justa causa e, dias depois, descobriu que já estava grávida na data da dispensa. O empregador não sabia da gravidez. Considerando a Constituição, o ADCT e a jurisprudência do TST e do STF, Joana",
    "alts": [
-    "tem direito apenas à licença-maternidade de 120 dias, sem garantia de emprego.",
-    "tem garantia de emprego até um ano após o parto.",
-    "só terá direito à estabilidade se comunicar a gravidez ao empregador no prazo de 30 dias da dispensa.",
-    "não tem garantia de emprego, pois o empregador desconhecia a gravidez.",
-    "tem garantia de emprego desde a confirmação da gravidez até cinco meses após o parto, sendo irrelevante o desconhecimento do empregador; a reintegração só é devida durante o período de estabilidade, e, após esse período, a garantia se converte em indenização."
+    "tem direito à licença-maternidade de 120 dias, mas não à garantia de emprego, por já estar dispensada quando descobriu a gravidez.",
+    "tem garantia de emprego até cinco meses após o parto, desde que a gravidez tenha sido atestada antes da dispensa.",
+    "tem garantia de emprego até cinco meses após o parto, desde que comunique a gravidez ao empregador em até 30 dias da dispensa.",
+    "não tem garantia de emprego, pois o desconhecimento da gravidez pelo empregador afasta o direito à reintegração e à indenização.",
+    "tem garantia de emprego até cinco meses após o parto, sendo irrelevante o desconhecimento do empregador."
    ],
    "gab": "E",
    "com": "Art. 10, II, b, do ADCT e Súmula 244, I e II, do TST: o desconhecimento do estado gravídico não afasta a garantia; a reintegração é devida durante o período estabilitário, e depois dele restam os salários e demais direitos do período. O STF (Tema 497) exige apenas a anterioridade da gravidez em relação à dispensa.",
@@ -955,14 +955,14 @@
    },
    "enun": "Sobre o depósito recursal no processo do trabalho, nos termos da CLT, é correto afirmar:",
    "alts": [
-    "é exigido no recurso ordinário, mas nunca no agravo de instrumento.",
-    "é reduzido pela metade para as empresas em recuperação judicial.",
+    "são isentos os microempreendedores individuais, as microempresas, as empresas de pequeno porte e os empregadores domésticos.",
+    "é reduzido pela metade para as empresas em recuperação judicial, as entidades filantrópicas e os empregadores domésticos.",
     "pode ser substituído por fiança bancária ou seguro garantia judicial apenas mediante concordância do recorrido.",
-    "é exigido de todos os recorrentes, inclusive do empregado vencido.",
-    "são isentos os beneficiários da justiça gratuita, as entidades filantrópicas e as empresas em recuperação judicial; o valor é reduzido pela metade para entidades sem fins lucrativos, empregadores domésticos, microempreendedores individuais, microempresas e empresas de pequeno porte."
+    "no agravo de instrumento, corresponde ao valor integral do depósito do recurso que se pretende destrancar.",
+    "são isentos os beneficiários da justiça gratuita, as entidades filantrópicas e as empresas em recuperação judicial."
    ],
    "gab": "E",
-   "com": "Art. 899, §§ 9º e 10, da CLT. O § 11 admite fiança bancária ou seguro garantia judicial em substituição, sem exigir concordância do recorrido. No agravo de instrumento, o depósito corresponde a 50% do valor do depósito do recurso que se pretende destrancar (§ 7º). Recursos são o tema nº 1 (25% no Bizu).",
+   "com": "Art. 899, §§ 9º e 10, da CLT. O § 11 admite fiança bancária ou seguro garantia judicial em substituição, sem exigir concordância do recorrido. No agravo de instrumento, o depósito corresponde a 50% do valor do depósito do recurso que se pretende destrancar (§ 7º). Recursos são o tema nº 1 (25% no Bizu). Reduzido pela metade para entidades sem fins lucrativos, empregadores domésticos, microempreendedores individuais, microempresas e empresas de pequeno porte (§ 9º); isentos: beneficiários da justiça gratuita, entidades filantrópicas e empresas em recuperação judicial (§ 10).",
    "fc": {
     "f": "Depósito recursal: quem é isento e quem paga pela metade?",
     "v": "Isentos: beneficiários da justiça gratuita, entidades filantrópicas e empresas em recuperação judicial (art. 899, § 10).\nMetade: entidades sem fins lucrativos, empregadores domésticos, MEI, microempresas e empresas de pequeno porte (§ 9º).\nPode ser substituído por fiança bancária ou seguro garantia judicial (§ 11)."
@@ -1005,14 +1005,14 @@
    },
    "enun": "Sobre o procedimento sumaríssimo, nos termos da CLT, é correto afirmar:",
    "alts": [
-    "aplica-se a dissídios individuais cujo valor não exceda 40 vezes o salário mínimo, excluídas as demandas em que é parte a Administração Pública direta, autárquica e fundacional; não se fará citação por edital, e cada parte pode indicar no máximo duas testemunhas.",
-    "cada parte pode indicar até três testemunhas, como no rito ordinário.",
-    "o pedido pode ser ilíquido, devendo ser liquidado na sentença.",
-    "aplica-se a dissídios individuais cujo valor não exceda 60 vezes o salário mínimo, inclusive contra a Administração Pública direta.",
-    "admite a citação por edital quando o reclamado estiver em local incerto."
+    "não se aplica às demandas em que é parte a Administração Pública direta, autárquica e fundacional.",
+    "cada parte pode indicar até três testemunhas, que comparecerão à audiência independentemente de intimação.",
+    "o pedido pode ser ilíquido, quando não for possível indicar o seu valor, devendo ser liquidado na sentença.",
+    "aplica-se a dissídios individuais cujo valor não exceda 60 vezes o salário mínimo vigente na data do ajuizamento.",
+    "admite a citação por edital, quando o reclamado criar embaraços ao seu recebimento ou estiver em local incerto."
    ],
    "gab": "A",
-   "com": "Arts. 852-A, 852-B (pedido certo e líquido, vedada a citação por edital) e 852-H, § 2º (até duas testemunhas por parte). No rito ordinário são até três testemunhas (art. 821). Seu acerto em sumário/sumaríssimo está em 72%.",
+   "com": "Arts. 852-A, 852-B (pedido certo e líquido, vedada a citação por edital) e 852-H, § 2º (até duas testemunhas por parte). No rito ordinário são até três testemunhas (art. 821). O rito vale para dissídios individuais de até 40 vezes o salário mínimo (art. 852-A) e não se aplica à Administração Pública direta, autárquica e fundacional (parágrafo único).",
    "fc": {
     "f": "Procedimento sumaríssimo: quais as regras principais?",
     "v": "Causas de até 40 salários mínimos, excluída a Administração direta, autárquica e fundacional.\nPedido certo, determinado e com valor; sem citação por edital, sob pena de arquivamento.\nAté 2 testemunhas por parte (no ordinário, 3)."
@@ -1030,11 +1030,11 @@
    },
    "enun": "Na fase de execução trabalhista, o exequente deixou de cumprir determinação judicial de indicar bens do executado, e o processo ficou paralisado. Nos termos da CLT, a prescrição intercorrente",
    "alts": [
-    "não se aplica ao processo do trabalho.",
-    "depende de requerimento do executado e ocorre em 1 ano.",
-    "ocorre no prazo de 2 anos, contado do momento em que o exequente deixa de cumprir determinação judicial no curso da execução, e pode ser requerida ou declarada de ofício em qualquer grau de jurisdição.",
-    "ocorre no prazo de 5 anos e não pode ser declarada de ofício.",
-    "ocorre no prazo de 2 anos, contado da distribuição da reclamação."
+    "não se aplica ao processo do trabalho, em que a execução pode ser promovida de ofício pelo juiz.",
+    "ocorre no prazo de 2 anos e depende de requerimento do executado, vedada a sua declaração de ofício.",
+    "ocorre no prazo de 2 anos e pode ser declarada de ofício em qualquer grau de jurisdição.",
+    "ocorre no prazo de 5 anos e pode ser declarada de ofício em qualquer grau de jurisdição.",
+    "ocorre no prazo de 2 anos, contado da distribuição da reclamação, e pode ser declarada de ofício."
    ],
    "gab": "C",
    "com": "Art. 11-A, caput e §§ 1º e 2º, da CLT. Note que a contagem começa quando o exequente deixa de cumprir a determinação, e não na distribuição da ação (pegadinha que a FCC usou no TRT4/2022).",
@@ -1055,14 +1055,14 @@
    },
    "enun": "Sobre os honorários advocatícios de sucumbência no processo do trabalho, considerando a CLT e o julgamento da ADI 5766 pelo STF, é correto afirmar:",
    "alts": [
-    "não são devidos nas ações em que a parte esteja assistida por sindicato.",
-    "são fixados entre 10% e 20% sobre o valor da condenação.",
-    "são fixados entre 5% e 15% e, vencido o beneficiário da justiça gratuita, as obrigações ficam sob condição suspensiva de exigibilidade, podendo ser executadas se, nos dois anos subsequentes ao trânsito em julgado, o credor demonstrar que deixou de existir a situação de insuficiência de recursos.",
-    "são sempre descontados dos créditos que o beneficiário da justiça gratuita obtiver em juízo, ainda que em outro processo.",
-    "são devidos apenas pelo empregador vencido."
+    "vencido o beneficiário da justiça gratuita, as obrigações ficam sob condição suspensiva de exigibilidade pelo prazo de cinco anos.",
+    "são fixados entre 10% e 20% sobre o valor que resultar da liquidação da sentença ou do proveito econômico obtido.",
+    "vencido o beneficiário da justiça gratuita, as obrigações ficam sob condição suspensiva de exigibilidade pelo prazo de dois anos.",
+    "são descontados dos créditos que o beneficiário da justiça gratuita vencido obtiver em juízo, ainda que em outro processo.",
+    "são devidos apenas pelo empregador, vedada a sua fixação contra o empregado na hipótese de procedência parcial."
    ],
    "gab": "C",
-   "com": "Art. 791-A, caput e § 4º. O STF (ADI 5766) declarou inconstitucional a parte do § 4º que permitia usar créditos obtidos em juízo, ainda que em outro processo, para pagar os honorários do beneficiário da gratuidade. Ficou a condição suspensiva por 2 anos.",
+   "com": "Art. 791-A, caput e § 4º. O STF (ADI 5766) declarou inconstitucional a parte do § 4º que permitia usar créditos obtidos em juízo, ainda que em outro processo, para pagar os honorários do beneficiário da gratuidade. Ficou a condição suspensiva por 2 anos. Percentual: entre 5% e 15% (caput). Na procedência parcial há sucumbência recíproca (§ 3º).",
    "fc": {
     "f": "Honorários de sucumbência trabalhistas: percentual e situação do beneficiário da justiça gratuita.",
     "v": "De 5% a 15% (art. 791-A).\nO beneficiário pode ser condenado, mas a obrigação fica sob condição suspensiva de exigibilidade por 2 anos após o trânsito em julgado.\nO STF (ADI 5766) vedou usar créditos obtidos em juízo para pagar a verba."
@@ -1080,11 +1080,11 @@
    },
    "enun": "Na audiência inaugural, o reclamado não compareceu, mas seu advogado estava presente, com contestação e documentos. Nos termos da CLT,",
    "alts": [
-    "o reclamado é revel e a contestação não pode ser recebida, pois exige-se a presença pessoal da parte.",
-    "o advogado poderá depor como preposto, desde que seja empregado da empresa.",
-    "ainda que ausente o reclamado, presente o advogado na audiência, serão aceitos a contestação e os documentos eventualmente apresentados.",
-    "o processo será arquivado.",
-    "a audiência será necessariamente adiada, sem qualquer consequência."
+    "o reclamado é revel, e a contestação não pode ser recebida, por ser exigida a presença pessoal da parte ou de preposto.",
+    "o reclamado é revel, mas a contestação pode ser recebida, se o advogado comprovar que é também empregado da empresa.",
+    "ainda que ausente o reclamado, serão aceitos a contestação e os documentos apresentados pelo advogado presente.",
+    "o processo será arquivado, com a condenação do reclamado ao pagamento das custas, ainda que beneficiário da justiça gratuita.",
+    "a audiência será adiada, para que o reclamado compareça pessoalmente ou se faça substituir por preposto."
    ],
    "gab": "C",
    "com": "Art. 844, § 5º, da CLT (Reforma). O arquivamento é a consequência da ausência do RECLAMANTE (art. 844, caput). O preposto não precisa ser empregado da reclamada (art. 843, § 3º).",
@@ -1130,14 +1130,14 @@
    },
    "enun": "Nos termos da Constituição Federal, os Tribunais Regionais do Trabalho compõem-se de, no mínimo,",
    "alts": [
-    "sete juízes, nomeados pelo Presidente da República após aprovação pelo Senado Federal.",
-    "sete juízes, recrutados, quando possível, na respectiva região, e nomeados pelo Presidente da República dentre brasileiros com mais de trinta e menos de setenta anos, sendo um quinto dentre advogados e membros do Ministério Público do Trabalho com mais de dez anos de efetivo exercício, e os demais mediante promoção de juízes do trabalho por antiguidade e merecimento, alternadamente.",
-    "onze juízes, nomeados pelo Presidente do Tribunal Superior do Trabalho.",
-    "sete juízes, todos provenientes da carreira da magistratura trabalhista, vedado o quinto constitucional.",
-    "cinco juízes, sendo um terço dentre advogados."
+    "sete juízes, nomeados pelo Presidente da República, após a aprovação da escolha pela maioria absoluta do Senado Federal.",
+    "sete juízes, nomeados pelo Presidente da República dentre brasileiros com mais de trinta e menos de setenta anos.",
+    "onze juízes, nomeados pelo Presidente da República dentre brasileiros com mais de trinta e cinco e menos de setenta anos.",
+    "sete juízes, sendo um terço dentre advogados e membros do Ministério Público do Trabalho com mais de dez anos de exercício.",
+    "sete juízes, promovidos por antiguidade e merecimento dentre os juízes do trabalho, vedado o quinto constitucional."
    ],
    "gab": "B",
-   "com": "Art. 115 da CF (idade máxima de 70 anos dada pela EC 122/2022). Não há sabatina no Senado para TRT. Tribunais e Juízes do Trabalho são 27,5% das questões de Poder Judiciário, o assunto mais cobrado de Constitucional (26,6%).",
+   "com": "Art. 115 da CF (idade máxima de 70 anos dada pela EC 122/2022). Não há sabatina no Senado para TRT. Tribunais e Juízes do Trabalho são 27,5% das questões de Poder Judiciário, o assunto mais cobrado de Constitucional (26,6%). Os juízes são recrutados, quando possível, na respectiva região; um quinto vem da advocacia e do MPT (mais de dez anos de efetivo exercício), e os demais, por promoção de juízes do trabalho por antiguidade e merecimento, alternadamente.",
    "fc": {
     "f": "Como se compõem os Tribunais Regionais do Trabalho (art. 115 da CF)?",
     "v": "No mínimo 7 juízes, recrutados, quando possível, na região, nomeados pelo Presidente da República entre brasileiros com mais de 30 e menos de 70 anos.\nUm quinto de advogados e membros do MPT com mais de 10 anos; os demais, por promoção de juízes do trabalho.\nNão há sabatina no Senado."
@@ -1155,14 +1155,14 @@
    },
    "enun": "Sobre o Ministério Público da União, nos termos da Constituição Federal,",
    "alts": [
-    "o mandato do Procurador-Geral da República é de quatro anos, vedada a recondução.",
-    "o Procurador-Geral da República é nomeado pelo Presidente da República dentre integrantes da carreira, maiores de trinta e cinco anos, após a aprovação de seu nome pela maioria absoluta do Senado Federal, para mandato de dois anos, permitida a recondução.",
-    "o Procurador-Geral da República pode ser escolhido entre advogados de notável saber jurídico, sem necessidade de pertencer à carreira.",
-    "a destituição do Procurador-Geral da República independe de autorização do Senado.",
-    "os membros do Ministério Público adquirem vitaliciedade após três anos de exercício."
+    "o Procurador-Geral da República é nomeado dentre integrantes da carreira, maiores de trinta e cinco anos, para mandato de dois anos, vedada a recondução.",
+    "o Procurador-Geral da República é nomeado dentre integrantes da carreira, maiores de trinta e cinco anos, para mandato de dois anos, permitida a recondução.",
+    "o Procurador-Geral da República é nomeado dentre membros da carreira ou advogados de notável saber jurídico, para mandato de dois anos, permitida a recondução.",
+    "a destituição do Procurador-Geral da República, por iniciativa do Presidente da República, independe de autorização do Senado Federal.",
+    "os membros do Ministério Público adquirem vitaliciedade após três anos de exercício, não podendo perder o cargo senão por sentença judicial transitada em julgado."
    ],
    "gab": "B",
-   "com": "Art. 128, §§ 1º e 2º, da CF: a destituição por iniciativa do PR depende de autorização da maioria absoluta do Senado. A vitaliciedade é adquirida após DOIS anos (art. 128, § 5º, I, a). Seu acerto em MP e funções essenciais está em 64%: é um dos seus pontos mais fracos.",
+   "com": "Art. 128, §§ 1º e 2º, da CF: a destituição por iniciativa do PR depende de autorização da maioria absoluta do Senado. A vitaliciedade é adquirida após DOIS anos (art. 128, § 5º, I, a). A nomeação do PGR depende da aprovação do nome pela maioria absoluta do Senado Federal.",
    "fc": {
     "f": "Procurador-Geral da República: nomeação, mandato e destituição.",
     "v": "Nomeado pelo Presidente entre integrantes da carreira com mais de 35 anos, após aprovação da maioria absoluta do Senado; mandato de 2 anos, permitida a recondução.\nDestituição por iniciativa do Presidente depende de autorização da maioria absoluta do Senado (art. 128, §§ 1º e 2º)."
@@ -1181,9 +1181,9 @@
    "enun": "Segundo a Constituição Federal, são privativos de brasileiro nato os cargos de",
    "alts": [
     "Presidente da Câmara dos Deputados, Ministro do Supremo Tribunal Federal e oficial das Forças Armadas.",
-    "Presidente da República, Ministro do Superior Tribunal de Justiça e Senador.",
+    "Presidente da República, Ministro do Superior Tribunal de Justiça e Senador da República.",
     "Vice-Presidente da República, Governador de Estado e Ministro do STF.",
-    "Presidente do Senado Federal, Procurador-Geral da República e Ministro do TST.",
+    "Presidente do Senado Federal, Procurador-Geral da República e Ministro do Tribunal Superior do Trabalho.",
     "Ministro de Estado da Justiça, Deputado Federal e carreira diplomática."
    ],
    "gab": "A",
@@ -1205,11 +1205,11 @@
    },
    "enun": "Conceder-se-á mandado de injunção",
    "alts": [
-    "sempre que a falta de norma regulamentadora torne inviável o exercício dos direitos e liberdades constitucionais e das prerrogativas inerentes à nacionalidade, à soberania e à cidadania.",
-    "para proteger direito líquido e certo não amparado por habeas corpus ou habeas data.",
+    "sempre que a falta de norma regulamentadora torne inviável o exercício dos direitos e liberdades constitucionais.",
+    "para proteger direito líquido e certo, não amparado por habeas corpus ou habeas data, contra ilegalidade ou abuso de poder.",
     "para assegurar o conhecimento de informações relativas à pessoa do impetrante constantes de registros públicos.",
-    "para anular ato lesivo ao patrimônio público ou à moralidade administrativa.",
-    "sempre que alguém sofrer violência ou coação em sua liberdade de locomoção."
+    "para anular ato lesivo ao patrimônio público, à moralidade administrativa, ao meio ambiente e ao patrimônio histórico e cultural.",
+    "sempre que alguém sofrer ou se achar ameaçado de sofrer violência ou coação em sua liberdade de locomoção."
    ],
    "gab": "A",
    "com": "Art. 5º, LXXI, da CF. (B) mandado de segurança; (C) habeas data; (D) ação popular; (E) habeas corpus. Clássico da FCC: trocar os remédios entre si.",
@@ -1230,14 +1230,14 @@
    },
    "enun": "Nos termos da Lei nº 14.133/2021, nas alterações unilaterais quantitativas, o contratado será obrigado a aceitar, nas mesmas condições contratuais, acréscimos ou supressões de até",
    "alts": [
-    "25% do valor inicial, inclusive para supressões em reforma de edifício, cujo limite é de 50%.",
-    "30% do valor inicial, salvo em obras, em que o limite é de 60%.",
-    "25% para acréscimos e 50% para supressões, em qualquer contrato.",
-    "50% do valor inicial do contrato, em qualquer caso.",
+    "25% do valor inicial atualizado do contrato e, no caso de reforma de edifício ou de equipamento, de até 50% para acréscimos e supressões.",
+    "30% do valor inicial atualizado do contrato e, no caso de reforma de edifício ou de equipamento, de até 60% para os seus acréscimos.",
+    "25% do valor inicial atualizado do contrato e, no caso de reforma de edifício ou de equipamento, de até 50% para as suas supressões.",
+    "50% do valor inicial atualizado do contrato, limitados a 25% no caso de reforma de edifício ou de equipamento.",
     "25% do valor inicial atualizado do contrato e, no caso de reforma de edifício ou de equipamento, de até 50% para os seus acréscimos."
    ],
    "gab": "E",
-   "com": "Art. 125 da Lei 14.133/2021: 25% do valor inicial atualizado; em reforma de edifício ou de equipamento, 50% apenas para os ACRÉSCIMOS. Alteração dos contratos = 34% das questões de contratos (Passo), e seu acerto em contratos está em 69%.",
+   "com": "Art. 125 da Lei 14.133/2021: 25% do valor inicial atualizado; em reforma de edifício ou de equipamento, 50% apenas para os ACRÉSCIMOS. Alteração dos contratos = 34% das questões de contratos (Passo).",
    "fc": {
     "f": "Lei 14.133: quais os limites das alterações unilaterais quantitativas do contrato?",
     "v": "Até 25% do valor inicial atualizado, para acréscimos ou supressões.\nReforma de edifício ou de equipamento: até 50%, mas só para ACRÉSCIMOS (art. 125)."
@@ -1305,14 +1305,14 @@
    },
    "enun": "De acordo com a Lei nº 11.079/2004, é vedada a celebração de contrato de parceria público-privada",
    "alts": [
-    "cujo valor seja inferior a R$ 20.000.000,00.",
-    "cujo prazo de vigência seja superior a 20 anos.",
-    "que preveja contraprestação pecuniária do parceiro público.",
-    "cujo valor seja inferior a R$ 10.000.000,00, cujo período de prestação do serviço seja inferior a 5 anos ou que tenha como objeto único o fornecimento de mão de obra, o fornecimento e instalação de equipamentos ou a execução de obra pública.",
-    "na modalidade concessão administrativa."
+    "cujo valor seja inferior a R$ 20.000.000,00, ainda que na modalidade de concessão patrocinada.",
+    "cujo prazo de vigência seja superior a 20 anos, incluída eventual prorrogação.",
+    "que preveja contraprestação pecuniária do parceiro público ao parceiro privado.",
+    "que tenha como objeto único o fornecimento de mão de obra ou a execução de obra pública.",
+    "em que a Administração Pública seja a usuária direta ou indireta dos serviços prestados."
    ],
    "gab": "D",
-   "com": "Art. 2º, § 4º, da Lei 11.079/2004 (valor mínimo de R$ 10 milhões pela Lei 13.529/2017). O prazo de vigência vai de 5 a 35 anos, incluindo eventual prorrogação (art. 5º, I). A Lei de PPP é 33% das questões de serviços públicos (Passo).",
+   "com": "Art. 2º, § 4º, da Lei 11.079/2004 (valor mínimo de R$ 10 milhões pela Lei 13.529/2017). O prazo de vigência vai de 5 a 35 anos, incluindo eventual prorrogação (art. 5º, I). A Lei de PPP é 33% das questões de serviços públicos (Passo). Também é vedada a PPP de valor inferior a R$ 10 milhões, a de prazo inferior a 5 anos e a que tenha como objeto único o fornecimento e a instalação de equipamentos.",
    "fc": {
     "f": "Lei 11.079: em que casos é vedada a parceria público-privada?",
     "v": "Valor inferior a R$ 10 milhões; prazo inferior a 5 anos; ou objeto único de fornecimento de mão de obra, fornecimento e instalação de equipamentos ou execução de obra pública.\nPrazo de vigência: de 5 a 35 anos, incluída a prorrogação."
@@ -1330,11 +1330,11 @@
    },
    "enun": "Ana comprou de Bruno um veículo usado e, 20 dias depois da entrega, descobriu defeito oculto no motor, preexistente à venda, que tornava o bem impróprio ao uso. Nos termos do Código Civil, Ana",
    "alts": [
-    "só pode pedir abatimento do preço se Bruno conhecia o vício.",
-    "pode rejeitar a coisa no prazo prescricional de 1 ano.",
-    "pode rejeitar a coisa, redibindo o contrato, ou reclamar abatimento no preço, no prazo decadencial de 30 dias contado da entrega efetiva.",
-    "pode rejeitar a coisa no prazo de 90 dias, contado da descoberta do vício.",
-    "não tem direito algum, pois o bem era usado."
+    "pode reclamar abatimento no preço, mas só poderá rejeitar a coisa se provar que Bruno conhecia o vício ao tempo da venda.",
+    "pode rejeitar a coisa ou reclamar abatimento no preço, no prazo prescricional de 1 ano, contado da entrega efetiva.",
+    "pode rejeitar a coisa ou reclamar abatimento no preço, no prazo decadencial de 30 dias, contado da entrega efetiva.",
+    "pode rejeitar a coisa ou reclamar abatimento no preço, no prazo decadencial de 90 dias, contado da descoberta do vício.",
+    "não pode rejeitar a coisa, por se tratar de bem usado, mas pode exigir de Bruno o reparo do defeito, no prazo de 30 dias."
    ],
    "gab": "C",
    "com": "Arts. 441, 442 e 445 do CC: para bem móvel, 30 dias (decadencial) contados da entrega efetiva; imóvel, 1 ano. Se o vendedor conhecia o vício, restitui o que recebeu com perdas e danos (art. 443); se não conhecia, restitui o valor e as despesas. Vícios redibitórios e evicção = 33% de teoria geral dos contratos.",
@@ -1387,7 +1387,7 @@
     "entre cônjuges, na constância da sociedade conjugal, e contra os absolutamente incapazes."
    ],
    "gab": "E",
-   "com": "Arts. 197, I, e 198, I, do CC. Também não corre entre ascendentes e descendentes durante o poder familiar e contra os ausentes do país em serviço público ou os que servem nas Forças Armadas em tempo de GUERRA (art. 198, II e III). Seu acerto em prescrição e decadência está em 64%.",
+   "com": "Arts. 197, I, e 198, I, do CC. Também não corre entre ascendentes e descendentes durante o poder familiar e contra os ausentes do país em serviço público ou os que servem nas Forças Armadas em tempo de GUERRA (art. 198, II e III).",
    "fc": {
     "f": "Contra quem e entre quem não corre a prescrição (arts. 197 e 198 do CC)?",
     "v": "Entre cônjuges, na constância da sociedade conjugal; entre ascendentes e descendentes, durante o poder familiar; entre tutelados ou curatelados e tutores ou curadores.\nContra os absolutamente incapazes; os ausentes do país em serviço público; e os que servem nas Forças Armadas em tempo de guerra."
@@ -1405,11 +1405,11 @@
    },
    "enun": "Pressionado por premente necessidade financeira, Carlos vendeu seu imóvel por valor manifestamente inferior ao de mercado. Nos termos do Código Civil, configura-se",
    "alts": [
-    "estado de perigo, que torna o negócio nulo.",
-    "simulação, que torna o negócio anulável.",
-    "coação, que torna o negócio anulável no prazo de 2 anos.",
-    "dolo de terceiro, que torna o negócio nulo.",
-    "lesão, que torna o negócio anulável, no prazo decadencial de 4 anos contado da celebração."
+    "estado de perigo, que torna o negócio anulável, no prazo decadencial de 4 anos.",
+    "lesão, que torna o negócio nulo, não sendo suscetível de confirmação pelas partes.",
+    "coação, que torna o negócio anulável, no prazo decadencial de 4 anos.",
+    "lesão, que torna o negócio anulável, no prazo decadencial de 2 anos.",
+    "lesão, que torna o negócio anulável, no prazo decadencial de 4 anos."
    ],
    "gab": "E",
    "com": "Art. 157 (lesão: premente necessidade ou inexperiência + prestação manifestamente desproporcional) e art. 178, II (4 anos, do dia em que se realizou o negócio). Estado de perigo (art. 156) exige necessidade de salvar-se, ou a pessoa da família, de grave dano conhecido pela outra parte. A simulação gera NULIDADE (art. 167).",
@@ -1455,14 +1455,14 @@
    },
    "enun": "Demandado pelo credor, o fiador pretende trazer ao processo o devedor principal, para que este também responda pela dívida. Nos termos do CPC, a modalidade de intervenção de terceiros adequada é",
    "alts": [
-    "o amicus curiae.",
-    "a denunciação da lide.",
     "a oposição.",
+    "a denunciação da lide.",
+    "o incidente de desconsideração.",
     "o chamamento ao processo.",
-    "a assistência simples."
+    "a assistência litisconsorcial."
    ],
    "gab": "D",
-   "com": "Art. 130, I, do CPC: é admissível o chamamento ao processo do afiançado, na ação em que o fiador for réu. A denunciação da lide (art. 125) serve para o direito de regresso (evicção, garantia). A oposição deixou de ser intervenção de terceiros no CPC/2015. Seu acerto em litisconsórcio e intervenção está em 70%.",
+   "com": "Art. 130, I, do CPC: é admissível o chamamento ao processo do afiançado, na ação em que o fiador for réu. A denunciação da lide (art. 125) serve para o direito de regresso (evicção, garantia). A oposição deixou de ser intervenção de terceiros no CPC/2015. A assistência é ingresso voluntário de terceiro que tem interesse jurídico, e não chamado do réu.",
    "fc": {
     "f": "Chamamento ao processo e denunciação da lide: quando cabe cada um?",
     "v": "Chamamento (art. 130 do CPC): o réu traz coobrigados. O fiador chama o afiançado ou os demais fiadores; o devedor solidário chama os outros.\nDenunciação da lide (art. 125): para exercer direito de regresso (evicção, obrigação de indenizar por lei ou contrato)."
@@ -1480,14 +1480,14 @@
    },
    "enun": "Nos termos do CPC, a citação válida, ainda quando ordenada por juízo incompetente,",
    "alts": [
-    "induz litispendência, torna litigiosa a coisa e constitui em mora o devedor, ressalvado o disposto nos arts. 397 e 398 do Código Civil.",
-    "constitui em mora o devedor, mas não torna litigiosa a coisa.",
-    "interrompe a prescrição apenas na data em que efetivada.",
-    "previne o juízo, mas não induz litispendência.",
-    "só produz efeitos se ordenada por juízo competente."
+    "induz litispendência, torna litigiosa a coisa e, em regra, constitui em mora o devedor.",
+    "torna litigiosa a coisa e, em regra, constitui em mora o devedor, mas não induz litispendência.",
+    "interrompe a prescrição, com efeitos que retroagem à data do despacho que a ordenou.",
+    "induz litispendência e torna prevento o juízo, mas não constitui em mora o devedor.",
+    "não produz efeitos materiais, que dependem de ratificação do ato pelo juízo competente."
    ],
    "gab": "A",
-   "com": "Art. 240 do CPC. A interrupção da prescrição ocorre pelo despacho que ordena a citação e retroage à data da propositura da ação (§ 1º). A prevenção decorre do registro ou da distribuição da petição inicial (art. 59). Comunicação dos atos: seu acerto está em 74%.",
+   "com": "Art. 240 do CPC. A interrupção da prescrição ocorre pelo despacho que ordena a citação e retroage à data da propositura da ação (§ 1º). A prevenção decorre do registro ou da distribuição da petição inicial (art. 59).",
    "fc": {
     "f": "Quais os efeitos da citação válida (art. 240 do CPC)?",
     "v": "Induz litispendência, torna litigiosa a coisa e constitui o devedor em mora, ainda que ordenada por juízo incompetente.\nA prescrição é interrompida pelo DESPACHO que ordena a citação, com efeito retroativo à propositura da ação.\nA prevenção vem do registro ou da distribuição da inicial (art. 59)."
@@ -1505,14 +1505,14 @@
    },
    "enun": "Sobre o incidente de resolução de demandas repetitivas (IRDR), nos termos do CPC, é correto afirmar:",
    "alts": [
-    "é cabível mesmo quando um dos tribunais superiores já tiver afetado recurso para definir tese sobre a questão.",
-    "somente as partes podem requerer sua instauração, vedada a iniciativa do juiz.",
-    "a desistência ou o abandono do processo impedem o exame de mérito do incidente.",
-    "é cabível para uniformizar questões de fato, ainda que não haja repetição de processos.",
-    "é cabível quando houver, simultaneamente, efetiva repetição de processos que contenham controvérsia sobre a mesma questão unicamente de direito e risco de ofensa à isonomia e à segurança jurídica."
+    "é cabível quando houver efetiva repetição de processos, ainda que tribunal superior já tenha afetado recurso para definir tese sobre a mesma questão.",
+    "pode ser requerido pelas partes, pelo Ministério Público e pela Defensoria Pública, vedada a sua instauração a pedido do juiz ou do relator.",
+    "a desistência ou o abandono do processo impede o exame do mérito do incidente, salvo se o Ministério Público assumir a sua titularidade.",
+    "é cabível quando houver, simultaneamente, repetição de processos sobre a mesma questão de fato ou de direito e risco de ofensa à segurança jurídica.",
+    "é cabível quando houver, simultaneamente, repetição de processos sobre questão unicamente de direito e risco de ofensa à isonomia e à segurança jurídica."
    ],
    "gab": "E",
-   "com": "Art. 976 do CPC. É incabível o IRDR quando um tribunal superior já tiver afetado recurso repetitivo sobre a questão (§ 4º); a desistência não impede o exame do mérito (§ 1º); o juiz pode suscitá-lo (art. 977, I). Competência originária dos tribunais: seu acerto está em 71%, um dos mais baixos de Processo Civil.",
+   "com": "Art. 976 do CPC. É incabível o IRDR quando um tribunal superior já tiver afetado recurso repetitivo sobre a questão (§ 4º); a desistência não impede o exame do mérito (§ 1º); o juiz pode suscitá-lo (art. 977, I).",
    "fc": {
     "f": "IRDR: quando é cabível e quando não é?",
     "v": "Cabível com dois requisitos simultâneos: efetiva repetição de processos sobre a mesma questão unicamente de direito e risco de ofensa à isonomia e à segurança jurídica (art. 976 do CPC).\nIncabível se tribunal superior já afetou recurso repetitivo sobre o tema.\nA desistência não impede o exame do mérito. Pode ser suscitado pelo juiz ou relator, pelas partes, pelo MP e pela Defensoria."
