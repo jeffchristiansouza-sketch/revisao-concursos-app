@@ -102,7 +102,7 @@ mark.hl{background:rgba(255,212,0,.55);color:inherit;border-radius:2px;padding:0
 </style>
 <div class="wrap" id="app"><div class="empty">Carregando…</div></div>
 <nav id="nav"></nav><div id="ov"></div><div id="toast"></div>
-<script>window.RC_VER='26/12/2026 · a84b222';window.RC_ED={"pref": "rceng_", "nome": "Ciclo Engenharia", "perfil": "eng", "sync": 1, "kit": "simulados/kit.json", "desc": "Ciclo de estudos, questões e simulado para Engenheiro Químico da INB (FGV) e, depois da prova, para Engenharia de Petróleo da Petrobras."};window.RC_GH={owner:'jeffchristiansouza-sketch',repo:'ciclo-engenharia-dados',branch:"main",dir:"dados"};</script>
+<script>window.RC_VER='29/12/2026 · a77aafc';window.RC_ED={"pref": "rceng_", "nome": "Ciclo Engenharia", "perfil": "eng", "sync": 1, "kit": "simulados/kit.json", "desc": "Ciclo de estudos, questões e simulado para Engenheiro Químico da INB (FGV) e, depois da prova, para Engenharia de Petróleo da Petrobras."};window.RC_GH={owner:'jeffchristiansouza-sketch',repo:'ciclo-engenharia-dados',branch:"main",dir:"dados"};</script>
 <script>
 /* Revisão Concursos — versão fora do Claude.
    Substitui o armazenamento do Claude (claude.use('db') e claude.use('downloads')) por:
@@ -854,7 +854,7 @@ function bgRender(){if(!S.ready)return; if(S.sel!=null||S.cm||S.cq||S.simCq||S.e
 document.addEventListener('focusout',()=>setTimeout(()=>{if(S.pendR&&!digitando()&&!S.es){S.pendR=false;render()}},400));
 const saveCfg=()=>S.db.doc('app/config').set(clean(S.cfg));
 function proxTxt(m,a,s){const r=M&&M.rows.find(x=>x.key===keyOf(m,a,s));if(!r||r.AS==null)return '';const n=r.AS-T();return n<=0?' · próxima revisão: hoje':' · próxima revisão em '+n+(n===1?' dia':' dias')+' ('+fd(r.AS)+')'}
-async function addSes(s){ const id='s'+Date.now().toString(36); S.ses.push({...s,_id:id}); recalc(); render(); await S.db.collection('sessoes').doc(id).set(clean(s)); }
+async function addSes(s,id0){ const id=id0||'s'+Date.now().toString(36); S.ses.push({...s,_id:id}); recalc(); render(); await S.db.collection('sessoes').doc(id).set(clean(s)); }
 async function delSes(id){ S.ses=S.ses.filter(x=>x._id!==id); recalc(); render(); await S.db.collection('sessoes').doc(id).delete(); }
 
 /* ---------- navegação ---------- */
@@ -1483,11 +1483,19 @@ async function cicAdiar(){const U=cicUpcoming(1),b=U.out[0];const id='c'+Date.no
   S.cicPick=null;S.cic.push({...d,_id:id});render();try{await S.db.collection('ciclo').doc(id).set(d);toast('Bloco adiado: ele fica na lista de adiados')}catch(e){toast('Não foi possível salvar')}}
 /* bloco desfeito volta com o mesmo assunto, mesmo depois de fechar e abrir o app (vale até o fim do dia) */
 function cicPickGet(){if(S.cicPick===undefined){try{S.cicPick=JSON.parse(localStorage.getItem(LP+'rc_cicpick'))}catch(e){S.cicPick=null}}const p=S.cicPick;return p&&p.d===iso(T())&&p.m?p:null}
-async function cicDel(id){if(S.cicDelArm!==id){S.cicDelArm=id;setTimeout(()=>{if(S.cicDelArm===id)S.cicDelArm=null},5000);return toast('Desfazer APAGA o bloco do ciclo. Para corrigir questões ou acertos, use Editar. Toque de novo em Desfazer para confirmar')}S.cicDelArm=null;
+async function cicDel(id){if(S.cicDelArm!==id){S.cicDelArm=id;setTimeout(()=>{if(S.cicDelArm===id)S.cicDelArm=null},5000);return toast('Desfazer APAGA o bloco do ciclo e as questões registradas nele. Para corrigir questões ou acertos, use Editar. Toque de novo em Desfazer para confirmar')}S.cicDelArm=null;
   const x=S.cic.find(y=>y._id===id);
   /* o bloco desfeito volta com o MESMO assunto (sem isso, o assunto recém-estudado iria para o fim da fila e o ciclo sugeriria outro) */
   if(x&&x.a&&x.k){S.cicPick={k:x.k,m:x.m,a:x.a,s:x.s,d:iso(T())};try{localStorage.setItem(LP+'rc_cicpick',JSON.stringify(S.cicPick))}catch(e){}}
-  S.cic=S.cic.filter(y=>y._id!==id);render();try{await S.db.collection('ciclo').doc(id).delete();toast('Bloco desfeito: ele volta como próximo, com o mesmo assunto. A sessão continua no histórico; se for refazer o registro, exclua-a lá para não contar em dobro.')}catch(e){toast('Não foi possível desfazer')}}
+  const sids=x?cicSesIds(x):[];
+  S.cic=S.cic.filter(y=>y._id!==id);S.ses=S.ses.filter(y=>!sids.includes(y._id));recalc();render();
+  try{await S.db.collection('ciclo').doc(id).delete();for(const sid of sids)await S.db.collection('sessoes').doc(sid).delete();
+    toast('Bloco desfeito: ele volta como próximo, com o mesmo assunto.'+(sids.length?' As questões registradas nele saíram do histórico.':''))}catch(e){toast('Não foi possível desfazer')}}
+/* sessões criadas ao concluir o bloco: pelos ids guardados nele; em blocos antigos, procura a sessão do dia com o mesmo assunto e as dos assuntos juntos */
+function cicSesIds(x){if(Array.isArray(x.sids))return x.sids.filter(id=>S.ses.some(s=>s._id===id));
+  if(!x.q||!x.a)return [];const out=[];const pr=cicSesDo(x);if(pr&&+pr.q===x.q-(x.jq||0))out.push(pr._id);
+  for(const j of (x.jt||[])){const s=S.ses.find(s=>s.d===x.d&&s.m===j.m&&s.a===j.a&&s.s===j.s&&/assuntos juntos/.test(s.obs||'')&&!out.includes(s._id));if(s)out.push(s._id)}
+  return out}
 function cicSesDo(x){return S.ses.filter(s=>s.d===x.d&&s.m===x.m&&s.a===x.a&&s.s===x.s&&/^Ciclo/.test(s.obs||'')).sort((a,b)=>(b.n||0)-(a.n||0))[0]||null}
 function cicEd(id){S.cicEdId=id;render()}
 function cicEdSheet(){const x=S.cic.find(y=>y._id===S.cicEdId);if(!x){S.cicEdId=null;$('#ov').innerHTML='';return}const se=cicSesDo(x);
@@ -1806,13 +1814,15 @@ async function cicSave(){
     if($('#cm-obs')&&$('#cm-obs').value)d.obs=$('#cm-obs').value;
     if(!$('#cm-fonte')&&b.sg&&b.sg.it&&cicQmap(b.sg.it)){d.fonte=cicPassoHoje(b.sg.it).n?'passo+tec':'tec'}
     if($('#cm-fonte')){d.fonte=$('#cm-fonte').value;if(ses&&d.fonte.startsWith('sim:')){const [,kk,ii]=d.fonte.split(':');const sl=S.ciclo.simp[kk][+ii];ses.obs+=' · '+sl.lbl}}}
+  /* guarda no bloco os ids das sessões que ele cria: ao desfazer o bloco, elas saem juntas (senão as questões contam em dobro) */
+  const t0=Date.now(),sids=[];if(ses)sids.push('s'+t0.toString(36));sesJ.forEach((x,i)=>sids.push('s'+(t0+1+i).toString(36)));if(sids.length)d.sids=sids;
   S.cm=null;
   try{
     if(adId){S.cic=S.cic.map(x=>x._id===adId?{...d,_id:adId}:x);render();await S.db.collection('ciclo').doc(adId).set(d)}
     else{const id='c'+Date.now().toString(36);S.cic.push({...d,_id:id});render();await S.db.collection('ciclo').doc(id).set(d)}
     if(cad){S.items.push(cad);recalc();await saveItems()}
-    if(ses) await addSes(ses);
-    for(const x of sesJ){await new Promise(r=>setTimeout(r,3));await addSes({d:today,...x,tipo:'Questões',motivo:'',obs:CICLO+' · bloco com assuntos juntos',n:S.ses.filter(s=>s.d===today).length+1})}
+    let si=0;if(ses) await addSes(ses,sids[si++]);
+    for(const x of sesJ){await addSes({d:today,...x,tipo:'Questões',motivo:'',obs:CICLO+' · bloco com assuntos juntos',n:S.ses.filter(s=>s.d===today).length+1},sids[si++])}
     S.cicAlt={};S.cicPick=null;try{localStorage.removeItem(LP+'rc_cicpick')}catch(e){}toast(ses?'Bloco concluído e revisão registrada'+proxTxt(ses.m,ses.a,ses.s):cad?'Bloco concluído e assunto cadastrado':'Bloco concluído');
   }catch(e){toast('Não foi possível salvar: tente de novo')}
   render();
