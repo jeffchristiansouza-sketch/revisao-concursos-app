@@ -1,0 +1,1432 @@
+{
+ "id": "sim05",
+ "versao": 1,
+ "n": 5,
+ "titulo": "Simulado inédito nº 5",
+ "criado": "2026-12-29",
+ "banca": "Estilo FCC — TRT4 AJAJ (edital 2026)",
+ "duracao_min": 240,
+ "nota": "Versão 1, de 29/12/2026, no padrão dos Simulados 3 e 4: itens I a V ou situação concreta, jurisprudência do STF, do STJ e do TST e alternativas erradas que trocam um só detalhe da regra (prazo, quórum, órgão, exceção). As questões não repetem as dos Simulados 1 a 4 e dão peso aos assuntos de maior incidência na FCC e aos que ainda não tinham aparecido.",
+ "textos": [
+  {
+   "id": "t1",
+   "titulo": "O mapa e o atalho",
+   "corpo": "Quem se perde numa cidade desconhecida raramente se perde por falta de informação. Placas, telefones e desconhecidos solícitos oferecem mais indicações do que se consegue seguir. O que falta, quase sempre, é uma noção do conjunto: saber onde ficam o rio, a estação, o centro antigo, e de que modo uma coisa se liga à outra.\n\nOs aplicativos de navegação resolveram o problema do trajeto e, ao resolvê-lo, tornaram dispensável o esforço de compreender o espaço. Chega-se ao destino sem saber por onde se passou. Não há nisso motivo para lamento: ninguém é obrigado a transformar cada deslocamento em lição de geografia. Convém apenas não confundir as duas coisas, pois quem obedece a uma sequência de instruções não adquire, por isso, o conhecimento que permitiria dispensá-las.\n\nA distinção vale para além das ruas. Também no estudo há quem colecione atalhos — a fórmula, o macete, o resumo do resumo — e chegue com eles a algumas respostas certas. O mapa, contudo, só se forma aos poucos, com idas e voltas e com algum tempo gasto em caminhos que não levavam a lugar nenhum. É ele que socorre quando a pergunta muda de endereço.",
+   "fonte": "Texto inédito, escrito para este simulado."
+  },
+  {
+   "id": "t2",
+   "titulo": "A praça",
+   "corpo": "Reformaram a praça do bairro. Trocaram o piso irregular por um cimento liso, substituíram os bancos compridos por assentos individuais e cercaram o gramado, que assim se conserva verde o ano inteiro. A obra ficou bonita nas fotografias, e os moradores a elogiaram durante algumas semanas. Depois, sem que ninguém tivesse decidido, deixaram de frequentá-la.\n\nOs técnicos explicaram que o projeto cumpria todas as normas. Cumpria, de fato. Nenhuma norma dizia, porém, que os velhos usavam os bancos compridos para dispor o tabuleiro de damas, nem que as crianças precisavam do gramado justamente para estragá-lo. O que dava vida ao lugar não constava dos documentos, porque ninguém se lembrou de perguntar.\n\nÉ comum que se avalie uma obra pública pela qualidade do que foi entregue. Seria mais prudente avaliá-la também pelo uso que dela se faz. Uma praça vazia, por mais perfeita que seja a execução, é uma resposta correta a uma pergunta que ninguém formulou.",
+   "fonte": "Texto inédito, escrito para este simulado."
+  }
+ ],
+ "questoes": [
+  {
+   "n": 1,
+   "area": "G",
+   "mat": "Língua Portuguesa",
+   "link": {
+    "id": "a203",
+    "m": "Língua Portuguesa",
+    "a": "Interpretação de Textos",
+    "s": "Interpretação de Textos (Compreensão) + Tipologia e Gênero Textual"
+   },
+   "enun": "Depreende-se corretamente do texto que o autor",
+   "alts": [
+    "defende que todo deslocamento seja aproveitado como ocasião para aprender a geografia do lugar.",
+    "lamenta que os aplicativos de navegação tenham eliminado o esforço de compreender o espaço.",
+    "reconhece a utilidade dos atalhos, mas nega que eles equivalham à compreensão do conjunto.",
+    "atribui a desorientação de quem se perde numa cidade à insuficiência das indicações disponíveis.",
+    "condena o uso de fórmulas e de resumos no estudo, por levarem sempre a respostas incorretas."
+   ],
+   "gab": "C",
+   "com": "O texto admite que os atalhos funcionam (chega-se ao destino; chega-se a \"algumas respostas certas\"), mas adverte que \"convém apenas não confundir as duas coisas\". O autor diz expressamente que \"não há nisso motivo para lamento\" e que \"ninguém é obrigado a transformar cada deslocamento em lição de geografia\"; afirma que quem se perde \"raramente se perde por falta de informação\"; e não sustenta que os atalhos levem sempre ao erro.",
+   "texto": "t1"
+  },
+  {
+   "n": 2,
+   "area": "G",
+   "mat": "Língua Portuguesa",
+   "link": {
+    "id": "a203",
+    "m": "Língua Portuguesa",
+    "a": "Interpretação de Textos",
+    "s": "Interpretação de Textos (Compreensão) + Tipologia e Gênero Textual"
+   },
+   "enun": "Ao afirmar que o mapa \"socorre quando a pergunta muda de endereço\", o autor sugere que a visão de conjunto",
+   "alts": [
+    "permite enfrentar situações novas, para as quais as instruções decoradas não servem.",
+    "torna mais rápida a obtenção das respostas que antes dependiam de fórmulas e macetes.",
+    "evita que se perca tempo em caminhos que não conduzem a resultado algum.",
+    "substitui com vantagem as indicações de quem conhece melhor determinado assunto.",
+    "dispensa o estudante de voltar aos conteúdos que já foram compreendidos uma vez."
+   ],
+   "gab": "A",
+   "com": "\"A pergunta muda de endereço\" é metáfora para o problema apresentado de forma diferente da esperada: o atalho serve apenas ao trajeto conhecido, e o mapa ajuda quando o trajeto muda. O texto não fala em rapidez; diz, ao contrário, que o mapa se forma \"com algum tempo gasto em caminhos que não levavam a lugar nenhum\", ou seja, esse tempo faz parte do processo. Também não diz que se deixa de revisar nem que se dispensam outras pessoas.",
+   "texto": "t1"
+  },
+  {
+   "n": 3,
+   "area": "G",
+   "mat": "Língua Portuguesa",
+   "link": {
+    "id": "a215",
+    "m": "Língua Portuguesa",
+    "a": "Semântica",
+    "s": "Sinônimos e Antônimos + Homônimos e Parônimos + Polissemia + Significação de Vocábulo e Expressões + Ordenação de Parágrafos + Outras Questões de Semântica"
+   },
+   "enun": "Considerado o contexto, o sentido de um segmento do texto está adequadamente expresso em:",
+   "alts": [
+    "\"tornaram dispensável o esforço\" (2º parágrafo) = fizeram com que o empenho não fosse necessário",
+    "\"Convém apenas não confundir\" (2º parágrafo) = é obrigatório que se deixe de distinguir",
+    "\"desconhecidos solícitos\" (1º parágrafo) = pessoas estranhas que costumam solicitar algum tipo de ajuda",
+    "\"há quem colecione atalhos\" (3º parágrafo) = existem pessoas que preferem evitar os caminhos curtos",
+    "\"só se forma aos poucos\" (3º parágrafo) = forma-se sozinho, sem depender de outras pessoas"
+   ],
+   "gab": "A",
+   "com": "\"Dispensável\" é o que pode ser dispensado, o que não é necessário. \"Solícito\" é prestativo, pronto a ajudar, e não quem solicita (parônimos que confundem). \"Convém\" indica conveniência, não obrigação, e \"não confundir\" é distinguir. \"Colecionar atalhos\" é acumulá-los, não evitá-los. Em \"só se forma aos poucos\", \"só\" equivale a \"somente\": forma-se apenas gradualmente.",
+   "texto": "t1"
+  },
+  {
+   "n": 4,
+   "area": "G",
+   "mat": "Língua Portuguesa",
+   "link": {
+    "id": "a199",
+    "m": "Língua Portuguesa",
+    "a": "Coerência e Coesão",
+    "s": "Coerência. Coesão (Anáfora, Catáfora, Uso dos Conectores - Pronomes Relativos, Conjunções, etc)"
+   },
+   "enun": "No trecho \"Não há nisso motivo para lamento: ninguém é obrigado a transformar cada deslocamento em lição de geografia\", os dois-pontos podem ser substituídos, sem prejuízo da correção e do sentido, por uma vírgula seguida de",
+   "alts": [
+    "à medida que.",
+    "ainda que.",
+    "de modo que.",
+    "uma vez que.",
+    "a menos que."
+   ],
+   "gab": "D",
+   "com": "A segunda oração apresenta a causa ou a justificativa do que se afirma na primeira: não há motivo para lamento porque ninguém é obrigado a tanto. \"Uma vez que\" introduz causa. \"Ainda que\" é concessivo; \"de modo que\", consecutivo; \"a menos que\", condicional; \"à medida que\", proporcional.",
+   "texto": "t1"
+  },
+  {
+   "n": 5,
+   "area": "G",
+   "mat": "Língua Portuguesa",
+   "link": {
+    "id": "a203",
+    "m": "Língua Portuguesa",
+    "a": "Interpretação de Textos",
+    "s": "Interpretação de Textos (Compreensão) + Tipologia e Gênero Textual"
+   },
+   "enun": "Considere as seguintes afirmações sobre o texto:\nI. A reforma eliminou, sem que os responsáveis percebessem, elementos que permitiam o convívio dos moradores no local.\nII. O autor atribui o abandono da praça ao descumprimento, pelos técnicos, das normas aplicáveis à obra.\nIII. A comparação final sugere que uma obra pode ser tecnicamente bem executada e, ainda assim, não atender às necessidades de seus usuários.\nEstá correto o que se afirma em",
+   "alts": [
+    "I e II, apenas.",
+    "I e III, apenas.",
+    "I, II e III.",
+    "II e III, apenas.",
+    "I, apenas."
+   ],
+   "gab": "B",
+   "com": "I: correta; os bancos compridos e o gramado aberto sustentavam os usos do lugar, e isso \"não constava dos documentos, porque ninguém se lembrou de perguntar\". II: incorreta; o texto confirma que o projeto cumpria todas as normas (\"Cumpria, de fato\"). III: correta; \"uma resposta correta a uma pergunta que ninguém formulou\" resume a execução perfeita e inútil.",
+   "texto": "t2"
+  },
+  {
+   "n": 6,
+   "area": "G",
+   "mat": "Língua Portuguesa",
+   "link": {
+    "id": "a211",
+    "m": "Língua Portuguesa",
+    "a": "Morfologia",
+    "s": "Verbo + Vozes (Voz Passiva e Voz Ativa)"
+   },
+   "enun": "No trecho \"Seria mais prudente avaliá-la também pelo uso que dela se faz\", a forma verbal \"Seria\" foi empregada para",
+   "alts": [
+    "apresentar uma recomendação de modo atenuado.",
+    "indicar um fato posterior a outro, também situado no passado.",
+    "manifestar dúvida do autor quanto à qualidade da obra.",
+    "exprimir uma hipótese que o autor considera irrealizável.",
+    "relatar uma ação habitual, que se repetia no passado."
+   ],
+   "gab": "A",
+   "com": "O futuro do pretérito tem, entre seus empregos, o de atenuar afirmações, pedidos e recomendações (\"Seria mais prudente...\"). O futuro em relação ao passado apareceria em algo como \"disseram que a obra seria entregue\"; a ação habitual no passado pede pretérito imperfeito; e não há, no trecho, hipótese irrealizável nem dúvida quanto à qualidade, que o texto reconhece.",
+   "texto": "t2"
+  },
+  {
+   "n": 7,
+   "area": "G",
+   "mat": "Língua Portuguesa",
+   "link": {
+    "id": "a205",
+    "m": "Língua Portuguesa",
+    "a": "Reescrita e Clareza",
+    "s": "Reescrita de Frases. Substituição de Palavras ou Trechos de Texto. + Clareza e Correção + Tipos de Discurso (Direto, Indireto e Indireto Livre)"
+   },
+   "enun": "Uma redação alternativa para um segmento do texto, em que se mantêm a correção e o sentido original, está em:",
+   "alts": [
+    "deixaram de frequentá-la = deixaram de lhe frequentar",
+    "sem que ninguém tivesse decidido = desde que ninguém tenha decidido",
+    "O que dava vida ao lugar não constava dos documentos = O que dava vida ao lugar não constavam nos documentos",
+    "por mais perfeita que seja a execução = ainda que a execução seja perfeita",
+    "que assim se conserva verde = que assim conservam-lhe verde"
+   ],
+   "gab": "D",
+   "com": "\"Por mais ... que\" e \"ainda que\" exprimem concessão; o sentido se mantém. \"Sem que\" indica ausência de circunstância, e \"desde que\" introduz condição ou tempo. O sujeito oracional \"O que dava vida ao lugar\" pede verbo no singular (\"não constava\"). \"Lhe\" não substitui objeto direto: \"frequentar\" é transitivo direto (\"frequentá-la\"), e em \"se conserva\" o pronome refere-se ao próprio gramado.",
+   "texto": "t2"
+  },
+  {
+   "n": 8,
+   "area": "G",
+   "mat": "Língua Portuguesa",
+   "link": {
+    "id": "a207",
+    "m": "Língua Portuguesa",
+    "a": "Partícula \"Se\", Vocábulos \"Como\" e \"Que\"",
+    "s": "Partícula \"Se\" + Vocábulo \"Como\" + Vocábulo \"Que\""
+   },
+   "enun": "O vocábulo \"se\" tem a mesma classificação que apresenta em \"É comum que se avalie uma obra pública\" na frase:",
+   "alts": [
+    "Precisa-se de voluntários para a limpeza do gramado.",
+    "Entregaram-se os documentos no prazo fixado pelo edital.",
+    "Perguntou se a praça seria reaberta antes do inverno.",
+    "Se houver consulta prévia, o projeto será refeito.",
+    "Os moradores se queixaram do cimento liso e quente da nova praça."
+   ],
+   "gab": "B",
+   "com": "Em \"que se avalie uma obra pública\" (= que uma obra pública seja avaliada), \"se\" é partícula apassivadora, porque acompanha verbo transitivo direto e \"uma obra pública\" é o sujeito. O mesmo ocorre em \"Entregaram-se os documentos\" (= os documentos foram entregues). Nas demais: conjunção integrante (\"perguntou se\"); parte integrante do verbo pronominal (\"queixar-se\"); conjunção condicional; e índice de indeterminação do sujeito (\"precisa-se de\").",
+   "texto": "t2"
+  },
+  {
+   "n": 9,
+   "area": "G",
+   "mat": "Língua Portuguesa",
+   "link": {
+    "id": "a214",
+    "m": "Língua Portuguesa",
+    "a": "Regência e Crase",
+    "s": "Regência Nominal e Verbal (Casos Gerais)"
+   },
+   "enun": "A regência está de acordo com a norma-padrão em:",
+   "alts": [
+    "Os moradores aspiravam a uma praça mais sombreada, de cujas árvores todos se lembrariam.",
+    "A prefeitura informou aos moradores de que a obra seria entregue antes do prazo previsto.",
+    "Os técnicos preferiram mais cumprir as normas do que consultar os frequentadores da praça.",
+    "O projeto de que os moradores aprovaram previa a manutenção dos bancos compridos da praça.",
+    "A reforma visava o conforto dos idosos, os quais os técnicos deixaram de se lembrar."
+   ],
+   "gab": "A",
+   "com": "\"Aspirar\" no sentido de desejar é transitivo indireto (\"aspirar a\"), e \"lembrar-se\" rege \"de\" (\"de cujas árvores todos se lembrariam\"). \"Aprovar\" é transitivo direto (\"o projeto que os moradores aprovaram\"); \"visar\" no sentido de ter por objetivo rege \"a\", na norma-padrão, e \"lembrar-se\" pede \"dos quais\"; \"preferir\" constrói-se com \"a\", sem \"mais\" (\"preferiram cumprir as normas a consultar\"); \"informar\" admite \"informar algo a alguém\" ou \"informar alguém de algo\", não as duas preposições juntas."
+  },
+  {
+   "n": 10,
+   "area": "G",
+   "mat": "Língua Portuguesa",
+   "link": {
+    "id": "a315",
+    "m": "Língua Portuguesa",
+    "a": "Morfologia",
+    "s": "Conjunção + Preposição"
+   },
+   "enun": "Considere as frases:\nI. Como a praça estava vazia, os vendedores mudaram de rua.\nII. A reforma foi tão cara que consumiu toda a verba do ano.\nIII. Os moradores não foram ouvidos, conquanto tivessem pedido uma reunião.\nNessas frases, \"Como\", \"tão ... que\" e \"conquanto\" estabelecem, respectivamente, relações de",
+   "alts": [
+    "causa, consequência e concessão.",
+    "conformidade, causa e oposição.",
+    "causa, consequência e finalidade.",
+    "causa, comparação e concessão.",
+    "comparação, consequência e condição."
+   ],
+   "gab": "A",
+   "com": "I: \"Como\", no início do período, equivale a \"já que\" (causa). II: \"tão ... que\" indica o resultado da intensidade (consequência). III: \"conquanto\" equivale a \"embora\" (concessão); não se confunde com \"porquanto\", que é causal ou explicativo, nem com \"contanto que\", que é condicional."
+  },
+  {
+   "n": 11,
+   "area": "G",
+   "mat": "Raciocínio Lógico-Matemático",
+   "link": {
+    "id": "a292",
+    "m": "Raciocínio Lógico-Matemático",
+    "a": "Conjuntos",
+    "s": "Definição, Subconjuntos, Inclusão e Pertinência, Operações, Conjunto das Partes + Número de Elementos da União, da Intersecção, do Complemento e da Diferença"
+   },
+   "enun": "Em um levantamento feito com 60 reclamações trabalhistas de uma Vara, verificou-se que 35 continham pedido de horas extras, 28 continham pedido de adicional de insalubridade e 9 não continham nenhum desses dois pedidos. O número de reclamações que continham exatamente um desses dois pedidos é",
+   "alts": [
+    "12.",
+    "16.",
+    "23.",
+    "51.",
+    "39."
+   ],
+   "gab": "E",
+   "com": "Continham ao menos um dos pedidos: 60 − 9 = 51. Interseção: 35 + 28 − 51 = 12. Só horas extras: 35 − 12 = 23; só insalubridade: 28 − 12 = 16. Exatamente um: 23 + 16 = 39 (ou 51 − 12). Os valores 12, 51, 23 e 16 são resultados intermediários."
+  },
+  {
+   "n": 12,
+   "area": "G",
+   "mat": "Raciocínio Lógico-Matemático",
+   "link": {
+    "id": "a281",
+    "m": "Raciocínio Lógico-Matemático",
+    "a": "Lógica de Argumentação",
+    "s": "Diagramas Lógicos, Proposições Categóricas, Negação de Quantificadores"
+   },
+   "enun": "A negação lógica da afirmação \"Todos os processos antigos foram digitalizados e nenhum processo novo foi arquivado\" é:",
+   "alts": [
+    "Algum processo antigo não foi digitalizado ou algum processo novo foi arquivado.",
+    "Se algum processo antigo não foi digitalizado, então nenhum processo novo foi arquivado.",
+    "Nenhum processo antigo foi digitalizado ou todos os processos novos foram arquivados.",
+    "Nenhum processo antigo foi digitalizado e todos os processos novos foram arquivados.",
+    "Algum processo antigo não foi digitalizado e algum processo novo foi arquivado."
+   ],
+   "gab": "A",
+   "com": "Nega-se a conjunção trocando \"e\" por \"ou\" e negando as duas partes (De Morgan). A negação de \"todos são\" é \"algum não é\" (e não \"nenhum é\"); a negação de \"nenhum é\" é \"algum é\" (e não \"todos são\")."
+  },
+  {
+   "n": 13,
+   "area": "G",
+   "mat": "Raciocínio Lógico-Matemático",
+   "link": {
+    "id": "a286",
+    "m": "Raciocínio Lógico-Matemático",
+    "a": "Frações e Proporcionalidade",
+    "s": "Porcentagem"
+   },
+   "enun": "Em uma Vara do Trabalho, 40% das ações em curso seguem o rito sumaríssimo, e as demais, o rito ordinário. Terminaram em acordo 30% das ações do rito sumaríssimo e 15% das ações do rito ordinário, em um total de 84 acordos. O número de ações do rito sumaríssimo que NÃO terminaram em acordo é",
+   "alts": [
+    "280.",
+    "112.",
+    "204.",
+    "48.",
+    "160."
+   ],
+   "gab": "B",
+   "com": "Acordos em relação ao total: 0,40 × 0,30 + 0,60 × 0,15 = 0,12 + 0,09 = 0,21. Se 21% correspondem a 84, o total é 84 ÷ 0,21 = 400. Sumaríssimo: 160 ações; com acordo, 48; sem acordo, 160 − 48 = 112. (204 é o número de ações do rito ordinário sem acordo.)"
+  },
+  {
+   "n": 14,
+   "area": "G",
+   "mat": "Raciocínio Lógico-Matemático",
+   "link": {
+    "id": "nmw47i63e",
+    "m": "Raciocínio Lógico-Matemático",
+    "a": "Análise Combinatória",
+    "s": "Análise Combinatória (Princípio Fundamental da Contagem, Arranjos, Combinações, Permutações)"
+   },
+   "enun": "Cinco audiências diferentes serão realizadas em uma mesma manhã, uma após a outra. Duas delas têm como advogada a mesma profissional, que pediu que não ocorram uma imediatamente depois da outra. O número de maneiras de ordenar as cinco audiências atendendo ao pedido é",
+   "alts": [
+    "120.",
+    "24.",
+    "72.",
+    "48.",
+    "60."
+   ],
+   "gab": "C",
+   "com": "Total de ordenações: 5! = 120. Ordenações com as duas audiências juntas: trata-se o par como um bloco, 4! × 2 = 48. Atendem ao pedido: 120 − 48 = 72."
+  },
+  {
+   "n": 15,
+   "area": "G",
+   "mat": "Raciocínio Lógico-Matemático",
+   "link": {
+    "id": "a289",
+    "m": "Raciocínio Lógico-Matemático",
+    "a": "Associação de Informações e Outros Exercícios de Lógica",
+    "s": "Associação de Informações + Exercícios de \"Verdade/Mentira\" + Questões Envolvendo Parentesco e Árvores Genealógicas + Problemas Envolvendo Balança de Pratos + Problemas Envolvendo Palitos + Sudoku e Jogos Similares + Outros Exercícios de Lógica"
+   },
+   "enun": "Um processo físico desapareceu da secretaria, e sabe-se que apenas um entre três servidores o retirou. Ouvidos, eles declararam:\n— Ana: \"Foi Bruno quem retirou o processo.\"\n— Bruno: \"Não fui eu.\"\n— Caio: \"Não fui eu.\"\nSabendo que apenas uma das três declarações é verdadeira, quem retirou o processo e quem disse a verdade foram, respectivamente,",
+   "alts": [
+    "Ana e Bruno.",
+    "Ana e Caio.",
+    "Caio e Ana.",
+    "Bruno e Ana.",
+    "Caio e Bruno."
+   ],
+   "gab": "E",
+   "com": "Se foi Ana: Ana mente, Bruno e Caio dizem a verdade (duas verdadeiras). Se foi Bruno: Ana e Caio dizem a verdade (duas verdadeiras). Se foi Caio: Ana mente, Bruno diz a verdade e Caio mente (uma só verdadeira). Logo, Caio retirou o processo, e Bruno disse a verdade."
+  },
+  {
+   "n": 16,
+   "area": "G",
+   "mat": "Raciocínio Lógico-Matemático",
+   "link": {
+    "id": "a316",
+    "m": "Raciocínio Lógico-Matemático",
+    "a": "Operações com Números",
+    "s": "Divisibilidade, Números Primos, Fatores Primos, Divisor e Múltiplo Comum (MMC)"
+   },
+   "enun": "Três sistemas de um tribunal passam por manutenção periódica: o primeiro a cada 6 dias, o segundo a cada 8 dias e o terceiro a cada 9 dias, contados todos os dias do calendário. Em uma segunda-feira, os três passaram por manutenção. A próxima vez em que isso ocorrerá no mesmo dia será em",
+   "alts": [
+    "uma quinta-feira.",
+    "uma segunda-feira.",
+    "uma quarta-feira.",
+    "uma terça-feira.",
+    "um domingo."
+   ],
+   "gab": "C",
+   "com": "O próximo encontro ocorre após mmc(6, 8, 9) dias. 6 = 2 × 3; 8 = 2³; 9 = 3²; mmc = 2³ × 3² = 72. Como 72 = 7 × 10 + 2, passam-se dez semanas e dois dias: segunda-feira + 2 = quarta-feira."
+  },
+  {
+   "n": 17,
+   "area": "G",
+   "mat": "Legislação TRT4/CNJ",
+   "link": {
+    "id": "nmwmp1xyu",
+    "m": "Legislação TRT4/CNJ",
+    "a": "Regimento Interno do TRT4",
+    "s": "Parte 2: arts. 24 a 72 (competências do Pleno, Órgão Especial, Seções e Turmas; Presidência, Corregedoria e magistrados)",
+    "cid": "LEG-3"
+   },
+   "enun": "Sobre a Corregedoria Regional e a Direção do Foro, considere o que dispõe o Regimento Interno do Tribunal Regional do Trabalho da 4ª Região:\nI. Compete ao Corregedor Regional decidir os conflitos de atribuições entre Juízes de primeiro grau.\nII. Por delegação do Presidente do Tribunal, o Corregedor Regional despacha os agravos de instrumento interpostos contra as decisões que negam seguimento a recurso de revista.\nIII. O Diretor do Foro é designado pelo Corregedor Regional, a cada dois anos, entre os Juízes Titulares das Varas da localidade.\nIV. O Diretor do Foro fica afastado de suas atribuições jurisdicionais enquanto exercer a função.\nV. Compete ao Diretor do Foro apreciar os pedidos de distribuição de ações por dependência.\nEstá correto o que se afirma APENAS em",
+   "alts": [
+    "II, III e IV.",
+    "I, II e IV.",
+    "I, III e V.",
+    "II, IV e V.",
+    "I, II e V."
+   ],
+   "gab": "E",
+   "com": "I: correta (art. 44, X). II: correta (art. 44, XV, incluído em 2026). III: incorreta; nas cidades com mais de uma Vara, a designação cabe ao Órgão Especial, anualmente, na sessão ordinária de novembro (art. 61). IV: incorreta; o Diretor do Foro exerce as funções sem prejuízo das atribuições jurisdicionais (art. 64). V: correta (art. 63, II)."
+  },
+  {
+   "n": 18,
+   "area": "G",
+   "mat": "Legislação TRT4/CNJ",
+   "link": {
+    "id": "nmwmp1xyu",
+    "m": "Legislação TRT4/CNJ",
+    "a": "Regimento Interno do TRT4",
+    "s": "Parte 2: arts. 24 a 72 (competências do Pleno, Órgão Especial, Seções e Turmas; Presidência, Corregedoria e magistrados)",
+    "cid": "LEG-3"
+   },
+   "enun": "Quanto às férias, às licenças e às convocações de magistrados, o Regimento Interno do Tribunal Regional do Trabalho da 4ª Região dispõe que",
+   "alts": [
+    "os Juízes convocados para atuar no Tribunal participam da eleição para os cargos de direção, vedada a sua candidatura.",
+    "os Desembargadores em gozo de férias ou licença ficam impedidos de participar das eleições para os cargos do Tribunal.",
+    "as licenças para tratamento de saúde são concedidas com laudo de médico particular, dispensada a ratificação pelo Tribunal.",
+    "a concessão de férias a Juiz Titular convocado suspende a convocação, que é retomada, pelo prazo restante, no seu retorno.",
+    "o magistrado em férias poderá proferir decisões em processos que, antes das férias, lhe hajam sido conclusos para julgamento."
+   ],
+   "gab": "E",
+   "com": "Art. 67: o magistrado em férias pode decidir processos que, antes delas, lhe hajam sido conclusos ou tenham recebido o seu visto. Os Juízes convocados não participam dos atos eletivos (art. 70, parágrafo único); os Desembargadores em férias ou licença não estão impedidos de participar das eleições (art. 71); as férias ou licenças do Juiz Titular convocado fazem cessar a convocação (art. 72); e a licença-saúde exige laudo de médico do Tribunal ou por ele ratificado (art. 69)."
+  },
+  {
+   "n": 19,
+   "area": "G",
+   "mat": "Legislação TRT4/CNJ",
+   "link": {
+    "id": "nmwgjytqx1",
+    "m": "Legislação TRT4/CNJ",
+    "a": "Código de Conduta e Valores Éticos do TRT4",
+    "s": "Portaria GP.TRT4 4.573/2023 (com Portaria 2.808/2025)",
+    "cid": "LEG-2"
+   },
+   "enun": "De acordo com o Código de Conduta e Valores Éticos do Tribunal Regional do Trabalho da 4ª Região (Portaria GP.TRT4 nº 4.573/2023), quanto às licitações e contratações,",
+   "alts": [
+    "as vedações alcançam também a contratação por inexigibilidade de licitação decorrente de fornecedor exclusivo, em razão do princípio da impessoalidade.",
+    "é vedado contratar com parente de servidor que tenha participado do planejamento da contratação, até o quarto grau, limitada a vedação à linha reta e colateral.",
+    "as vedações cessam com a desincompatibilização do servidor, podendo participar de licitação iniciada no dia seguinte a empresa da qual ele seja sócio.",
+    "é vedado contratar com pessoa jurídica que tenha como sócio parente até o terceiro grau de servidor que participou do planejamento da contratação.",
+    "é permitido prorrogar contrato de prestação de serviços com empresa que tenha admitido o cônjuge do Presidente do Tribunal, se a admissão for posterior ao contrato."
+   ],
+   "gab": "D",
+   "com": "Art. 7º, I, V e VI: a vedação alcança servidores que participaram do planejamento, seus parentes em linha reta, colateral ou por afinidade até o terceiro grau, e as pessoas jurídicas de que sejam sócios. Ela se estende às licitações iniciadas até seis meses após a desincompatibilização (§ 1º) e não se aplica à inexigibilidade do art. 74, I, da Lei nº 14.133/2021 (§ 2º). O art. 8º veda manter, aditar ou prorrogar contrato de prestação de serviços com empresa que venha a admitir esses parentes."
+  },
+  {
+   "n": 20,
+   "area": "G",
+   "mat": "Legislação TRT4/CNJ",
+   "link": {
+    "id": "nmwgjytqx2",
+    "m": "Legislação TRT4/CNJ",
+    "a": "Assédio e discriminação (Res. CNJ 351/2020 e Res. CSJT 360/2023)",
+    "s": "Políticas de prevenção e enfrentamento no Judiciário e na JT",
+    "cid": "LEG-6"
+   },
+   "enun": "Nos termos da Resolução CNJ nº 351/2020, com as alterações posteriores, a Comissão de Prevenção e Enfrentamento do Assédio Moral, do Assédio Sexual e da Discriminação",
+   "alts": [
+    "tem caráter autônomo e independente, conta com a participação de magistrados e servidores, vedada a de terceirizados, e se reúne semestralmente.",
+    "tem caráter permanente, conta com a participação de magistrados, servidores e terceirizados e se reúne, ao menos, trimestralmente.",
+    "tem caráter autônomo e independente, conta com a participação de magistrados, servidores e terceirizados e se reúne, ao menos, semestralmente.",
+    "é vinculada à Corregedoria, conta com a participação de magistrados e servidores e aplica as penalidades cabíveis ao final da apuração.",
+    "tem caráter temporário, conta com a participação de magistrados, servidores e terceirizados e é constituída a cada notícia de assédio recebida."
+   ],
+   "gab": "C",
+   "com": "Art. 15: a Comissão é permanente, autônoma e independente, com participação plúrima de magistrados, servidores e terceirizados, e se reúne, ao menos, semestralmente. Suas atribuições são de monitoramento, orientação, recomendação e representação aos órgãos disciplinares (art. 16): ela não aplica penalidades, e o acolhimento é distinto dos procedimentos disciplinares (art. 8º)."
+  },
+  {
+   "n": 21,
+   "area": "G",
+   "mat": "Legislação TRT4/CNJ",
+   "link": {
+    "id": "nmwcsy5xe",
+    "m": "Legislação TRT4/CNJ",
+    "a": "Noções de Sustentabilidade (Res. CNJ 400/2021)",
+    "s": "Parte 1: princípios, diretrizes, PLS e unidades de sustentabilidade",
+    "cid": "LEG-1"
+   },
+   "enun": "Sobre a governança do Plano de Logística Sustentável (PLS), nos termos da Resolução CNJ nº 400/2021, compete à unidade de sustentabilidade",
+   "alts": [
+    "propor a revisão do PLS, cabendo à Comissão Gestora elaborar as ações do plano de ações.",
+    "elaborar o relatório de desempenho anual do PLS, cabendo à Comissão Gestora avaliá-lo e aprová-lo.",
+    "deliberar sobre os indicadores e as metas do PLS, cabendo à Comissão Gestora monitorá-los durante o ano.",
+    "avaliar e aprovar o relatório de desempenho anual, cabendo à Comissão Gestora elaborá-lo.",
+    "elaborar sozinha o PLS, cabendo às unidades gestoras apenas a execução das suas ações."
+   ],
+   "gab": "B",
+   "com": "Pelo art. 16, a unidade de sustentabilidade elabora o PLS em conjunto com as unidades gestoras, monitora indicadores e metas, elabora e monitora as ações do plano de ações e elabora o relatório de desempenho anual. Pelo art. 19, a Comissão Gestora delibera sobre indicadores e metas, avalia e aprova os relatórios elaborados pela unidade, propõe a revisão do PLS e sugere tarefas às unidades. As alternativas erradas trocam essas competências."
+  },
+  {
+   "n": 22,
+   "area": "G",
+   "mat": "Direitos Humanos",
+   "link": {
+    "id": "n_dh_amb",
+    "m": "Direitos Humanos",
+    "a": "Principais Convenções Internacionais de Direitos Humanos",
+    "s": "Protocolo de San Salvador + Convenção do Patrimônio Mundial, Cultural e Natural + Convenção sobre Diversidade Biológica"
+   },
+   "enun": "Sobre o Protocolo Adicional à Convenção Americana sobre Direitos Humanos em Matéria de Direitos Econômicos, Sociais e Culturais (Protocolo de San Salvador), é correto afirmar:",
+   "alts": [
+    "A violação, por ação imputável ao Estado-parte, dos direitos sindicais de organização e do direito à educação pode dar lugar ao sistema de petições individuais.",
+    "Os Estados-partes devem dar efetividade plena e imediata aos direitos nele previstos, independentemente dos recursos disponíveis e de seu grau de desenvolvimento.",
+    "O direito de greve não é por ele reconhecido, tendo sido remetido à legislação de cada Estado e às convenções da Organização Internacional do Trabalho.",
+    "Direito vigente em um Estado em virtude de sua legislação interna pode ser restringido, se o Protocolo não o reconhecer ou o reconhecer em menor grau.",
+    "A violação, por ação imputável ao Estado-parte, de qualquer dos direitos nele previstos pode dar lugar ao sistema de petições individuais da Convenção."
+   ],
+   "gab": "A",
+   "com": "O art. 19, 6, admite as petições individuais apenas quanto aos direitos do art. 8º, 1, a (organização sindical) e do art. 13 (educação). A efetividade é progressiva, até o máximo dos recursos disponíveis (art. 1º). É vedado restringir direito vigente no Estado a pretexto de que o Protocolo não o reconhece ou o reconhece em menor grau (art. 4º). O direito de greve está previsto no art. 8º, 1, b."
+  },
+  {
+   "n": 23,
+   "area": "G",
+   "mat": "Direitos Humanos",
+   "link": {
+    "id": "a303",
+    "m": "Direitos Humanos",
+    "a": "Direito do Idoso",
+    "s": "Direito do Idoso + Jurisprudência dos Tribunais Superiores sobre Estatuto do Idoso"
+   },
+   "enun": "De acordo com o Estatuto da Pessoa Idosa (Lei nº 10.741/2003),",
+   "alts": [
+    "entre as pessoas idosas, é assegurada prioridade especial aos maiores de oitenta anos, com atendimento preferencial em relação às demais.",
+    "são consideradas idosas as pessoas com idade igual ou superior a sessenta e cinco anos, assegurados a elas todos os direitos fundamentais.",
+    "é permitida a fixação de limite máximo de idade em concurso público, sempre que prevista no edital, independentemente da natureza do cargo.",
+    "é assegurada a gratuidade dos transportes coletivos públicos urbanos e semiurbanos a todas as pessoas maiores de sessenta anos de idade.",
+    "é assegurada prioridade na tramitação dos processos judiciais em que figure como parte pessoa com idade igual ou superior a sessenta e cinco anos."
+   ],
+   "gab": "A",
+   "com": "Art. 3º, § 2º: prioridade especial aos maiores de 80 anos. É idosa a pessoa com 60 anos ou mais (art. 1º), e a mesma idade vale para a prioridade processual (art. 71). A gratuidade do transporte coletivo urbano e semiurbano é garantida aos maiores de 65 anos (art. 39). O art. 27 veda a fixação de limite máximo de idade, inclusive para concursos, ressalvados os casos em que a natureza do cargo o exigir."
+  },
+  {
+   "n": 24,
+   "area": "G",
+   "mat": "Direitos Humanos",
+   "link": {
+    "id": "n_dh_cri",
+    "m": "Direitos Humanos",
+    "a": "Principais Convenções Internacionais de Direitos Humanos",
+    "s": "Convenção sobre os Direitos da Criança e Protocolos Facultativos + Declaração das Nações Unidas sobre os Direitos dos Povos Indígenas"
+   },
+   "enun": "Segundo a Convenção sobre os Direitos da Criança, promulgada no Brasil pelo Decreto nº 99.710/1990,",
+   "alts": [
+    "considera-se criança todo ser humano com menos de doze anos, e adolescente, aquele que tiver entre doze e dezoito anos de idade.",
+    "a criança só terá suas opiniões consideradas nos processos que a afetem depois de completar dezesseis anos de idade.",
+    "considera-se criança todo ser humano com menos de dezoito anos, salvo se, pela lei aplicável, a maioridade for alcançada antes.",
+    "os Estados-partes devem proibir o trabalho antes dos dezoito anos, em qualquer atividade, ressalvada a condição de aprendiz.",
+    "o interesse maior da criança é critério subsidiário, aplicável às ações das autoridades administrativas na falta de lei específica."
+   ],
+   "gab": "C",
+   "com": "Art. 1º da Convenção. A divisão entre criança (até doze anos incompletos) e adolescente é do Estatuto da Criança e do Adolescente, não da Convenção. O interesse maior da criança é consideração primordial em todas as ações, públicas ou privadas (art. 3º). A criança capaz de formular seus próprios juízos tem direito de se expressar e de ser ouvida, sem idade fixa (art. 12). Quanto ao trabalho, os Estados devem fixar idade ou idades mínimas (art. 32), sem que a Convenção estabeleça os dezoito anos."
+  },
+  {
+   "n": 25,
+   "area": "G",
+   "mat": "Direitos Humanos",
+   "link": {
+    "id": "a179",
+    "m": "Direitos Humanos",
+    "a": "Principais Convenções Internacionais de Direitos Humanos",
+    "s": "Convenção sobre os Direitos das Pessoas com Deficiência + Convenção Interamericana para a Eliminação de Todas as Formas de Discriminação contra as Pessoas Portadoras de Deficiência"
+   },
+   "enun": "Sobre a Convenção Internacional sobre os Direitos das Pessoas com Deficiência, considere:\nI. A recusa de adaptação razoável é uma das formas de discriminação por motivo de deficiência.\nII. Adaptações razoáveis são as modificações necessárias e adequadas, ainda que acarretem ônus desproporcional ou indevido a quem deva realizá-las.\nIII. O desenho universal exclui a oferta de ajudas técnicas para grupos específicos de pessoas com deficiência.\nIV. As medidas específicas necessárias para acelerar ou alcançar a efetiva igualdade das pessoas com deficiência não são consideradas discriminatórias.\nV. As pessoas com deficiência gozam de capacidade legal em igualdade de condições com as demais pessoas em todos os aspectos da vida.\nEstá correto o que se afirma APENAS em",
+   "alts": [
+    "I, II e V.",
+    "I, III e IV.",
+    "I, IV e V.",
+    "II, III e IV.",
+    "III, IV e V."
+   ],
+   "gab": "C",
+   "com": "I: correta (art. 2º). II: incorreta; a adaptação razoável é a que não acarreta ônus desproporcional ou indevido (art. 2º). III: incorreta; o desenho universal não exclui as ajudas técnicas para grupos específicos, quando necessárias (art. 2º). IV: correta (art. 5º, 4). V: correta (art. 12, 2)."
+  },
+  {
+   "n": 26,
+   "area": "G",
+   "mat": "Direitos Humanos",
+   "link": {
+    "id": "a180",
+    "m": "Direitos Humanos",
+    "a": "Principais Convenções Internacionais de Direitos Humanos",
+    "s": "Convenção de Haia sobre os Aspectos Civis do Sequestro Internacional de Crianças + Convenção do Estatuto dos Refugiados + Convenção sobre a Cobrança Internacional de Alimentos para Crianças e Outros Membros da Família + Convenções da OIT sobre Direitos Humanos + Convenção sobre a Proteção e Promoção da Diversidade das Expressões Culturais + Agenda 2030 - Desenvolvimento Sustentável + Nova Agenda Urbana (NAU)"
+   },
+   "enun": "De acordo com a Convenção das Nações Unidas contra a Tortura e Outros Tratamentos ou Penas Cruéis, Desumanos ou Degradantes (Decreto nº 40/1991),",
+   "alts": [
+    "a declaração prestada sob tortura pode ser usada como prova contra a vítima, se confirmada por outros elementos.",
+    "o Estado-parte pode extraditar pessoa para país em que ela corra perigo de tortura, mediante garantia diplomática.",
+    "as dores ou sofrimentos que sejam consequência unicamente de sanções legítimas também são considerados tortura.",
+    "a ordem de funcionário superior ou de autoridade pública não pode ser invocada como justificação para a tortura.",
+    "o estado de guerra ou a instabilidade política interna pode ser invocado, em caráter excepcional, como justificação."
+   ],
+   "gab": "D",
+   "com": "Art. 2º: nenhuma circunstância excepcional (guerra, instabilidade política, emergência) nem ordem superior justifica a tortura. A declaração obtida sob tortura não pode ser invocada como prova, salvo contra o acusado de tortura, para provar que foi prestada (art. 15). É vedada a expulsão, devolução ou extradição quando houver razões substanciais para crer que a pessoa corre perigo de tortura (art. 3º). As dores resultantes unicamente de sanções legítimas estão excluídas do conceito (art. 1º)."
+  },
+  {
+   "n": 27,
+   "area": "G",
+   "mat": "Informática",
+   "link": {
+    "id": "a197",
+    "m": "Informática",
+    "a": "Sistemas Operacionais",
+    "s": "Windows 10 + Windows 11"
+   },
+   "enun": "No Explorador de Arquivos do Windows 11, em sua configuração padrão, um servidor arrasta com o botão esquerdo do mouse, sem pressionar nenhuma tecla, o arquivo pauta.docx da pasta C:\\Audiencias para uma pasta localizada na unidade D:, em outro disco. Nessa situação, o arquivo será",
+   "alts": [
+    "movido; para copiá-lo, bastaria manter pressionada a tecla Shift ao arrastar.",
+    "copiado; para movê-lo, bastaria manter pressionada a tecla Shift ao arrastar.",
+    "mantido na origem, com a criação, na unidade D:, de um atalho para ele.",
+    "movido; para copiá-lo, bastaria manter pressionada a tecla Ctrl ao arrastar.",
+    "copiado; para movê-lo, bastaria manter pressionada a tecla Ctrl ao arrastar."
+   ],
+   "gab": "B",
+   "com": "Ao arrastar entre pastas da mesma unidade, o Windows move o arquivo; entre unidades diferentes, copia. Com Ctrl pressionada, o arquivo é sempre copiado; com Shift, sempre movido; com Alt, cria-se um atalho."
+  },
+  {
+   "n": 28,
+   "area": "G",
+   "mat": "Informática",
+   "link": {
+    "id": "a320",
+    "m": "Informática",
+    "a": "Suítes de Escritório",
+    "s": "Excel 2024 e Excel 365 + Excel 2021 e Excel 365 + Excel 2019 e Excel 365 + Excel 2016 e Excel 365 + Excel 2013 e Excel 365 + Powerpoint 2024 e Powerpoint 365 + Powerpoint 2021 e Powerpoint 365 + Powerpoint 2019 e Powerpoint 365 + Powerpoint 2016 e Powerpoint 365 + Powerpoint 2013 e Powerpoint 365"
+   },
+   "enun": "Em uma planilha do Microsoft Excel do Microsoft 365, em português, a célula A2 contém a nota 8 e a célula B2 contém a frequência 70%. Na célula C2 foi digitada a fórmula:\n=SE(E(A2>=7;B2>=75%);\"Aprovado\";SE(OU(A2>=9;B2>=70%);\"Recuperação\";\"Reprovado\"))\nO resultado exibido em C2 será",
+   "alts": [
+    "#VALOR!, pois a função SE não admite outra função SE em seus argumentos.",
+    "Aprovado, pois a nota é maior que 7 e basta uma das condições da função E.",
+    "Recuperação, pois a primeira condição é falsa e a segunda é verdadeira.",
+    "Reprovado, pois a nota é menor que 9 e a frequência é menor que 75%.",
+    "Reprovado, pois a função OU exige que as duas condições sejam verdadeiras."
+   ],
+   "gab": "C",
+   "com": "E(8>=7; 70%>=75%) = E(VERDADEIRO; FALSO) = FALSO; a fórmula passa ao segundo SE. OU(8>=9; 70%>=70%) = OU(FALSO; VERDADEIRO) = VERDADEIRO; o resultado é \"Recuperação\". A função E exige todas as condições verdadeiras; OU, ao menos uma. Funções SE podem ser aninhadas."
+  },
+  {
+   "n": 29,
+   "area": "G",
+   "mat": "Informática",
+   "link": {
+    "id": "a190",
+    "m": "Informática",
+    "a": "Internet",
+    "s": "Conceitos de Internet + Intranet e Extranet + Conceitos e Tipos de Computação em Nuvem (Cloud Computing) + Nuvens Microsoft (OneDrive e Azure) + Dropbox + Serviços de Mapas e Localização (Google Maps, Waze, etc.) + Demais Serviços de Internet + Questões Mescladas de Internet"
+   },
+   "enun": "Considere o endereço fictício https://www.tribunal.jus.br/consulta/processo?numero=123. É correto afirmar que",
+   "alts": [
+    "\"?numero=123\" indica o endereço IP do servidor, usado quando o nome de domínio não é encontrado.",
+    "\"https\" indica o uso de comunicação criptografada, o que não garante, por si só, que o site seja confiável.",
+    "\"https\" indica que o conteúdo do site foi verificado por autoridade certificadora e que, por isso, está livre de golpes.",
+    "\"tribunal.jus.br\" indica a pasta do servidor em que se encontra a página de consulta processual.",
+    "\"www\" indica o protocolo de transferência de páginas, sem o qual o navegador não as localiza."
+   ],
+   "gab": "B",
+   "com": "O HTTPS criptografa a comunicação entre o navegador e o site, mas sites fraudulentos também podem usá-lo: o cadeado não atesta a idoneidade do conteúdo. \"tribunal.jus.br\" é o domínio; \"/consulta/processo\", o caminho; \"?numero=123\", o parâmetro enviado à página; e \"www\" é um nome de máquina (subdomínio) opcional, não um protocolo."
+  },
+  {
+   "n": 30,
+   "area": "G",
+   "mat": "Informática",
+   "link": {
+    "id": "a196",
+    "m": "Informática",
+    "a": "Segurança da Informação",
+    "s": "Conceitos e Princípios de Segurança da Informação + Recursos (Segurança da Informação) + Backup + Senhas (Gerenciamento, Política, etc.) + Autenticação Multifator (MFA)"
+   },
+   "enun": "Na assinatura digital baseada em criptografia de chaves assimétricas, para que o destinatário possa verificar a autoria e a integridade de um documento eletrônico, o remetente assina com",
+   "alts": [
+    "a sua chave pública, e o destinatário verifica com a chave privada do remetente.",
+    "uma chave única e secreta, previamente compartilhada entre os dois usuários.",
+    "a chave privada do destinatário, que faz a verificação com a sua chave pública.",
+    "a chave pública do destinatário, que faz a verificação com a sua chave privada.",
+    "a sua chave privada, e o destinatário verifica com a chave pública do remetente."
+   ],
+   "gab": "E",
+   "com": "Na assinatura digital, quem assina usa a própria chave privada, e qualquer pessoa verifica com a chave pública correspondente: garantem-se autenticidade, integridade e não repúdio. Cifrar com a chave pública do destinatário serve à confidencialidade (só ele decifra, com a chave privada). A chave única compartilhada é própria da criptografia simétrica. A chave privada nunca é conhecida por outra pessoa."
+  },
+  {
+   "n": 31,
+   "area": "E",
+   "mat": "Direito do Trabalho",
+   "link": {
+    "id": "a128",
+    "m": "Direito do Trabalho",
+    "a": "Direito Coletivo do Trabalho",
+    "s": "Princípios do Direito Coletivo do Trabalho + Sujeitos Coletivos do Trabalho"
+   },
+   "enun": "Sobre a organização sindical e as contribuições destinadas às entidades sindicais, considere a Constituição Federal e a jurisprudência do STF e do TST:\nI. A contribuição confederativa só é exigível dos filiados ao sindicato respectivo.\nII. É constitucional a instituição, por acordo ou convenção coletiva, de contribuição assistencial a ser imposta a todos os empregados da categoria, ainda que não sindicalizados, assegurado o direito de oposição.\nIII. O empregado de categoria profissional diferenciada tem direito às vantagens da norma coletiva de sua categoria, ainda que a empresa não tenha sido representada na negociação por órgão de classe de sua categoria.\nIV. É permitida a criação de mais de um sindicato da mesma categoria na mesma base territorial, desde que esta não seja inferior à área de um bairro.\nV. É obrigatória a participação dos sindicatos nas negociações coletivas de trabalho.\nEstá correto o que se afirma APENAS em",
+   "alts": [
+    "II, III e IV.",
+    "I, II e V.",
+    "II, IV e V.",
+    "I, II e IV.",
+    "I, III e V."
+   ],
+   "gab": "B",
+   "com": "I: correta (Súmula Vinculante 40). II: correta (STF, Tema 935, na redação dada em 2023). III: incorreta; a norma coletiva só se aplica se a empresa tiver sido representada na negociação por órgão de classe de sua categoria (Súmula 374 do TST). IV: incorreta; vigora a unicidade sindical, e a base territorial não pode ser inferior à área de um Município (art. 8º, II, da CF). V: correta (art. 8º, VI, da CF)."
+  },
+  {
+   "n": 32,
+   "area": "E",
+   "mat": "Direito do Trabalho",
+   "link": {
+    "id": "a122",
+    "m": "Direito do Trabalho",
+    "a": "CTPS - Carteira de Trabalho e Previdência Social",
+    "s": "CTPS - Carteira de Trabalho e Previdência Social + Jurisprudência dos Tribunais Superiores sobre Carteira de Trabalho e Previdência Social (CPTS)"
+   },
+   "enun": "Paulo foi admitido como empregado por uma empresa de logística e informou ao empregador o número de seu CPF. Quanto à Carteira de Trabalho e Previdência Social (CTPS), nos termos da CLT e da jurisprudência do TST,",
+   "alts": [
+    "a empresa tem quarenta e oito horas para anotar a admissão, a remuneração e as condições especiais, se houver.",
+    "as anotações feitas pela empresa na CTPS geram presunção absoluta quanto à data de início do contrato.",
+    "a CTPS será emitida, preferencialmente, em meio físico, admitido o meio eletrônico a pedido do trabalhador.",
+    "a empresa poderá anotar, na rescisão, o motivo da justa causa, se este tiver sido confirmado em juízo.",
+    "a empresa tem cinco dias úteis para anotar a admissão, a remuneração e as condições especiais, se houver."
+   ],
+   "gab": "E",
+   "com": "O prazo é de cinco dias úteis (art. 29 da CLT, com a redação da Lei nº 13.874/2019; o prazo antigo era de 48 horas). A CTPS é emitida preferencialmente em meio eletrônico (art. 14). É vedado fazer anotações desabonadoras à conduta do empregado (art. 29, § 4º). As anotações geram presunção apenas relativa (Súmula 12 do TST)."
+  },
+  {
+   "n": 33,
+   "area": "E",
+   "mat": "Direito do Trabalho",
+   "link": {
+    "id": "a149",
+    "m": "Direito do Trabalho",
+    "a": "Tutelas Especiais (Trabalho)",
+    "s": "Tutelas Especiais (Trabalho) + Jurisprudência dos Tribunais Superiores sobre Tutelas Especiais Trabalhistas"
+   },
+   "enun": "Sobre a proteção do trabalho do menor, de acordo com a Constituição Federal e a CLT,",
+   "alts": [
+    "contra o menor de dezoito anos não corre prazo de prescrição, e ele pode, sem assistência, firmar recibo de salário.",
+    "o contrato de aprendizagem não poderá ser estipulado por mais de três anos, ainda que o aprendiz seja pessoa com deficiência.",
+    "o trabalho é proibido aos menores de dezesseis anos, salvo, na condição de aprendiz, aos que tiverem completado doze anos.",
+    "o menor de dezoito anos pode trabalhar em atividade insalubre, se houver uso de equipamento de proteção e autorização dos pais.",
+    "contra o menor de dezoito anos não corre prazo de prescrição, e ele pode, sem assistência, dar quitação das verbas rescisórias."
+   ],
+   "gab": "A",
+   "com": "Art. 440 da CLT: contra os menores de 18 anos não corre prescrição. Art. 439: o menor pode firmar recibo de salário, mas a quitação das verbas rescisórias exige a assistência dos responsáveis legais. A aprendizagem é de até dois anos, exceto para o aprendiz com deficiência (art. 428, § 3º). O trabalho noturno, perigoso ou insalubre é proibido a menores de 18 anos, e qualquer trabalho, a menores de 16, salvo como aprendiz, a partir dos 14 (art. 7º, XXXIII, da CF)."
+  },
+  {
+   "n": 34,
+   "area": "E",
+   "mat": "Direito do Trabalho",
+   "link": {
+    "id": "a142",
+    "m": "Direito do Trabalho",
+    "a": "Responsabilidade Trabalhista",
+    "s": "Responsabilidade Trabalhista + Jurisprudência dos Tribunais Superiores sobre Responsabilidade Trabalhista + Dano Extrapatrimonial (Material, Moral, Assédio) + Jurisprudência dos Tribunais Superiores sobre Dano Extrapatrimonial (Material, Moral, Assédio)"
+   },
+   "enun": "A Metalúrgica Antiga Ltda. transferiu seu estabelecimento, com máquinas, clientela e empregados, à Metalúrgica Nova S.A., que continuou a mesma atividade. O contrato de trespasse previa que as dívidas trabalhistas anteriores seriam pagas apenas pela Antiga. Um empregado, dispensado depois da transferência, cobra horas extras de todo o contrato. Nos termos da CLT,",
+   "alts": [
+    "a Nova e a Antiga respondem solidariamente por todo o débito, independentemente de fraude, por terem ambas se beneficiado do trabalho prestado.",
+    "a Antiga responde pelo débito anterior e a Nova pelo posterior, pois a transferência extinguiu o primeiro contrato e deu origem a outro.",
+    "a Nova responde por todo o débito, e a Antiga responde subsidiariamente pelo período anterior, se a sucessora não tiver bens suficientes.",
+    "a Nova responde por todo o débito, inclusive o anterior à transferência, e a Antiga só responderá solidariamente se comprovada fraude na transferência.",
+    "a Nova responde apenas pelo débito posterior à transferência, pois a cláusula do contrato de trespasse é oponível ao empregado que dela teve ciência."
+   ],
+   "gab": "D",
+   "com": "Arts. 10 e 448 da CLT: a mudança na propriedade ou na estrutura da empresa não afeta os contratos nem os direitos adquiridos. Art. 448-A: caracterizada a sucessão, as obrigações trabalhistas, inclusive as contraídas à época da sucedida, são de responsabilidade do sucessor; a sucedida responde solidariamente quando comprovada fraude. A cláusula de não responsabilização vale entre as empresas (direito de regresso), mas não é oponível ao empregado."
+  },
+  {
+   "n": 35,
+   "area": "E",
+   "mat": "Direito do Trabalho",
+   "link": {
+    "id": "a140",
+    "m": "Direito do Trabalho",
+    "a": "Remuneração",
+    "s": "Regras de Proteção do Salário + Equiparação Salarial + Direitos Intelectuais sobre o Trabalho do Empregado + Jurisprudência dos Tribunais Superiores sobre Remuneração"
+   },
+   "enun": "Por imprudência, sem intenção de causar dano, um motorista empregado colidiu o caminhão da empresa contra um muro. A empresa pretende descontar do salário o valor do conserto. De acordo com a CLT, o desconto será",
+   "alts": [
+    "lícito, desde que limitado a trinta por cento do salário e autorizado previamente pelo sindicato da categoria profissional.",
+    "ilícito, ainda que a possibilidade tenha sido acordada; o desconto só seria admitido em caso de dolo do empregado.",
+    "lícito, desde que essa possibilidade tenha sido acordada; se houvesse dolo, a previsão no contrato seria dispensável.",
+    "ilícito, em qualquer hipótese, pois os riscos da atividade são do empregador, a quem cabe cobrar o dano em ação própria.",
+    "lícito, ainda que a possibilidade não tenha sido acordada; a previsão no contrato só seria exigida no caso de dolo."
+   ],
+   "gab": "C",
+   "com": "Art. 462, § 1º, da CLT: em caso de dano causado pelo empregado, o desconto será lícito desde que essa possibilidade tenha sido acordada ou na ocorrência de dolo do empregado. Imprudência é culpa: exige acordo prévio. Havendo dolo, dispensa-se a previsão. A lei não condiciona o desconto a limite de 30% nem a autorização sindical."
+  },
+  {
+   "n": 36,
+   "area": "E",
+   "mat": "Direito do Trabalho",
+   "link": {
+    "id": "a133",
+    "m": "Direito do Trabalho",
+    "a": "Duração do Trabalho",
+    "s": "Intervalos (Trabalho) + Repouso Semanal Remunerado + Trabalho Noturno + Turnos Ininterruptos de revezamento"
+   },
+   "enun": "Um empregado com jornada de oito horas usufrui apenas quarenta minutos de intervalo para repouso e alimentação, sem norma coletiva que autorize a redução. O contrato teve início em 2023. De acordo com a CLT, é devido o pagamento",
+   "alts": [
+    "de uma hora integral, com acréscimo de 50% sobre a hora normal, de natureza salarial.",
+    "dos vinte minutos suprimidos, com acréscimo de 50% sobre a hora normal, de natureza salarial.",
+    "de uma hora integral, com acréscimo de 50% sobre a hora normal, de natureza indenizatória.",
+    "dos vinte minutos suprimidos, sem o acréscimo de 50%, por já estar remunerada a hora trabalhada no salário mensal.",
+    "dos vinte minutos suprimidos, com acréscimo de 50% sobre a hora normal, de natureza indenizatória."
+   ],
+   "gab": "E",
+   "com": "Art. 71, § 4º, da CLT, com a redação da Lei nº 13.467/2017: a não concessão ou a concessão parcial do intervalo mínimo implica o pagamento, de natureza indenizatória, apenas do período suprimido, com acréscimo de 50% sobre a remuneração da hora normal. O pagamento da hora integral, com natureza salarial, correspondia à redação anterior e à Súmula 437 do TST, aplicável aos períodos anteriores à reforma."
+  },
+  {
+   "n": 37,
+   "area": "E",
+   "mat": "Direito do Trabalho",
+   "link": {
+    "id": "a141",
+    "m": "Direito do Trabalho",
+    "a": "Remuneração",
+    "s": "Salário e Remuneração + Salário Utilidade ou Salário in Natura + Gorjetas e Demais Componentes + Gratificação Natalina"
+   },
+   "enun": "Sobre a composição da remuneração do empregado, considere a CLT e a jurisprudência do TST:\nI. Integram o salário a importância fixa estipulada, as gratificações legais e as comissões pagas pelo empregador.\nII. As diárias para viagem integram o salário quando excedem 50% da remuneração mensal do empregado.\nIII. Os prêmios, ainda que habituais, não integram a remuneração nem constituem base de incidência de encargo trabalhista e previdenciário.\nIV. O auxílio-alimentação pago em dinheiro não integra a remuneração do empregado.\nV. As gorjetas integram a remuneração, mas não servem de base de cálculo para aviso prévio, adicional noturno, horas extras e repouso semanal remunerado.\nEstá correto o que se afirma APENAS em",
+   "alts": [
+    "II, III e IV.",
+    "II, IV e V.",
+    "I, III e IV.",
+    "I, III e V.",
+    "I, II e V."
+   ],
+   "gab": "D",
+   "com": "I: correta (art. 457, § 1º). II: incorreta; após a Lei nº 13.467/2017, as diárias para viagem não integram a remuneração, qualquer que seja o percentual (art. 457, § 2º). III: correta (art. 457, §§ 2º e 4º). IV: incorreta; a exclusão do auxílio-alimentação da remuneração pressupõe que ele não seja pago em dinheiro (art. 457, § 2º). V: correta (Súmula 354 do TST)."
+  },
+  {
+   "n": 38,
+   "area": "E",
+   "mat": "Processo do Trabalho",
+   "link": {
+    "id": "a273",
+    "m": "Processo do Trabalho",
+    "a": "Recursos",
+    "s": "Recursos em Espécie no Processo do Trabalho"
+   },
+   "enun": "Em reclamação submetida ao procedimento sumaríssimo, o Tribunal Regional do Trabalho, ao julgar recurso ordinário, contrariou orientação jurisprudencial da SDI-1 do TST e lei federal. A parte vencida pretende interpor recurso de revista com base nessas duas violações. O recurso",
+   "alts": [
+    "é cabível apenas quanto à violação de lei federal, desde que literal e demonstrada de forma analítica nas razões do recurso.",
+    "é cabível apenas quanto à contrariedade à orientação jurisprudencial, que se equipara à súmula de jurisprudência uniforme do TST.",
+    "é cabível por ambos os fundamentos, pois o procedimento sumaríssimo não altera as hipóteses de admissibilidade do recurso de revista previstas na CLT.",
+    "não é cabível por nenhum fundamento, pois no procedimento sumaríssimo só se admite recurso ordinário para o Tribunal Regional.",
+    "não é cabível por esses fundamentos, pois exige contrariedade a súmula do TST ou a súmula vinculante do STF ou violação direta da Constituição."
+   ],
+   "gab": "E",
+   "com": "Art. 896, § 9º, da CLT: no procedimento sumaríssimo, o recurso de revista só é admitido por contrariedade a súmula de jurisprudência uniforme do TST ou a súmula vinculante do STF e por violação direta da Constituição. A Súmula 442 do TST afasta expressamente a contrariedade a orientação jurisprudencial. Na execução, a restrição é maior: só ofensa direta e literal à Constituição (art. 896, § 2º)."
+  },
+  {
+   "n": 39,
+   "area": "E",
+   "mat": "Processo do Trabalho",
+   "link": {
+    "id": "a262",
+    "m": "Processo do Trabalho",
+    "a": "Fundamentos e organização",
+    "s": "Princípios de Direito Processual do Trabalho + Fontes de Direito Processual do Trabalho + Disposições Preliminares do Processo Judicial do Trabalho + Jurisprudência dos Tribunais Superiores sobre Princípios do Direito Processual do Trabalho"
+   },
+   "enun": "Sobre os princípios e as fontes do Direito Processual do Trabalho, considere a CLT e a Instrução Normativa nº 39/2016 do TST:\nI. A aplicação do CPC ao processo do trabalho pressupõe omissão da CLT e compatibilidade com as normas e os princípios trabalhistas.\nII. É compatível com o processo do trabalho a negociação processual entre as partes prevista no art. 190 do CPC.\nIII. Na execução trabalhista, havendo omissão da CLT, aplicam-se primeiro os preceitos que regem a execução fiscal, naquilo em que forem compatíveis.\nIV. Das decisões interlocutórias cabe agravo de instrumento, no prazo de oito dias, nas mesmas hipóteses do CPC.\nV. Os juízos e tribunais do trabalho têm ampla liberdade na direção do processo e velam pelo andamento rápido das causas.\nEstá correto o que se afirma APENAS em",
+   "alts": [
+    "II, III e IV.",
+    "I, II e V.",
+    "I, II e III.",
+    "I, III e V.",
+    "III, IV e V."
+   ],
+   "gab": "D",
+   "com": "I: correta (art. 769 da CLT). II: incorreta; a IN 39 lista o art. 190 do CPC entre as normas inaplicáveis (art. 2º, II). III: correta (art. 889 da CLT: Lei nº 6.830/1980). IV: incorreta; vigora a irrecorribilidade imediata das interlocutórias (art. 893, § 1º), e o agravo de instrumento serve para destrancar recurso (art. 897, b). V: correta (art. 765)."
+  },
+  {
+   "n": 40,
+   "area": "E",
+   "mat": "Processo do Trabalho",
+   "link": {
+    "id": "a260",
+    "m": "Processo do Trabalho",
+    "a": "Fase de conhecimento",
+    "s": "Petição Inicial Trabalhista + Resposta Trabalhista (Contestação, Exceções e Reconvenção) + Sentença e Coisa Julgada no Processo do Trabalho"
+   },
+   "enun": "Uma empresa, notificada de reclamação trabalhista ajuizada em localidade diversa daquela em que o empregado prestou serviços, pretende alegar a incompetência territorial. Nos termos da CLT, ela deverá apresentar a exceção",
+   "alts": [
+    "como preliminar da contestação, até a audiência; acolhida a preliminar, o processo será extinto sem resolução do mérito, com possibilidade de nova ação.",
+    "no prazo de cinco dias, contado da notificação e antes da audiência; protocolada a petição, a audiência será mantida para a tentativa de conciliação.",
+    "em audiência, oralmente ou por escrito, no prazo de vinte minutos; recebida a exceção, abre-se vista ao reclamante por vinte e quatro horas.",
+    "no prazo de quinze dias, contado da notificação; protocolada a petição, a empresa ficará dispensada de comparecer à audiência já designada.",
+    "no prazo de cinco dias, contado da notificação e antes da audiência; protocolada a petição, será suspenso o processo e não se realizará a audiência."
+   ],
+   "gab": "E",
+   "com": "Art. 800 da CLT, com a redação da Lei nº 13.467/2017: a exceção é apresentada em cinco dias da notificação, antes da audiência, em peça que sinalize a sua existência; protocolada, o processo é suspenso e a audiência do art. 843 não se realiza até a decisão (§ 1º). O reclamante é intimado para se manifestar em prazo comum de cinco dias (§ 2º). A vista por vinte e quatro horas era da redação anterior. Reconhecida a incompetência, os autos vão ao juízo competente, sem extinção."
+  },
+  {
+   "n": 41,
+   "area": "E",
+   "mat": "Processo do Trabalho",
+   "link": {
+    "id": "a266",
+    "m": "Processo do Trabalho",
+    "a": "Liquidação e execução",
+    "s": "Liquidação de Sentença Trabalhista + Execução em Geral + Execução contra Devedor Solvente + Demais Tipos de Execução"
+   },
+   "enun": "Transitada em julgado a sentença condenatória e citada a empresa para a execução, o exequente pediu o protesto da decisão e a inscrição da executada no Banco Nacional de Devedores Trabalhistas (BNDT). De acordo com a CLT, essas medidas são cabíveis",
+   "alts": [
+    "depois de quarenta e oito horas, contadas da citação da executada, se não houver garantia do juízo.",
+    "imediatamente após o trânsito em julgado, por serem medidas que independem da citação da executada.",
+    "depois de quinze dias, contados da intimação para pagar, ainda que haja garantia do juízo por seguro.",
+    "depois de quarenta e cinco dias, contados da citação da executada, se não houver garantia do juízo.",
+    "depois de quarenta e cinco dias, contados do trânsito em julgado, ainda que haja garantia do juízo."
+   ],
+   "gab": "D",
+   "com": "Art. 883-A da CLT: a decisão transitada em julgado somente pode ser levada a protesto, gerar inscrição em órgãos de proteção ao crédito ou no BNDT depois de transcorridos 45 dias da citação do executado, se não houver garantia do juízo. O prazo de 48 horas é o de pagamento ou garantia da execução (art. 880). O CPC (art. 517) admite o protesto após o prazo de 15 dias para pagamento voluntário, mas a CLT tem regra própria."
+  },
+  {
+   "n": 42,
+   "area": "E",
+   "mat": "Processo do Trabalho",
+   "link": {
+    "id": "a269",
+    "m": "Processo do Trabalho",
+    "a": "Procedimentos especiais",
+    "s": "Ação Rescisória Trabalhista + Mandado de Segurança Trabalhista + Ação Civil Pública no Processo do Trabalho"
+   },
+   "enun": "Quanto ao mandado de segurança no processo do trabalho, de acordo com a jurisprudência do TST,",
+   "alts": [
+    "a falta de documento indispensável à impetração autoriza a concessão de prazo de quinze dias para a emenda da petição inicial.",
+    "a decisão judicial transitada em julgado pode ser atacada por mandado de segurança, se impetrado no prazo de cento e vinte dias.",
+    "a existência de recurso próprio, ainda que com efeito diferido, não impede a impetração contra a mesma decisão judicial.",
+    "a homologação de acordo é faculdade do juiz, inexistindo direito líquido e certo tutelável por mandado de segurança.",
+    "a tutela provisória concedida na sentença deve ser impugnada por mandado de segurança, por não comportar recurso ordinário."
+   ],
+   "gab": "D",
+   "com": "Súmula 418 do TST: a homologação de acordo é faculdade do juiz. Não cabe mandado de segurança contra decisão transitada em julgado (Súmula 33 do TST). A tutela provisória concedida na sentença é impugnável por recurso ordinário (Súmula 414, I); antes da sentença, por mandado de segurança (Súmula 414, II). A prova documental deve ser pré-constituída, sendo inaplicável a emenda para suprir documento indispensável (Súmula 415). Não cabe a impetração contra decisão passível de recurso próprio, ainda que com efeito diferido (OJ 92 da SDI-2)."
+  },
+  {
+   "n": 43,
+   "area": "E",
+   "mat": "Processo do Trabalho",
+   "link": {
+    "id": "a259",
+    "m": "Processo do Trabalho",
+    "a": "Fase de conhecimento",
+    "s": "Audiência Trabalhista + Homologação de Acordo Extrajudicial"
+   },
+   "enun": "Sobre o processo de jurisdição voluntária para homologação de acordo extrajudicial, disciplinado na CLT, considere:\nI. Tem início por petição conjunta, sendo obrigatória a representação das partes por advogado, que não poderá ser comum.\nII. O trabalhador pode ser assistido pelo advogado do sindicato de sua categoria.\nIII. A petição de homologação interrompe o prazo prescricional da ação quanto a todas as verbas do contrato de trabalho.\nIV. O juiz, no prazo de quinze dias, analisará o acordo, designará audiência, se entender necessário, e proferirá sentença.\nV. A homologação do acordo afasta a multa devida pelo atraso no pagamento das verbas rescisórias.\nEstá correto o que se afirma APENAS em",
+   "alts": [
+    "I, II e V.",
+    "III, IV e V.",
+    "I, III e IV.",
+    "II, III e V.",
+    "I, II e IV."
+   ],
+   "gab": "E",
+   "com": "I e II: corretas (art. 855-B, caput e §§ 1º e 2º). III: incorreta; a petição suspende o prazo prescricional, e apenas quanto aos direitos nela especificados, voltando a fluir no dia útil seguinte ao do trânsito em julgado da decisão que negar a homologação (art. 855-E). IV: correta (art. 855-D). V: incorreta; o procedimento não prejudica o prazo do art. 477, § 6º, nem afasta a multa do § 8º (art. 855-C)."
+  },
+  {
+   "n": 44,
+   "area": "E",
+   "mat": "Processo do Trabalho",
+   "link": {
+    "id": "a294",
+    "m": "Processo do Trabalho",
+    "a": "Fase de conhecimento",
+    "s": "Das Provas"
+   },
+   "enun": "Expressamente intimado, com a cominação de confissão, o reclamado não compareceu à audiência em prosseguimento, na qual deveria depor. Já constavam dos autos documentos juntados com a contestação. De acordo com a jurisprudência do TST, aplicada a confissão quanto à matéria de fato,",
+   "alts": [
+    "os documentos já juntados não podem ser considerados, pois a confissão ficta gera presunção absoluta de veracidade de todos os fatos alegados na petição inicial.",
+    "os documentos já juntados podem ser considerados para confronto com a confissão ficta, e o indeferimento de provas posteriores não cerceia a defesa.",
+    "os documentos já juntados só podem ser considerados se o reclamante concordar, e o juiz fica impedido de determinar outras provas de ofício.",
+    "os documentos já juntados podem ser considerados, mas a confissão só alcança os fatos que não tenham sido impugnados na contestação.",
+    "os documentos já juntados podem ser considerados, e o juiz fica obrigado a deferir as provas posteriores que forem requeridas pelo reclamado."
+   ],
+   "gab": "B",
+   "com": "Súmula 74 do TST: I — aplica-se a confissão à parte que, expressamente intimada com essa cominação, não comparecer à audiência em prosseguimento na qual deveria depor; II — a prova pré-constituída nos autos pode ser levada em conta para confronto com a confissão ficta, sem que o indeferimento de provas posteriores implique cerceamento de defesa; III — a vedação à produção de prova posterior pela parte confessa não afeta o poder do juiz de conduzir o processo. A confissão ficta gera presunção relativa."
+  },
+  {
+   "n": 45,
+   "area": "E",
+   "mat": "Direito Constitucional",
+   "link": {
+    "id": "a081",
+    "m": "Direito Constitucional",
+    "a": "Controle de Constitucionalidade",
+    "s": "Ações de Controle Concentrado de Constitucionalidade"
+   },
+   "enun": "Sobre a arguição de descumprimento de preceito fundamental (ADPF), de acordo com a Lei nº 9.882/1999 e a jurisprudência do Supremo Tribunal Federal, é correto afirmar:",
+   "alts": [
+    "A decisão que julga procedente o pedido é irrecorrível, mas pode ser objeto de ação rescisória no prazo de dois anos.",
+    "O pedido de medida liminar pode ser deferido por decisão da maioria simples dos Ministros presentes à sessão de julgamento.",
+    "Pode ter por objeto lei federal posterior à Constituição, ainda que contra ela caiba ação direta de inconstitucionalidade eficaz.",
+    "Pode ter por objeto lei municipal e ato normativo anterior à Constituição, desde que não haja outro meio eficaz de sanar a lesividade.",
+    "Pode ser proposta por qualquer pessoa lesada ou ameaçada por ato do Poder Público, independentemente de representação sindical."
+   ],
+   "gab": "D",
+   "com": "Art. 1º, parágrafo único, I, e art. 4º, § 1º, da Lei nº 9.882/1999: a ADPF alcança lei ou ato federal, estadual ou municipal, inclusive anteriores à Constituição, e é subsidiária. Os legitimados são os da ação direta de inconstitucionalidade (art. 2º, I). A liminar exige maioria absoluta (art. 5º). A decisão é irrecorrível e não pode ser objeto de ação rescisória (art. 12)."
+  },
+  {
+   "n": 46,
+   "area": "E",
+   "mat": "Direito Constitucional",
+   "link": {
+    "id": "a113",
+    "m": "Direito Constitucional",
+    "a": "Teoria do Direito Constitucional",
+    "s": "Eficácia das Normas Constitucionais + Aplicação das Normas Constitucionais no Tempo (Recepção, Repristinação, Desconstitucionalização) + Métodos e Princípios de Interpretação das Normas Constitucionais"
+   },
+   "enun": "Considere os seguintes dispositivos da Constituição Federal:\nI. \"é livre o exercício de qualquer trabalho, ofício ou profissão, atendidas as qualificações profissionais que a lei estabelecer\" (art. 5º, XIII).\nII. \"o direito de greve será exercido nos termos e nos limites definidos em lei específica\" (art. 37, VII).\nIII. \"ninguém será submetido a tortura nem a tratamento desumano ou degradante\" (art. 5º, III).\nQuanto à eficácia, segundo a classificação tradicional de José Afonso da Silva, trata-se, respectivamente, de normas de eficácia",
+   "alts": [
+    "contida, plena e limitada.",
+    "contida, limitada e plena.",
+    "plena, limitada e contida.",
+    "limitada, plena e contida.",
+    "limitada, contida e plena."
+   ],
+   "gab": "B",
+   "com": "I: contida; produz todos os efeitos desde logo, mas a lei pode restringir o seu alcance ao exigir qualificações. II: limitada; o STF considera que o direito de greve do servidor civil depende de lei e, diante da omissão, mandou aplicar, no que couber, a lei de greve da iniciativa privada (MI 670, 708 e 712). III: plena; aplica-se imediata e integralmente, sem previsão de restrição por lei."
+  },
+  {
+   "n": 47,
+   "area": "E",
+   "mat": "Direito Constitucional",
+   "link": {
+    "id": "a096",
+    "m": "Direito Constitucional",
+    "a": "Da Organização dos Poderes",
+    "s": "Do Congresso Nacional + Das Atribuições do Congresso Nacional + Da Câmara dos Deputados + Do Senado Federal + Dos Deputados e Senadores + Das Reuniões + Das Comissões Parlamentares - Permanentes e Temporárias + Questões Mescladas de Poder Legislativo + Jurisprudência dos Tribunais Superiores sobre Congresso Nacional, Senado e Câmara dos Deputados + Jurisprudência dos Tribunais Superiores sobre Deputados e Senadores + Jurisprudência dos Tribunais Superiores sobre Comissões Parlamentares"
+   },
+   "enun": "Quanto às atribuições do Congresso Nacional e de suas Casas, de acordo com a Constituição Federal,",
+   "alts": [
+    "é da competência exclusiva do Congresso Nacional sustar os atos normativos do Poder Executivo que exorbitem do poder regulamentar.",
+    "é da competência exclusiva do Congresso Nacional fixar, por decreto legislativo, o subsídio dos Ministros do Supremo Tribunal Federal.",
+    "compete privativamente ao Senado Federal autorizar a instauração de processo contra o Presidente da República, por dois terços de seus membros.",
+    "é da competência exclusiva do Tribunal de Contas da União julgar anualmente as contas prestadas pelo Presidente da República.",
+    "compete privativamente à Câmara dos Deputados aprovar, por voto secreto, a escolha do Procurador-Geral da República, após arguição pública."
+   ],
+   "gab": "A",
+   "com": "Art. 49, V, da CF. O subsídio dos Ministros do STF é fixado por lei, com sanção presidencial (art. 48, XV). A autorização para processar o Presidente é da Câmara dos Deputados, por dois terços (art. 51, I); o Senado processa e julga nos crimes de responsabilidade (art. 52, I). A escolha do Procurador-Geral da República é aprovada pelo Senado (art. 52, III, e). O Congresso julga as contas do Presidente (art. 49, IX); o TCU as aprecia, com parecer prévio (art. 71, I)."
+  },
+  {
+   "n": 48,
+   "area": "E",
+   "mat": "Direito Constitucional",
+   "link": {
+    "id": "a091",
+    "m": "Direito Constitucional",
+    "a": "Da Organização dos Poderes",
+    "s": "Da Fiscalização Contábil, Financeira e Orçamentária + Jurisprudência dos Tribunais Superiores sobre Fiscalização Contábil, Financeira e Orçamentária"
+   },
+   "enun": "Sobre o controle externo exercido com o auxílio do Tribunal de Contas da União (TCU), considere o que dispõe a Constituição Federal:\nI. Compete ao TCU apreciar as contas prestadas anualmente pelo Presidente da República, mediante parecer prévio, elaborado em sessenta dias a contar de seu recebimento.\nII. Compete ao TCU julgar as contas dos administradores e demais responsáveis por dinheiros, bens e valores públicos.\nIII. No caso de contrato, o ato de sustação é adotado diretamente pelo TCU, que comunica a decisão ao Congresso Nacional.\nIV. As decisões do TCU de que resulte imputação de débito ou multa têm eficácia de título executivo.\nV. O TCU aprecia, para fins de registro, a legalidade das nomeações para cargo de provimento em comissão.\nEstá correto o que se afirma APENAS em",
+   "alts": [
+    "I, II e V.",
+    "II, IV e V.",
+    "I, II e IV.",
+    "I, III e IV.",
+    "II, III e V."
+   ],
+   "gab": "C",
+   "com": "I: correta (art. 71, I). II: correta (art. 71, II). III: incorreta; no caso de contrato, a sustação é adotada diretamente pelo Congresso Nacional, que solicita ao Executivo as medidas cabíveis; se nada for feito em noventa dias, o TCU decide a respeito (art. 71, §§ 1º e 2º). IV: correta (art. 71, § 3º). V: incorreta; as nomeações para cargo em comissão são excetuadas do registro (art. 71, III)."
+  },
+  {
+   "n": 49,
+   "area": "E",
+   "mat": "Direito Administrativo",
+   "link": {
+    "id": "a028",
+    "m": "Direito Administrativo",
+    "a": "Licitações e Contratos Administrativos",
+    "s": "Disposições Preliminares + Disposições Gerais"
+   },
+   "enun": "Nos termos da Lei nº 14.133/2021, em licitação que envolva bens ou serviços especiais, o agente de contratação poderá ser substituído por comissão de contratação formada por, no mínimo,",
+   "alts": [
+    "cinco membros, que responderão cada um por seus próprios atos, ressalvados os casos em que forem induzidos a erro pela equipe.",
+    "três membros, que responderão solidariamente pelos atos da comissão, ressalvado o que registrar em ata posição individual divergente.",
+    "três membros, que responderão cada um por seus próprios atos, ressalvados os casos de dolo ou de erro grosseiro de todos eles.",
+    "cinco membros, que responderão solidariamente pelos atos da comissão, ressalvado o que registrar em ata posição individual divergente.",
+    "três membros, que responderão solidariamente pelos atos da comissão, ainda que algum tenha registrado posição individual divergente."
+   ],
+   "gab": "B",
+   "com": "Art. 8º, § 2º, da Lei nº 14.133/2021: a comissão terá, no mínimo, três membros, que respondem solidariamente por todos os atos, ressalvado o que expressar posição individual divergente fundamentada e registrada em ata. Já o agente de contratação, auxiliado por equipe de apoio, responde individualmente, salvo quando induzido a erro pela atuação da equipe (§ 1º). No pregão, o agente é designado pregoeiro (§ 5º)."
+  },
+  {
+   "n": 50,
+   "area": "E",
+   "mat": "Direito Administrativo",
+   "link": {
+    "id": "a311",
+    "m": "Direito Administrativo",
+    "a": "Licitações e Contratos Administrativos",
+    "s": "Execução dos Contratos + Alteração dos Contratos e dos Preços + Hipóteses de Extinção dos Contratos + Recebimento do Objeto do Contrato + Pagamentos + Nulidade dos Contratos + Meios Alternativos de Resolução de Controvérsias"
+   },
+   "enun": "Uma empresa contratada para prestar serviços de limpeza a um tribunal, sob a Lei nº 14.133/2021, está há setenta dias sem receber os valores de nota fiscal regularmente emitida, sem que tenha dado causa ao atraso e sem situação de calamidade pública. Nesse caso, a contratada",
+   "alts": [
+    "tem direito à extinção do contrato ou pode optar pela suspensão do cumprimento das obrigações até a normalização da situação.",
+    "pode extinguir o contrato por ato unilateral e escrito, mediante notificação ao tribunal com antecedência mínima de trinta dias.",
+    "tem direito à extinção do contrato, mas não pode optar pela suspensão, que é prerrogativa exclusiva da Administração Pública.",
+    "só terá direito à extinção do contrato quando o atraso superar noventa dias, devendo, até lá, manter a execução dos serviços.",
+    "não pode suspender o cumprimento das obrigações, em razão do princípio da continuidade, cabendo-lhe apenas cobrar os juros."
+   ],
+   "gab": "A",
+   "com": "Art. 137, § 2º, IV, da Lei nº 14.133/2021: o contratado tem direito à extinção se o atraso superar dois meses, contados da emissão da nota fiscal (na Lei nº 8.666/1993, eram noventa dias). O § 3º, II, assegura-lhe optar pela suspensão do cumprimento até a normalização, admitido o restabelecimento do equilíbrio econômico-financeiro. A extinção por iniciativa do contratado não é unilateral: ocorre de forma consensual, por arbitragem ou por decisão judicial (art. 138); a unilateral é da Administração."
+  },
+  {
+   "n": 51,
+   "area": "E",
+   "mat": "Direito Administrativo",
+   "link": {
+    "id": "a033",
+    "m": "Direito Administrativo",
+    "a": "Organização Administrativa",
+    "s": "Administração Indireta + Conselhos Profissionais + Agências Reguladoras e Executivas + Jurisprudência dos Tribunais Superiores sobre Administração Indireta"
+   },
+   "enun": "Sobre a Administração indireta, considere a Constituição Federal, a legislação e a jurisprudência do Supremo Tribunal Federal:\nI. A lei autoriza a instituição de empresa pública e de sociedade de economia mista, que adquirem personalidade jurídica com o registro de seus atos constitutivos.\nII. A empresa pública prestadora de serviço público essencial, em regime não concorrencial e sem finalidade lucrativa, pode ter seus débitos pagos pelo regime de precatórios.\nIII. A sociedade de economia mista pode adotar qualquer das formas societárias admitidas em direito.\nIV. A qualificação de autarquia como agência executiva dá origem a uma nova pessoa jurídica, dotada de regime especial.\nV. Os dirigentes das agências reguladoras podem ser livremente exonerados pelo Presidente da República durante o mandato.\nEstá correto o que se afirma APENAS em",
+   "alts": [
+    "I e III.",
+    "III, IV e V.",
+    "II e IV.",
+    "I, II e V.",
+    "I e II."
+   ],
+   "gab": "E",
+   "com": "I: correta (art. 37, XIX, da CF; a autarquia, ao contrário, é criada diretamente por lei). II: correta; é a jurisprudência do STF para estatais que prestam serviço público essencial em regime não concorrencial. III: incorreta; a sociedade de economia mista é sempre sociedade anônima; é a empresa pública que admite qualquer forma. IV: incorreta; trata-se de qualificação dada a autarquia ou fundação já existente que celebre contrato de gestão, sem nova pessoa jurídica. V: incorreta; os dirigentes têm mandato e só o perdem nas hipóteses legais."
+  },
+  {
+   "n": 52,
+   "area": "E",
+   "mat": "Direito Administrativo",
+   "link": {
+    "id": "a045",
+    "m": "Direito Administrativo",
+    "a": "Responsabilidade Civil do Estado",
+    "s": "Conceitos Iniciais e Teorias da Responsabilidade + Responsabilidade Objetiva das Empresas Estatais e das Prestadoras de Serviços Públicos + Responsabilidade por Atos Legislativos e Judiciais + Casos Especiais (Danos decorrentes de Obra Pública, Responsabilidade dos Tabeliães, etc.)"
+   },
+   "enun": "Um detento foi morto por outro preso dentro de uma penitenciária estadual. A família ajuizou ação de indenização contra o Estado. Segundo a jurisprudência do Supremo Tribunal Federal, o Estado",
+   "alts": [
+    "só responde pela morte se a família provar o dolo ou a culpa do agente penitenciário responsável pela vigilância naquela data.",
+    "não responde pela morte, pois o ato foi praticado por terceiro, o que rompe o nexo causal com a atuação da Administração.",
+    "responde pela morte, pela inobservância do dever específico de proteção, salvo se provar que ela não poderia ter sido evitada.",
+    "responde pela morte, com base no risco integral, ainda que prove que ela não poderia ter sido evitada pelos agentes penitenciários.",
+    "responde pela morte apenas de forma subsidiária, depois de esgotada a tentativa de cobrança do preso que praticou o ato."
+   ],
+   "gab": "C",
+   "com": "STF, Tema 592: em caso de inobservância de seu dever específico de proteção (art. 5º, XLIX, da CF), o Estado é responsável pela morte do detento. A responsabilidade é objetiva, pelo risco administrativo: afasta-se o nexo causal quando o Estado comprova que a morte ocorreria mesmo com a observância do dever de proteção. Não se adota o risco integral nem se exige prova de culpa. Compare com o Tema 362: por crime de foragido, o Estado só responde se houver nexo causal direto entre a fuga e o dano."
+  },
+  {
+   "n": 53,
+   "area": "E",
+   "mat": "Direito Civil",
+   "link": {
+    "id": "a072",
+    "m": "Direito Civil",
+    "a": "Dos Bens",
+    "s": "Dos Bens + Jurisprudência dos Tribunais Superiores sobre Bens"
+   },
+   "enun": "De acordo com o Código Civil, quanto aos bens,",
+   "alts": [
+    "os negócios jurídicos que dizem respeito ao bem principal não abrangem, em regra, as pertenças.",
+    "os materiais separados provisoriamente de um prédio, para nele se reempregarem, tornam-se móveis.",
+    "os bens públicos de uso especial podem ser alienados, observadas as exigências da lei, sem desafetação.",
+    "os negócios jurídicos que dizem respeito ao bem principal abrangem, em regra, as pertenças.",
+    "o direito à sucessão aberta é bem móvel para os efeitos legais, ainda que a herança inclua imóveis."
+   ],
+   "gab": "A",
+   "com": "Art. 94: em regra, as pertenças não seguem o principal, salvo se o contrário resultar da lei, da manifestação de vontade ou das circunstâncias do caso. O direito à sucessão aberta é imóvel por determinação legal (art. 80, II). Os materiais provisoriamente separados para reemprego não perdem o caráter de imóveis (art. 81, II). Os bens de uso comum e de uso especial são inalienáveis enquanto conservarem essa qualificação (art. 100); os dominicais podem ser alienados (art. 101)."
+  },
+  {
+   "n": 54,
+   "area": "E",
+   "mat": "Direito Civil",
+   "link": {
+    "id": "a059",
+    "m": "Direito Civil",
+    "a": "Das Várias Espécies de Contrato",
+    "s": "Do Seguro + Da Constituição de Renda + Do Jogo e da Aposta + Da Fiança + Da Transação + Do Compromisso + Do Contrato de Administração Fiduciária de Garantias + Jurisprudência dos Tribunais Superiores sobre Espécies de Contrato + Dos Atos Unilaterais"
+   },
+   "enun": "Sobre o contrato de fiança, considere o Código Civil e a jurisprudência do Superior Tribunal de Justiça:\nI. A fiança dá-se por escrito e não admite interpretação extensiva.\nII. A fiança prestada sem autorização de um dos cônjuges, quando exigida, implica a ineficácia total da garantia.\nIII. O fiador que se obrigou como devedor solidário pode exigir que sejam primeiro executados os bens do devedor.\nIV. O fiador pode exonerar-se da fiança que tiver assinado sem limitação de tempo, ficando obrigado por seus efeitos durante sessenta dias após a notificação do credor.\nV. O fiador só pode opor ao credor as exceções que lhe forem pessoais, vedadas as extintivas da obrigação do devedor principal.\nEstá correto o que se afirma APENAS em",
+   "alts": [
+    "I, II e V.",
+    "II, III e V.",
+    "I, III e IV.",
+    "I, II e IV.",
+    "III, IV e V."
+   ],
+   "gab": "D",
+   "com": "I: correta (art. 819). II: correta (Súmula 332 do STJ). III: incorreta; o benefício de ordem não aproveita ao fiador que se obrigou como principal pagador ou devedor solidário (art. 828, II). IV: correta (art. 835). V: incorreta; o fiador pode opor também as exceções extintivas da obrigação que competem ao devedor principal, se não provierem simplesmente de incapacidade pessoal (art. 837)."
+  },
+  {
+   "n": 55,
+   "area": "E",
+   "mat": "Direito Civil",
+   "link": {
+    "id": "a063",
+    "m": "Direito Civil",
+    "a": "Do Direito das Coisas",
+    "s": "Dos Direitos de Vizinhança + Do Condomínio Geral + Do Condomínio em Multipropriedade + Da Propriedade Resolúvel + Da Propriedade Fiduciária + Do Fundo de Investimento + Direitos Reais de Gozo ou Fruição + Do Direito do Promitente Comprador"
+   },
+   "enun": "Quanto ao condomínio edilício, de acordo com o Código Civil,",
+   "alts": [
+    "a mudança da destinação do edifício depende da aprovação unânime dos condôminos, vedada a votação por maioria qualificada.",
+    "o adquirente de unidade responde pelos débitos do alienante em relação ao condomínio, inclusive multas e juros moratórios.",
+    "os abrigos para veículos podem ser alugados a pessoas estranhas ao condomínio, salvo proibição expressa na convenção.",
+    "o condômino que não pagar a sua contribuição fica sujeito a multa de até dez por cento sobre o débito, além dos juros.",
+    "o adquirente de unidade só responde pelos débitos do alienante que tenham sido informados na escritura de compra e venda."
+   ],
+   "gab": "B",
+   "com": "Art. 1.345: a dívida condominial acompanha a unidade (obrigação propter rem). A multa por atraso é de até 2% sobre o débito (art. 1.336, § 1º). A mudança de destinação do edifício ou da unidade depende de dois terços dos votos dos condôminos, desde a Lei nº 14.405/2022 (art. 1.351). Os abrigos para veículos não podem ser alienados ou alugados a estranhos ao condomínio, salvo autorização expressa na convenção (art. 1.331, § 1º): a regra é a proibição."
+  },
+  {
+   "n": 56,
+   "area": "E",
+   "mat": "Direito Civil",
+   "link": {
+    "id": "a056",
+    "m": "Direito Civil",
+    "a": "Das Várias Espécies de Contrato",
+    "s": "Da Compra e Venda + Da Troca ou Permuta + Do Contrato Estimatório + Da Locação de Coisas + Da Doação + Do Empréstimo"
+   },
+   "enun": "Osvaldo, casado sob o regime da comunhão parcial de bens, vendeu um imóvel seu a um dos três filhos, com o consentimento da esposa, mas sem que os outros dois filhos soubessem. De acordo com o Código Civil, a venda é",
+   "alts": [
+    "válida, pois basta o consentimento da esposa, mas importa adiantamento do que cabe ao filho por herança.",
+    "válida, pois o consentimento dos demais descendentes só é exigido no regime da comunhão universal de bens.",
+    "anulável, a pedido dos filhos que não consentiram, no prazo de dois anos, contado da conclusão do ato.",
+    "anulável, a pedido dos filhos que não consentiram, no prazo de quatro anos, contado da morte do pai.",
+    "nula de pleno direito, podendo a nulidade ser declarada a qualquer tempo, a pedido de qualquer interessado."
+   ],
+   "gab": "C",
+   "com": "Art. 496: é anulável a venda de ascendente a descendente, salvo se os outros descendentes e o cônjuge do alienante expressamente houverem consentido; dispensa-se o consentimento do cônjuge no regime da separação obrigatória. Como a lei não fixa prazo, aplica-se o de dois anos, contado da conclusão do ato (art. 179). O adiantamento de legítima é efeito da doação de ascendente a descendente (art. 544), não da venda."
+  },
+  {
+   "n": 57,
+   "area": "E",
+   "mat": "Processo Civil",
+   "link": {
+    "id": "nmxf372pw",
+    "m": "Processo Civil",
+    "a": "Juizados Especiais e Mediação",
+    "s": "Lei nº 9.099/1995 - Juizados Especiais Cíveis + Lei nº 9.099/1995 - Juizados Especiais Criminais + Conceitos sobre Mediação, Conciliação e Arbitragem + Lei nº 13.140/2015 - Mediação + Jurisprudência sobre Juizados Especiais Cíveis + Jurisprudência sobre a Lei nº 9.099/1995 (Juizados Especiais Criminais)",
+    "cid": "PC-11"
+   },
+   "enun": "Sobre os Juizados Especiais Cíveis, considere o que dispõe a Lei nº 9.099/1995:\nI. Nas causas de valor até vinte salários mínimos, as partes podem comparecer pessoalmente, sem advogado.\nII. O recurso contra a sentença é interposto no prazo de dez dias, e o preparo deve ser feito nas quarenta e oito horas seguintes à interposição, independentemente de intimação.\nIII. Os embargos de declaração interrompem o prazo para a interposição de recurso.\nIV. Cabe ação rescisória contra as sentenças proferidas nas causas sujeitas ao seu procedimento.\nV. Reconhecida a incompetência territorial, os autos são remetidos ao juízo competente.\nEstá correto o que se afirma APENAS em",
+   "alts": [
+    "I, II e V.",
+    "I, III e V.",
+    "III, IV e V.",
+    "II, III e IV.",
+    "I, II e III."
+   ],
+   "gab": "E",
+   "com": "I: correta (art. 9º; acima de vinte salários mínimos e no recurso, o advogado é obrigatório). II: correta (art. 42, caput e § 1º). III: correta (art. 50, com a redação do CPC de 2015; antes, os embargos suspendiam o prazo). IV: incorreta; não se admite ação rescisória (art. 59). V: incorreta; a incompetência territorial leva à extinção do processo (art. 51, III)."
+  },
+  {
+   "n": 58,
+   "area": "E",
+   "mat": "Processo Civil",
+   "link": {
+    "id": "a306",
+    "m": "Processo Civil",
+    "a": "Dos Processos nos Tribunais e dos Meios de Impugnação",
+    "s": "Dos Embargos de Declaração + Dos Recursos para o STF e STJ + Jurisprudência dos Tribunais Superiores sobre Recursos"
+   },
+   "enun": "Distribuído um recurso especial no Superior Tribunal de Justiça, o relator entendeu que ele versa sobre questão constitucional. De acordo com o Código de Processo Civil, o relator deverá",
+   "alts": [
+    "remeter o recurso imediatamente ao Supremo Tribunal Federal, ao qual cabe intimar o recorrente para complementar as razões.",
+    "conceder prazo de quinze dias para que o recorrente demonstre a repercussão geral e se manifeste sobre a questão constitucional.",
+    "negar seguimento ao recurso, por inadequação da via eleita, cabendo agravo interno para a turma julgadora, em quinze dias.",
+    "conceder prazo de cinco dias para que o recorrente interponha recurso extraordinário, sob pena de não conhecimento do especial.",
+    "sobrestar o recurso até que o Supremo Tribunal Federal decida, em recurso representativo, se há questão constitucional."
+   ],
+   "gab": "B",
+   "com": "Art. 1.032 do CPC (fungibilidade): o relator no STJ concede quinze dias para o recorrente demonstrar a repercussão geral e se manifestar sobre a questão constitucional; cumprida a diligência, remete o recurso ao STF, que, em juízo de admissibilidade, pode devolvê-lo ao STJ. No sentido inverso, se o STF considerar reflexa a ofensa à Constituição, remete o recurso extraordinário ao STJ para julgamento como especial (art. 1.033)."
+  },
+  {
+   "n": 59,
+   "area": "E",
+   "mat": "Processo Civil",
+   "link": {
+    "id": "a229",
+    "m": "Processo Civil",
+    "a": "Do Cumprimento da Sentença",
+    "s": "Do Cumprimento da Sentença + Jurisprudência dos Tribunais Superiores sobre Cumprimento da Sentença"
+   },
+   "enun": "No cumprimento definitivo de sentença que condenou ao pagamento de quantia certa, o executado, intimado para pagar o débito de R$ 100.000,00, pagou R$ 40.000,00 no prazo legal e nada mais fez. Nos termos do Código de Processo Civil,",
+   "alts": [
+    "a multa de 10% incide sobre os R$ 60.000,00 restantes, sem novos honorários, e a impugnação depende da garantia do juízo pela penhora.",
+    "a multa e os honorários, de 10% cada, incidem sobre os R$ 100.000,00, pois o pagamento parcial não afasta a mora quanto à dívida inteira.",
+    "a multa e os honorários, de 10% cada, incidem sobre os R$ 60.000,00 restantes, e a impugnação independe de penhora ou de nova intimação.",
+    "a multa e os honorários, de 10% cada, incidem sobre os R$ 60.000,00 restantes, e a impugnação depende de nova intimação do executado.",
+    "a multa e os honorários não incidem, pois o pagamento parcial no prazo demonstra boa-fé, e a penhora recairá sobre o valor restante."
+   ],
+   "gab": "C",
+   "com": "Art. 523: o prazo para pagamento é de quinze dias; não havendo pagamento, incidem multa de 10% e honorários de 10% (§ 1º); efetuado o pagamento parcial, a multa e os honorários incidem sobre o restante (§ 2º). Art. 525: findo esse prazo, inicia-se o de quinze dias para a impugnação, independentemente de penhora ou nova intimação. A garantia do juízo é exigida apenas para o pedido de efeito suspensivo (§ 6º)."
+  },
+  {
+   "n": 60,
+   "area": "E",
+   "mat": "Processo Civil",
+   "link": {
+    "id": "a221",
+    "m": "Processo Civil",
+    "a": "Mandado de Segurança e Ação Civil Pública",
+    "s": "Do Mandado de Segurança + Da Ação Civil Pública + Dos Direitos Individuais Homogêneos, Coletivos e Difusos + Jurisprudência sobre Mandado de Segurança + Jurisprudência sobre Ação Civil Pública + Jurisprudência sobre Direitos Individuais Homogêneos, Coletivos e Difusos"
+   },
+   "enun": "Sobre o mandado de segurança individual, de acordo com a Lei nº 12.016/2009 e a jurisprudência do Supremo Tribunal Federal,",
+   "alts": [
+    "o ingresso de litisconsorte ativo é admitido a qualquer tempo, antes da sentença, desde que haja a concordância da autoridade coatora.",
+    "a autoridade coatora não pode recorrer da sentença, cabendo o recurso apenas à pessoa jurídica a que ela está vinculada.",
+    "o pedido de reconsideração na via administrativa interrompe o prazo de cento e vinte dias para a impetração da segurança.",
+    "o impetrante pode desistir da ação a qualquer tempo, antes do trânsito em julgado, sem a concordância da autoridade coatora.",
+    "a sentença que concede a segurança produz efeitos imediatos e não está sujeita ao duplo grau obrigatório de jurisdição."
+   ],
+   "gab": "D",
+   "com": "STF, Tema 530: o impetrante pode desistir do mandado de segurança a qualquer tempo, antes do trânsito em julgado, independentemente da aquiescência da autoridade coatora ou da entidade interessada. O litisconsorte ativo não é admitido após o despacho da petição inicial (art. 10, § 2º). O pedido de reconsideração não interrompe o prazo (Súmula 430 do STF). A sentença concessiva está sujeita obrigatoriamente ao duplo grau (art. 14, § 1º), e a autoridade coatora também pode recorrer (art. 14, § 2º)."
+  }
+ ],
+ "disc": {
+  "titulo": "Estudo de caso: desconsideração da personalidade jurídica, sócio retirante e penhora",
+  "linhas": 30,
+  "enun": "Joana trabalhou para a Confecções Aurora Ltda. de 2019 a 2024. Em reclamação ajuizada em 10/3/2025, obteve sentença, já transitada em julgado, que condenou a empresa ao pagamento de horas extras de todo o período. A sociedade tem uma única sócia atual, Beatriz. O outro sócio, Carlos, retirou-se em 2023, e a alteração do contrato social foi averbada em 20/6/2023.\n\nIniciada a execução, não foram encontrados bens da empresa. A pedido de Joana, que está representada por advogado, o juiz determinou, de imediato e sem ouvir os sócios, a inclusão de Beatriz e de Carlos no polo passivo e a penhora de seus bens. Foram penhorados 30% do salário líquido mensal de R$ 6.000,00 que Beatriz recebe como professora de uma escola particular e o apartamento em que ela mora com os filhos, o único imóvel que possui.\n\nBeatriz sustenta que: (i) não poderia ter sido incluída na execução sem procedimento prévio; (ii) o salário é impenhorável; e (iii) o apartamento também é impenhorável. Carlos afirma que não responde pela dívida, porque deixou a sociedade antes do ajuizamento da ação. Joana alega que o crédito trabalhista tem natureza alimentar e autoriza todas as penhoras.\n\nConsiderando a situação hipotética, a CLT, o Código de Processo Civil, a Lei nº 8.009/1990 e a jurisprudência do TST, responda, de forma fundamentada e em até 30 linhas:\na) Foi correta a inclusão imediata dos sócios no polo passivo? Qual era o procedimento a ser observado, e qual o recurso cabível contra a decisão que o resolve na fase de execução?\nb) Carlos pode ser responsabilizado? Em que medida e em que ordem?\nc) É válida a penhora de parte do salário de Beatriz?\nd) É válida a penhora do apartamento? Por qual meio Beatriz pode alegar a impenhorabilidade?",
+  "grade": [
+   {
+    "q": "a) Incidente de desconsideração da personalidade jurídica",
+    "itens": [
+     {
+      "t": "A inclusão imediata foi incorreta: aplica-se ao processo do trabalho o incidente de desconsideração da personalidade jurídica previsto no CPC (art. 855-A da CLT; arts. 133 a 137 do CPC), com citação dos sócios para se manifestarem e requererem provas em quinze dias, em respeito ao contraditório e à ampla defesa",
+      "p": 0.9
+     },
+     {
+      "t": "A instauração do incidente suspende o processo, sem prejuízo da concessão de tutela de urgência de natureza cautelar (art. 855-A, § 2º), o que permitiria, se demonstrado o risco, o bloqueio provisório de bens",
+      "p": 0.5
+     },
+     {
+      "t": "Na fase de execução, cabe agravo de petição da decisão que acolher ou rejeitar o incidente, independentemente de garantia do juízo (art. 855-A, § 1º, II); a alegação (i) procede",
+      "p": 0.6
+     }
+    ]
+   },
+   {
+    "q": "b) Responsabilidade do sócio retirante",
+    "itens": [
+     {
+      "t": "O sócio retirante responde subsidiariamente pelas obrigações trabalhistas relativas ao período em que figurou como sócio, somente em ações ajuizadas até dois anos depois de averbada a modificação do contrato (art. 10-A da CLT)",
+      "p": 0.8
+     },
+     {
+      "t": "Aplica ao caso: a averbação é de 20/6/2023 e a ação foi ajuizada em 10/3/2025, dentro dos dois anos; Carlos pode responder, mas só pelas horas extras de 2019 até a sua saída",
+      "p": 0.7
+     },
+     {
+      "t": "Ordem de preferência: primeiro a empresa devedora, depois os sócios atuais e, por fim, os sócios retirantes; Carlos só responderia solidariamente se comprovada fraude na alteração societária (art. 10-A, I a III e parágrafo único)",
+      "p": 0.5
+     }
+    ]
+   },
+   {
+    "q": "c) Penhora de parte do salário",
+    "itens": [
+     {
+      "t": "A impenhorabilidade dos salários (art. 833, IV, do CPC) não se aplica à penhora para pagamento de prestação alimentícia, independentemente de sua origem (art. 833, § 2º), o que alcança o crédito trabalhista",
+      "p": 0.8
+     },
+     {
+      "t": "O TST fixou tese vinculante no sentido da validade da penhora de rendimentos para satisfazer crédito trabalhista, limitada a 50% dos rendimentos líquidos e garantido ao devedor o recebimento de, pelo menos, um salário mínimo (Tema 75)",
+      "p": 0.7
+     },
+     {
+      "t": "Aplica ao caso: a penhora de 30% (R$ 1.800,00) respeita os dois limites e seria válida quanto ao bem, desde que Beatriz seja regularmente incluída na execução; a alegação (ii) não procede",
+      "p": 0.5
+     }
+    ]
+   },
+   {
+    "q": "d) Penhora do apartamento e meio de defesa",
+    "itens": [
+     {
+      "t": "O imóvel residencial próprio da entidade familiar é impenhorável e não responde por dívida de natureza trabalhista, salvo as exceções legais (arts. 1º e 3º da Lei nº 8.009/1990)",
+      "p": 0.8
+     },
+     {
+      "t": "O crédito trabalhista comum não está entre as exceções, e a natureza alimentar do crédito não autoriza ampliá-las; a penhora é inválida, e a alegação (iii) procede",
+      "p": 0.7
+     },
+     {
+      "t": "Beatriz pode alegar a impenhorabilidade em embargos à execução, no prazo de cinco dias da garantia ou da penhora (art. 884 da CLT), ou, por se tratar de matéria de ordem pública, por simples petição ou exceção de pré-executividade",
+      "p": 0.5
+     }
+    ]
+   }
+  ],
+  "modelo": "Trata-se de execução trabalhista redirecionada aos sócios, sem procedimento prévio, com penhora de salário e de imóvel residencial.\n\nQuanto à inclusão dos sócios, a decisão foi incorreta. A CLT determina a aplicação, ao processo do trabalho, do incidente de desconsideração da personalidade jurídica previsto no CPC (art. 855-A). Os sócios deveriam ter sido citados para se manifestar e requerer provas em quinze dias, em respeito ao contraditório. A instauração do incidente suspende o processo, sem prejuízo da tutela cautelar de urgência, que poderia assegurar o bloqueio provisório de bens. Na execução, a decisão que acolhe ou rejeita o incidente é impugnável por agravo de petição, independentemente de garantia do juízo. Procede, portanto, a primeira alegação de Beatriz.\n\nEm relação a Carlos, a saída da sociedade antes do ajuizamento não basta para afastar a sua responsabilidade. O sócio retirante responde subsidiariamente pelas obrigações do período em que foi sócio, nas ações ajuizadas até dois anos depois da averbação da alteração contratual (art. 10-A da CLT). A averbação ocorreu em 20/6/2023, e a ação foi ajuizada em 10/3/2025, dentro do prazo. Carlos responde, assim, apenas pelas horas extras devidas até a sua retirada, e depois da empresa e da sócia atual, nessa ordem. Só haveria solidariedade se comprovada fraude na alteração societária.\n\nNo que se refere ao salário, a impenhorabilidade não prevalece diante de prestação alimentícia de qualquer origem (art. 833, § 2º, do CPC), o que abrange o crédito trabalhista. O TST firmou tese vinculante que admite a penhora de rendimentos até o limite de 50% do valor líquido, garantido ao devedor ao menos um salário mínimo. A penhora de 30% respeita esses limites e será válida, desde que Beatriz seja incluída regularmente na execução.\n\nPor fim, é inválida a penhora do apartamento. O imóvel residencial da entidade familiar é impenhorável, inclusive por dívida trabalhista, salvo as exceções da Lei nº 8.009/1990, entre as quais não está o crédito de Joana. A natureza alimentar do crédito não autoriza ampliar essas exceções. Beatriz pode alegar a impenhorabilidade em embargos à execução, no prazo de cinco dias, ou por simples petição, por se tratar de matéria de ordem pública.",
+  "expr": [
+   {
+    "t": "Estrutura de estudo de caso: introdução curta, um parágrafo por quesito na ordem pedida e fecho com expressão conclusiva",
+    "p": 0.5
+   },
+   {
+    "t": "Clareza e objetividade: sem divagação, sem repetir o enunciado e sem abordagem tangencial",
+    "p": 0.5
+   },
+   {
+    "t": "Correção gramatical (ortografia, acentuação, concordância, regência, pontuação)",
+    "niveis": [
+     [
+      "Muitos desvios",
+      0
+     ],
+     [
+      "Até 4 desvios",
+      0.5
+     ],
+     [
+      "Nenhum desvio relevante",
+      1.0
+     ]
+    ]
+   }
+  ],
+  "desc": [
+   {
+    "t": "Ficou abaixo de 20 ou passou de 30 linhas",
+    "p": -1.0
+   },
+   {
+    "t": "Escreveu em tópicos, esquema ou frases soltas",
+    "p": -1.0
+   },
+   {
+    "t": "Citou artigo, súmula ou tese errados",
+    "p": -0.5
+   }
+  ],
+  "dicas": [
+   "Comece com 1 ou 2 linhas situando o caso (introdução parafraseada), sem copiar o enunciado.",
+   "Responda um quesito por parágrafo, na ordem pedida: \"Quanto ao…\", \"No que se refere a…\", \"Em relação a…\".",
+   "Abra o último parágrafo com uma expressão conclusiva (\"Por fim\", \"Finalmente\").",
+   "Aplique a regra ao caso: diga o que acontece com as pessoas do enunciado, não só a teoria.",
+   "Cite artigo, súmula ou tema só quando tiver certeza; na dúvida, explique a regra sem o número.",
+   "Texto corrido, sem tópicos nem frases soltas, entre 20 e 30 linhas. Letra legível e rasura com um traço só."
+  ],
+  "criterios": "Grade no padrão FCC: 8,0 pontos de conteúdo (2,0 por quesito, divididos pelos elementos que a banca espera) e 2,0 de estrutura e expressão. Nota de 0 a 10, mínimo de 6,0 para habilitar (4,8 nas vagas reservadas). A nota é prejudicada por abordagem tangencial, parcial ou diluída em divagações, ou por cópia de trechos da prova; fugir do tema, deixar em branco ou escrever de forma não articulada (tópicos, palavras soltas) zera a prova.",
+  "espelho": [
+   "a) Incidente de desconsideração da personalidade jurídica: A inclusão imediata foi incorreta: aplica-se ao processo do trabalho o incidente de desconsideração da personalidade jurídica previsto no CPC (art. 855-A da CLT; arts. 133 a 137 do CPC), com citação dos sócios para se manifestarem e requererem provas em quinze dias, em respeito ao contraditório e à ampla defesa. A instauração do incidente suspende o processo, sem prejuízo da concessão de tutela de urgência de natureza cautelar (art. 855-A, § 2º), o que permitiria, se demonstrado o risco, o bloqueio provisório de bens. Na fase de execução, cabe agravo de petição da decisão que acolher ou rejeitar o incidente, independentemente de garantia do juízo (art. 855-A, § 1º, II); a alegação (i) procede.",
+   "b) Responsabilidade do sócio retirante: O sócio retirante responde subsidiariamente pelas obrigações trabalhistas relativas ao período em que figurou como sócio, somente em ações ajuizadas até dois anos depois de averbada a modificação do contrato (art. 10-A da CLT). Aplica ao caso: a averbação é de 20/6/2023 e a ação foi ajuizada em 10/3/2025, dentro dos dois anos; Carlos pode responder, mas só pelas horas extras de 2019 até a sua saída. Ordem de preferência: primeiro a empresa devedora, depois os sócios atuais e, por fim, os sócios retirantes; Carlos só responderia solidariamente se comprovada fraude na alteração societária (art. 10-A, I a III e parágrafo único).",
+   "c) Penhora de parte do salário: A impenhorabilidade dos salários (art. 833, IV, do CPC) não se aplica à penhora para pagamento de prestação alimentícia, independentemente de sua origem (art. 833, § 2º), o que alcança o crédito trabalhista. O TST fixou tese vinculante no sentido da validade da penhora de rendimentos para satisfazer crédito trabalhista, limitada a 50% dos rendimentos líquidos e garantido ao devedor o recebimento de, pelo menos, um salário mínimo (Tema 75). Aplica ao caso: a penhora de 30% (R$ 1.800,00) respeita os dois limites e seria válida quanto ao bem, desde que Beatriz seja regularmente incluída na execução; a alegação (ii) não procede.",
+   "d) Penhora do apartamento e meio de defesa: O imóvel residencial próprio da entidade familiar é impenhorável e não responde por dívida de natureza trabalhista, salvo as exceções legais (arts. 1º e 3º da Lei nº 8.009/1990). O crédito trabalhista comum não está entre as exceções, e a natureza alimentar do crédito não autoriza ampliá-las; a penhora é inválida, e a alegação (iii) procede. Beatriz pode alegar a impenhorabilidade em embargos à execução, no prazo de cinco dias da garantia ou da penhora (art. 884 da CLT), ou, por se tratar de matéria de ordem pública, por simples petição ou exceção de pré-executividade."
+  ]
+ }
+}
