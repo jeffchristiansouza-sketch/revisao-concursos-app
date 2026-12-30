@@ -102,7 +102,7 @@ mark.hl{background:rgba(255,212,0,.55);color:inherit;border-radius:2px;padding:0
 </style>
 <div class="wrap" id="app"><div class="empty">Carregando…</div></div>
 <nav id="nav"></nav><div id="ov"></div><div id="toast"></div>
-<script>window.RC_VER='29/12/2026 · 23440d1';window.RC_ED={pref:"rct4_",nome:"Ciclo TRT4"};</script>
+<script>window.RC_VER='29/12/2026 · 261fd3c';window.RC_ED={pref:"rct4_",nome:"Ciclo TRT4"};</script>
 <script>
 /* Revisão Concursos — versão fora do Claude.
    Substitui o armazenamento do Claude (claude.use('db') e claude.use('downloads')) por:
@@ -1206,15 +1206,16 @@ function cicLive(k,raw){if(!raw)return raw;let x=null;
 /* sugestão de assunto para a matéria k; ord = quantos blocos da mesma matéria vêm antes na fila */
 const CIC_FIXA=new Set(['LEG','ADMN']); /* conteúdo novo: ordem fixa de leitura (INB segue a prioridade dinâmica: incidência + pontos fracos) */
 function cicNaINB(it){return iso(T())<='2027-01-10'&&(S.ciclo.filas.INB||[]).some(x=>x.id===it.id)}
-function cicIncNum(k,raw){const s=raw.inc||'';let m=s.match(/([\d]+(?:,\d+)?)\s*%/);if(/<1%/.test(s))return 0.5;if(m)return parseFloat(m[1].replace(',','.'));
+function cicIncNum(k,raw){if(raw.incn!=null)return +raw.incn; /* média entre a estatística do Passo e as provas de TRT (AJAJ) */
+  const s=raw.inc||'';let m=s.match(/([\d]+(?:,\d+)?)\s*%/);if(/<1%/.test(s))return 0.5;if(m)return parseFloat(m[1].replace(',','.'));
   m=s.match(/(\d+)q/);if(m){S._qtot=S._qtot||{};if(!S._qtot[k]){const v=new Set();for(const x of S.ciclo.filas[k]||[]){const mm=(x.inc||'').match(/(\d+)q/);if(mm)v.add(+mm[1])}S._qtot[k]=[...v].reduce((a,b)=>a+b,0)||1}return +m[1]/S._qtot[k]*100}
   if(/Edital/.test(s))return 10;return 3}
 const CIC_W={inc:0.55,weak:0.45,novo:0.6,gap:21,due:0.3};
 function cicLastMap(){const st=S.cic.length;if(S._lt&&S._lt.st===st)return S._lt.m;const m=new Map();
   for(const x of S.cic)if(x.st==='feito')for(const y of [x,...(x.jt||[])]){if(!y.m)continue;const key=keyOf(y.m,y.a,y.s),d=dn(x.d);if(!(m.get(key)>=d))m.set(key,d)}
   S._lt={st,m};return m}
-/* bloco com assuntos curtos juntos: item da fila com junto:[ids]. Sai da lista o que já teve bloco */
-function cicJunto(k,it){if(!it||!it.junto||!it.junto.length)return [];const lt=cicLastMap();return it.junto.map(id=>cicLive(k,{id})).filter(x=>x.appId&&!lt.has(cicItemKey(k,x)))}
+/* bloco com assuntos curtos juntos: item da fila com junto:[ids]. Sai da lista o que já teve bloco (com jrev, só o que teve bloco nas últimas 3 semanas) */
+function cicJunto(k,it){if(!it||!it.junto||!it.junto.length)return [];const lt=cicLastMap(),t=T();return it.junto.map(id=>cicLive(k,{id})).filter(x=>{if(!x.appId)return false;const l=lt.get(cicItemKey(k,x));return l==null||(it.jrev&&t-l>=21)})}
 /* pouco estudado: nenhum bloco no ciclo e no máximo CIC_POUCO questões (1 de 1 em simulado não é domínio) */
 const CIC_POUCO=6;
 function cicPouco(k,it,rm,lt){const key=cicItemKey(k,it),r=rm.get(key);return !lt.has(key)&&(!r||(r.qTot||0)<=CIC_POUCO)}
@@ -1228,12 +1229,17 @@ function cicRank(k){const fila=S.ciclo.filas[k]||[],t=T(),rm=cicRowMap(),lt=cicL
     const base=W.inc*Math.min(inc,25)/25+W.weak*Math.min(1,(p==null?0.3:1-p)/0.4)+0.02*(fila.length-idx)/fila.length;
     /* conteúdo novo = nunca estudado (nem no ciclo nem fora dele); o que já foi estudado no app entra como revisão */
     const nov=pouco||(last==null&&appLast==null&&p==null);
-    let sc=nov?base+W.novo:(age==null?base:base*Math.min(1,age/W.gap));
+    /* frio (bônus no plano): cai bastante nas provas e só foi visto antes do ciclo; vale até ter o primeiro bloco */
+    const frio=raw.frio&&last==null?+raw.frio:0;
+    let sc=nov?base+W.novo:(age==null||frio?base:base*Math.min(1,age/W.gap));
     if(venc) sc+=W.due*(0.5+0.5*Math.min(1,atraso/14));
     if(pouco) sc+=0.4;   /* nenhum assunto do edital pode ficar para trás: o pouco estudado passa à frente de qualquer revisão */
-    out.push({it,idx,key,sc,inc,p,age,last,appLast,venc,atraso,nov,pouco,q:r&&r.qTot||0,recent:!pouco&&age!=null&&age<4})});
+    sc+=frio;
+    out.push({it,idx,key,sc,inc,p,age,last,appLast,venc,atraso,nov,pouco,eu,frio,q:r&&r.qTot||0,recent:!pouco&&!frio&&age!=null&&age<4})});
   out.sort((a,b)=>(a.recent-b.recent)||(b.sc-a.sc));return out}
-function cicWhy(x){const parts=[];if(x.it.inc)parts.push('incidência '+x.it.inc);parts.push(x.pouco?(x.q?`só ${x.q} ${x.q===1?'questão feita':'questões feitas'}`:'nunca estudado'):x.p==null?'acerto ainda não medido':'acerto '+pc(x.p,0));
+function cicWhy(x){const parts=[];if(x.it.inc)parts.push('incidência '+x.it.inc);parts.push(x.eu?(x.q?`só ${x.q} ${x.q===1?'questão feita':'questões feitas'}`:'ainda não estudado'):x.p==null?'acerto ainda não medido':'acerto '+pc(x.p,0));
+  if(x.pouco&&!x.eu)parts.push('traz junto assunto pouco estudado');
+  if(x.frio&&!x.pouco)parts.push('cai nas provas de TRT e estava sem revisão');
   parts.push(x.last==null?'ainda sem bloco no ciclo':(t=>t===0?'último bloco hoje':'último bloco há '+t+(t===1?' dia':' dias'))(T()-x.last));
   if(x.venc) parts.push(x.atraso>0?'revisão vencida há '+x.atraso+(x.atraso===1?' dia':' dias'):'revisão vence hoje');
   else if(x.appLast!=null&&(x.last==null||x.appLast>x.last)&&T()-x.appLast<7) parts.push('estudado fora do ciclo há '+(T()-x.appLast)+' d');
@@ -1289,6 +1295,11 @@ async function cicQf(key,f,q,n){const id=cicQfId(f,q),on=!!(S.qf||{})[id];S.qf=S
     if(nq!=null&&(isNaN(nq)||nq<0))return toast('Número de questões inválido');
     if(ac!=null&&(isNaN(ac)||ac<0||(nq!=null&&ac>nq)))return toast('Acertos inválidos'+(nq!=null?' (máximo '+nq+')':''));
     if(nq!=null)d.nq=nq;if(ac!=null)d.ac=ac;S.qf[id]=d;render();try{await S.db.collection('qfeito').doc(id).set(d)}catch(e){toast('Não foi possível salvar')}}}
+/* assuntos juntos: n questões ainda não feitas, uma de cada assunto por vez; provas de TRT primeiro, das mais novas para as mais antigas */
+function qbMista(it,JT,n){const ano=q=>{const m=/^FCC\.[^.]+\.(\d{4})\./.exec(q.id);return m?+m[1]:0};
+  const L=[{...it,junto:null},...JT].map(x=>qbDoIt(x).filter(q=>!qrDe(q.id)).sort((a,b)=>ano(b)-ano(a))),out=[],s=new Set();
+  for(let i=0;out.length<n&&L.some(l=>i<l.length);i++)for(const l of L)if(i<l.length&&out.length<n&&!s.has(l[i].id)){s.add(l[i].id);out.push(l[i].id)}
+  return {ids:out,na:L.filter(l=>l.length).length}}
 /* bloco do ciclo com questões no app: 1) leitura (se houver) 2) questões do app 3) TEC completa até a meta */
 function cicBancoHtml(k,it,QB){const meta=k==='INB'||ENG?15:20,td=iso(T());
   const ler=(cicQmap(it)||[]).filter(x=>!x.n);
@@ -1296,12 +1307,13 @@ function cicBancoHtml(k,it,QB){const meta=k==='INB'||ENG?15:20,td=iso(T());
   const ac1=feitas.filter(q=>qrDe(q.id).h&&qrDe(q.id).h[0].ok).length,aval=feitas.filter(q=>qrDe(q.id).h&&qrDe(q.id).h[0].ok!=null).length,rv=QB.filter(q=>{const r=qrDe(q.id);return r&&r.rev&&r.rev<=td});
   const filt=`filtro ${bancaDe(k)}, nível superior`;
   let passos=ler.map(x=>`<li><b>${esc(x.f.replace(/^\d+\.\s*/,''))}</b>: ${esc(x.q)}</li>`).join('');
+  const JT=ENG?[]:cicJunto(k,it),mx=JT.length&&H.q<meta?qbMista(it,JT,meta-H.q):{ids:[],na:0},mist=mx.na>1&&falta.length>mx.ids.length,idsM=JSON.stringify(mx.ids).replace(/"/g,"'");
   const ids=JSON.stringify(falta.map(q=>q.id)).replace(/"/g,"'"),idsR=JSON.stringify(rv.map(q=>q.id)).replace(/"/g,"'");
   passos+=`<li><b>Questões no app</b>: ${feitas.length} de ${QB.length} feitas${aval?` (${ac1} de ${aval} certas na 1ª vez)`:''}
-    <div class="row" style="gap:6px;margin-top:6px;flex-wrap:wrap">${falta.length?`<button class="btn p s" onclick="qsIni(${ids},'cic')">${falta.length===1?'Fazer a que falta':`Fazer as ${falta.length} que faltam`}</button>`:''}${rv.length?`<button class="btn s" onclick="qsIni(${idsR},'cic')">Refazer ${rv.length} ${rv.length===1?'errada':'erradas'}</button>`:''}</div></li>`
+    <div class="row" style="gap:6px;margin-top:6px;flex-wrap:wrap">${mist?`<button class="btn p s" onclick="qsIni(${idsM},'cic')">Fazer ${mx.ids.length} misturando ${mx.na} assuntos</button>`:''}${falta.length?`<button class="btn ${mist?'':'p '}s" onclick="qsIni(${ids},'cic')">${falta.length===1?'Fazer a que falta':`Fazer as ${falta.length} que faltam`}</button>`:''}${rv.length?`<button class="btn s" onclick="qsIni(${idsR},'cic')">Refazer ${rv.length} ${rv.length===1?'errada':'erradas'}</button>`:''}</div></li>`
   const resto=Math.max(0,meta-H.q-(H.q?0:falta.length));
   passos+=H.q>=meta?`<li>Com as ${H.q} questões de hoje, o bloco está completo.</li>`
-    :`<li><b>TEC Concursos</b> (${filt}): ${H.q?`faltam ${meta-H.q} para fechar o bloco`:falta.length>=meta?'só se sobrar tempo':`umas ${resto} para completar ${meta}`}.</li>`;
+    :`<li><b>TEC Concursos</b> (${filt}): ${falta.length>=meta-H.q?'só se sobrar tempo':H.q?`faltam ${meta-H.q} para fechar o bloco`:`umas ${resto} para completar ${meta}`}.</li>`;
   return `<div class="cic-fontes"><div class="tag">O que fazer</div><ol class="cic-passos">${passos}</ol>${H.q?`<div class="sub">Hoje: ${H.q} ${H.q===1?'questão':'questões'} do app, ${H.ac} ${H.ac===1?'certa':'certas'}. Ao concluir o bloco, já entram na conta.</div>`:''}</div>`}
 function cicFontesHtml(k,it){const QB=qbDoIt(it);if(QB.length)return cicBancoHtml(k,it,QB);const qm=cicQmap(it);
   if(qm&&qm.length){const AU=qm.every(x=>/^Estratégia ·/.test(x.f)),DP=AU?'da aula':'do Passo';const key=it.id||it.cid,meta=k==='INB'||ENG?15:20;let rest=0;
@@ -1368,11 +1380,11 @@ function cicUpcoming(n){
     if(k==='DISC'){const nd=S.cic.filter(x=>x.k==='DISC'&&!x.simTent).length+ord;b.nd=nd;b.tema0=S.ciclo.disc[nd%S.ciclo.disc.length];b.tema=dcTroca()[nd]||b.tema0;b.modo='Estudo de caso: 40 min escrevendo + 20 min corrigindo com o espelho. Antes, 5 min no baralho Discursiva TRT do Anki'}
     else if(k==='MANUT'){b.modo='Revisões vencidas no app de assuntos fora do edital do TRT (pensando no próximo TRT)';b.manut='manut'}
     else if(k==='REVE'){b.modo='Questões dos assuntos com pior acerto nas últimas 3 semanas (inclui o que você registrou na correção dos simulados)';b.manut='reve'}
-    else if(k==='SIM'){const n=S.cic.filter(x=>x.k==='SIM').length+ord+1;const ns=(S.sims||[]).filter(x=>/^(sim|est|fcc)\d/.test(x.id)&&!(S.tents||[]).some(t=>t.sim===x.id&&t.fim)).sort((a,b)=>(a.ordem??a.n??0)-(b.ordem??b.n??0))[ord];b.tema=ns?(ns.nome||ns.titulo||'Simulado inédito nº '+ns.n):'Simulado completo nº '+n;b.modo=ENG?'Faça o simulado da aba Simulados: 60 questões em até 4 horas, como na prova. Se não couber em um dia, use Pausar e sair. Ao entregar, o app oferece concluir este bloco. Conta 3 blocos.':'Faça o próximo simulado inédito da aba Simulados (60 objetivas + estudo de caso, 4h). Ao entregar, o app oferece concluir este bloco. Conta 3 blocos.';b.peso=3}
+    else if(k==='SIM'){const n=S.cic.filter(x=>x.k==='SIM').length+ord+1;const ns=(S.sims||[]).filter(x=>/^(sim|est|fcc)\d/.test(x.id)&&!(S.tents||[]).some(t=>t.sim===x.id&&t.fim)).sort((a,b)=>(a.ordem??a.n??0)-(b.ordem??b.n??0))[ord];b.tema=ns?(ns.nome||ns.titulo||'Simulado inédito nº '+ns.n):'Simulado completo nº '+n;b.modo=ENG?'Faça o simulado da aba Simulados: 60 questões em até 4 horas, como na prova. Se não couber em um dia, use Pausar e sair. Ao entregar, o app oferece concluir este bloco. Conta 3 blocos.':'Faça este simulado na aba Simulados (60 objetivas + estudo de caso, 4h). Ao entregar, o app oferece concluir este bloco. Conta 3 blocos.';b.peso=3}
     else if(k==='CORR'){b.modo='Corrija o simulado, registre os erros por assunto no app e crie flashcards'}
     else if(k==='SUM'){b.modo='Súmulas e OJs do TST mais cobradas (processo e direito material) + teses do STF'}
     else if(k==='ERR'){b.modo='Releia só o que você errou ou grifou. Nada de conteúdo novo.'}
-    else {let sg=cicSuggest(k,ord,f); const pk=cicPickGet();if(!out.length&&pk&&pk.k===k){const r=M.rows.find(r=>r.it.m===pk.m&&r.it.a===pk.a&&r.it.s===pk.s);if(r)sg={it:{m:r.it.m,a:r.it.a,s:r.it.s,id:r.it.id,cid:r.it.cic},idx:-1,k,app:true}} b.sg=sg; b.modo=sg&&sg.simp?'Simulado do Passo com tempo cronometrado · corrija e registre os erros':cicModo(k,sg&&sg.it,f)}
+    else {let sg=cicSuggest(k,ord,f); const pk=cicPickGet();if(!out.length&&pk&&pk.k===k){const r=M.rows.find(r=>r.it.m===pk.m&&r.it.a===pk.a&&r.it.s===pk.s);if(r){const fl=(S.ciclo.filas[k]||[]).find(x=>(x.id&&x.id===r.it.id)||(x.cid&&x.cid===r.it.cic));sg={it:{m:r.it.m,a:r.it.a,s:r.it.s,id:r.it.id,cid:r.it.cic,...(fl&&fl.junto?{junto:fl.junto,jrev:fl.jrev}:{})},idx:-1,k,app:true}}} b.sg=sg; b.modo=sg&&sg.simp?'Simulado do Passo com tempo cronometrado · corrija e registre os erros':cicModo(k,sg&&sg.it,f)}
     out.push(b);
   }
   return {f,pos,out};
@@ -1635,7 +1647,9 @@ async function qqMarca(ok){const Q=S.qqS,id=Q.ids[Q.i],td=iso(T());if(Q.m[Q.i])r
 async function qqProb(){const id=S.qqS.ids[S.qqS.i];try{await S.db.collection('qprob').doc(id).set({id,d:iso(T()),t:Date.now()});toast('Anotado: vou revisar o texto desta pergunta')}catch(e){toast('Não foi possível anotar agora')}}
 function qbItKey(it){return it&&(it.appId||it.id||it.cid)}
 /* questões do banco ligadas a um assunto do ciclo (pelo id do assunto ou pelo cid do conteúdo novo) */
-function qbDoIt(it){if(!S.qb||!it)return [];const s=new Set();const out=[];for(const k of [it.appId,it.id,it.cid,...(it.junto||[])])if(k&&S.qb.byIt[k])for(const q of S.qb.byIt[k])if(!s.has(q.id)){s.add(q.id);out.push(q)}return out}
+function qbDoIt(it){if(!S.qb||!it)return [];const s=new Set(),ks=new Set();const out=[];
+  for(const k of [it.appId,it.id,it.cid,...(it.junto||[])])if(k){ks.add(k);const y=S.items.find(i=>i.id===k||i.cic===k);if(y){ks.add(y.id);if(y.cic)ks.add(y.cic)}}
+  for(const k of ks)if(S.qb.byIt[k])for(const q of S.qb.byIt[k])if(!s.has(q.id)){s.add(q.id);out.push(q)}return out}
 function qbMatDe(q){if(q.o==='ined'||!S.items)return qbAss(q).m;return qbAss(q).m}
 function qbAss(q){const x=S.items.find(i=>i.id===q.it||i.cic===q.it);if(x)return {m:x.m,a:x.a,s:x.s};
   for(const [k,fila] of Object.entries((S.ciclo&&S.ciclo.filas)||{})){const r=fila.find(i=>i.id===q.it||i.cid===q.it);if(r)return {m:r.m||(S.ciclo.nomes[k]||k),a:r.a,s:r.s}}
