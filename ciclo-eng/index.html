@@ -102,7 +102,7 @@ mark.hl{background:rgba(255,212,0,.55);color:inherit;border-radius:2px;padding:0
 </style>
 <div class="wrap" id="app"><div class="empty">Carregando…</div></div>
 <nav id="nav"></nav><div id="ov"></div><div id="toast"></div>
-<script>window.RC_VER='29/12/2026 · c455575';window.RC_ED={"pref": "rceng_", "nome": "Ciclo Engenharia", "perfil": "eng", "sync": 1, "kit": "simulados/kit.json", "desc": "Ciclo de estudos, questões e simulado para Engenheiro Químico da INB (FGV) e, depois da prova, para Engenharia de Petróleo da Petrobras."};window.RC_GH={owner:'jeffchristiansouza-sketch',repo:'ciclo-engenharia-dados',branch:"main",dir:"dados"};</script>
+<script>window.RC_VER='30/12/2026 · e545a73';window.RC_ED={"pref": "rceng_", "nome": "Ciclo Engenharia", "perfil": "eng", "sync": 1, "kit": "simulados/kit.json", "desc": "Ciclo de estudos, questões e simulado para Engenheiro Químico da INB (FGV) e, depois da prova, para Engenharia de Petróleo da Petrobras."};window.RC_GH={owner:'jeffchristiansouza-sketch',repo:'ciclo-engenharia-dados',branch:"main",dir:"dados"};</script>
 <script>
 /* Revisão Concursos — versão fora do Claude.
    Substitui o armazenamento do Claude (claude.use('db') e claude.use('downloads')) por:
@@ -1296,7 +1296,7 @@ async function cicQf(key,f,q,n){const id=cicQfId(f,q),on=!!(S.qf||{})[id];S.qf=S
     if(ac!=null&&(isNaN(ac)||ac<0||(nq!=null&&ac>nq)))return toast('Acertos inválidos'+(nq!=null?' (máximo '+nq+')':''));
     if(nq!=null)d.nq=nq;if(ac!=null)d.ac=ac;S.qf[id]=d;render();try{await S.db.collection('qfeito').doc(id).set(d)}catch(e){toast('Não foi possível salvar')}}}
 /* assuntos juntos: n questões ainda não feitas, uma de cada assunto por vez; provas de TRT primeiro, das mais novas para as mais antigas */
-function qbMista(it,JT,n){const ano=q=>{const m=/^FCC\.[^.]+\.(\d{4})\./.exec(q.id);return m?+m[1]:0};
+function qbMista(it,JT,n){const ano=q=>{const m=/^FCC\.[^.]+\.(\d{4})\./.exec(q.id)||(q.qt&&/· (20\d\d)\b/.exec(q.h||''));return m?+m[1]:0};
   const L=[{...it,junto:null},...JT].map(x=>qbDoIt(x).filter(q=>!qrDe(q.id)).sort((a,b)=>ano(b)-ano(a))),out=[],s=new Set();
   for(let i=0;out.length<n&&L.some(l=>i<l.length);i++)for(const l of L)if(i<l.length&&out.length<n&&!s.has(l[i].id)){s.add(l[i].id);out.push(l[i].id)}
   return {ids:out,na:L.filter(l=>l.length).length}}
@@ -1561,7 +1561,7 @@ async function cicAskYes(){const {s,b,snap,adId}=S.cq;S.cq=null;
     S.cicAlt={};S.cicPick=null;if(d.k==='DISC'){S.dcOpen=false;if(S.dcG){Object.keys(S.dcG).forEach(k=>{if(k===d.lbl||k==='livre:'+d.lbl)delete S.dcG[k]});dcSave()}}toast('Bloco do ciclo concluído')}catch(e){toast('Não foi possível salvar o bloco')}
   render()}
 /* ===== aba Questões: banco de questões (Passo Estratégico e provas, privado; inéditas, público) =====
-   questão: {id, o:'passo'|'curso'|'prova'|'ined'|'sim' (simulado de outra editora), f:fonte, n, it:id do assunto (ou cid), h:cabeçalho, e:enunciado, a:[5 alternativas], g:'A'..'E', c:comentário}
+   questão: {id, o:'passo'|'curso'|'prova'|'ined'|'sim' (simulado de outra editora), qt:1 = Questões Quentes da FCC, f:fonte, n, it:id do assunto (ou cid), h:cabeçalho, e:enunciado, a:[5 alternativas], g:'A'..'E', c:comentário}
    respostas na coleção qresp: {h:[{d,r,ok,dv}], ok, dv, rev:'AAAA-MM-DD'|null, n} (erradas voltam em 2 dias; certas com dúvida, em 7) */
 const QB_SL='ABCDE';
 async function qbLoad(){const all=[];
@@ -1649,7 +1649,7 @@ function qbItKey(it){return it&&(it.appId||it.id||it.cid)}
 /* questões do banco ligadas a um assunto do ciclo (pelo id do assunto ou pelo cid do conteúdo novo) */
 function qbDoIt(it){if(!S.qb||!it)return [];const s=new Set(),ks=new Set();const out=[];
   for(const k of [it.appId,it.id,it.cid,...(it.junto||[])])if(k){ks.add(k);const y=S.items.find(i=>i.id===k||i.cic===k);if(y){ks.add(y.id);if(y.cic)ks.add(y.cic)}}
-  for(const k of ks)if(S.qb.byIt[k])for(const q of S.qb.byIt[k])if(!s.has(q.id)){s.add(q.id);out.push(q)}return out}
+  for(const k of ks)if(S.qb.byIt[k])for(const q of S.qb.byIt[k])if(!s.has(q.id)){s.add(q.id);out.push(q)}return out.sort((a,b)=>(b.qt||0)-(a.qt||0))} /* qt = Questões Quentes da FCC (Estratégia): vêm primeiro */
 function qbMatDe(q){if(q.o==='ined'||!S.items)return qbAss(q).m;return qbAss(q).m}
 function qbAss(q){const x=S.items.find(i=>i.id===q.it||i.cic===q.it);if(x)return {m:x.m,a:x.a,s:x.s};
   for(const [k,fila] of Object.entries((S.ciclo&&S.ciclo.filas)||{})){const r=fila.find(i=>i.id===q.it||i.cid===q.it);if(r)return {m:r.m||(S.ciclo.nomes[k]||k),a:r.a,s:r.s}}
@@ -1659,7 +1659,7 @@ function qbSit(q){const r=qrDe(q.id),td=iso(T());if(!r)return 'nf';if(r.rev&&r.r
 function qbStats(L){let f=0,ac=0,fa=0;L.forEach(q=>{const r=qrDe(q.id);if(r&&r.h&&r.h.length){f++;if(r.h[0].ok!=null){fa++;if(r.h[0].ok)ac++}}});return {n:L.length,f,ac,fa}}
 /* filtros da aba */
 function qbFiltra(){const F=S.qF||(S.qF={m:'',it:'',sit:'nf',o:''}),td=iso(T());
-  return ((S.qb&&S.qb.all)||[]).filter(q=>{if(F.o&&(F.o==='est'?!(q.o==='passo'||q.o==='curso'):q.o!==F.o))return false;
+  return ((S.qb&&S.qb.all)||[]).filter(q=>{if(F.o&&(F.o==='qt'?!q.qt:F.o==='est'?!(q.o==='passo'||q.o==='curso'):q.o!==F.o))return false;
     if(F.it){if(q.it!==F.it)return false}else if(F.m&&qbAss(q).m!==F.m)return false;
     const r=qrDe(q.id);
     if(F.sit==='nf')return !r;if(F.sit==='er')return r&&r.ok===false;if(F.sit==='dv')return r&&r.dv;if(F.sit==='rv')return r&&r.rev&&r.rev<=td;return true})}
@@ -1678,7 +1678,7 @@ if(S.qqOn)return qqHtml();
   h+=`<h2>Escolher questões</h2><div class="card"><label class="sub">Matéria</label>${sel('qfm',F.m,[['','Todas as matérias'],...mats.map(m=>[m,m])],"S.qF.m=this.value;S.qF.it='';render()")}
    ${F.m?`<label class="sub" style="margin-top:8px;display:block">Assunto</label>${sel('qfi',F.it,[['','Todos os assuntos'],...its.map(([k,x])=>[k,x.a+(x.s&&x.s!=='Todo o conteúdo do assunto'?' · '+x.s.slice(0,60):'')])],"S.qF.it=this.value;render()")}`:''}
    <label class="sub" style="margin-top:8px;display:block">Situação</label><div class="row" style="gap:6px;flex-wrap:wrap">${[['nf','Não feitas'],['er','Erradas'],['dv','Com dúvida'],['td','Todas']].map(([k,l])=>`<button class="btn s ${F.sit===k?'p':''}" onclick="S.qF.sit='${k}';render()">${l}</button>`).join('')}</div>
-   <label class="sub" style="margin-top:8px;display:block">Origem</label><div class="row" style="gap:6px;flex-wrap:wrap">${[['','Todas'],['est','Estratégia'],['prova','Provas anteriores'],['ined','Inéditas'],['sim','Outros simulados']].filter(([k])=>!k||all.some(q=>k==='est'?(q.o==='passo'||q.o==='curso'):q.o===k)).map(([k,l])=>`<button class="btn s ${F.o===k?'p':''}" onclick="S.qF.o='${k}';render()">${l}</button>`).join('')}</div>
+   <label class="sub" style="margin-top:8px;display:block">Origem</label><div class="row" style="gap:6px;flex-wrap:wrap">${[['','Todas'],['qt','Quentes FCC'],['est','Estratégia'],['prova','Provas anteriores'],['ined','Inéditas'],['sim','Outros simulados']].filter(([k])=>!k||all.some(q=>k==='qt'?q.qt:k==='est'?(q.o==='passo'||q.o==='curso'):q.o===k)).map(([k,l])=>`<button class="btn s ${F.o===k?'p':''}" onclick="S.qF.o='${k}';render()">${l}</button>`).join('')}</div>
    <div class="row sp" style="margin-top:12px"><b>${L.length} ${L.length===1?'questão':'questões'}</b><button class="btn p" ${L.length?'':'disabled'} onclick="qsIni(qbFiltra().map(q=>q.id))">Começar</button></div></div>`;
   if(S.qqIx&&S.qqIx.n){const d=qqDue().length;h+=`<div class="card row sp" style="margin-top:10px;padding:10px 14px"><div class="sub"><b style="color:var(--fg,inherit)">Questionários de revisão</b> · ${S.qqIx.n} perguntas abertas do Estratégia${d?` · <b>${d} para rever</b>`:''}</div><button class="btn s" onclick="qqAbre()">Abrir</button></div>`}
   /* resumo por matéria */
@@ -1703,7 +1703,7 @@ function qsHtml(){const Q=S.qs;if(Q.i>=Q.ids.length)return `<h1>Questões</h1><d
     return `<div class="sim-altw"><${tg} class="sim-alt ${Q.sel===L?'on':''} ${rc[L]?'risc':''}" onclick="qsSel('${L}')"><span class="sim-l">${L}</span><span data-hl="q:${q.id}|a${i}">${fmtQ(x)}</span></${tg}><button class="sim-tes ${rc[L]?'on':''}" aria-label="${rc[L]?'Desfazer corte':'Cortar a alternativa '+L}" onclick="qsRisc('${L}')">${ICO_TES}</button></div>`}).join('');
   return `<div class="row sp"><h1 style="margin:0">Questões</h1><button class="btn s" onclick="qsSair()">Sair</button></div>
    <div class="sub row" style="margin:4px 0 10px;gap:6px"><select aria-label="Ir para a questão" style="width:auto;min-height:34px;padding:4px 8px;font-size:14px" onchange="qsVai(+this.value)">${Q.ids.map((_,j)=>{const o=(Q.st||{})[j],f=j===Q.i?Q.ver:o&&o.ver;return `<option value="${j}" ${j===Q.i?'selected':''}>${j+1}${f?' ✓':''}</option>`}).join('')}</select><span>de ${Q.ids.length}${Q.n?` · ${Q.ok}/${Q.n} certas`:''}</span></div>
-   <div class="card"><div class="row sp" style="align-items:flex-start"><div class="tag">${esc(A.m)} · ${esc(A.a)}</div><div class="row" style="gap:6px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end">${hlBtn('q:'+q.id+'|')}<button class="btn s ${Q.dv?'p':''}" onclick="S.qs.dv=!S.qs.dv;render()">Fiquei em dúvida</button></div></div>
+   <div class="card"><div class="row sp" style="align-items:flex-start"><div class="tag">${esc(A.m)} · ${esc(A.a)}</div><div class="row" style="gap:6px;flex-wrap:wrap;justify-content:flex-end">${hlBtn('q:'+q.id+'|')}<button class="btn s ${Q.dv?'p':''}" onclick="S.qs.dv=!S.qs.dv;render()">Fiquei em dúvida</button></div></div>
    <div class="sub" style="margin-top:4px">${esc(q.f)}${q.h?' · '+esc(q.h):''}${r&&r.h?` · já feita${r.ok==null?' (marcada antes do app)':` ${r.h.length}x (${r.ok?'acertou':'errou'} da última)`}`:''}</div>
    <div class="sim-enun" data-hl="q:${q.id}|e">${qFig(q)}</div><div class="sim-alts">${alts}</div>
    ${Q.ver?`<div class="sim-com"><b style="color:${Q.sel===q.g?'var(--ok)':'var(--alta)'}">${Q.sel===q.g?'Certa!':'Errada.'}</b> Gabarito: <b>${q.a.length===2?esc(q.a[QB_SL.indexOf(q.g)]||q.g):q.g}</b>${q.c?`<div style="margin-top:8px">${fmtCom(q.c,q)}</div>`:`<div class="sub" style="margin-top:6px">${q.o==='prova'?'Questão de prova oficial: só o gabarito definitivo (já com as alterações da FCC).':'O material não traz comentário desta questão.'}</div>`}</div>
