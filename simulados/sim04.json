@@ -1,12 +1,12 @@
 {
  "id": "sim04",
- "versao": 1,
+ "versao": 2,
  "n": 4,
  "titulo": "Simulado inédito nº 4",
  "criado": "2026-12-26",
  "banca": "Estilo FCC — TRT4 AJAJ (edital 2026)",
  "duracao_min": 240,
- "nota": "Versão 1, de 26/12/2026, no padrão do Simulado 3: itens I a V ou situação concreta, alternativas de conteúdo distinto e jurisprudência do STF e do TST. Os assuntos não repetem os dos Simulados 1 a 3 e dão peso aos de maior incidência na FCC e aos de menor acerto no app (Processo Civil, Civil, licitações e contratos, recursos e execução trabalhista, prescrição), além do Regimento Interno do TRT4 a partir do art. 152.",
+ "nota": "Versão 2, de 31/12/2026: 11 questões específicas viraram situação concreta, com alternativas de mesma estrutura em que só um detalhe muda, para chegar ao nível dos simulados do Estratégia e da prova da FCC. Itens I a V ou situação concreta e jurisprudência do STF e do TST. Os assuntos não repetem os dos Simulados 1 a 3 e dão peso aos de maior incidência na FCC e aos de menor acerto no app (Processo Civil, Civil, licitações e contratos, recursos e execução trabalhista, prescrição), além do Regimento Interno do TRT4 a partir do art. 152.",
  "textos": [
   {
    "id": "t1",
@@ -761,16 +761,16 @@
     "a": "Responsabilidade Trabalhista",
     "s": "Responsabilidade Trabalhista + Jurisprudência dos Tribunais Superiores sobre Responsabilidade Trabalhista + Dano Extrapatrimonial (Material, Moral, Assédio) + Jurisprudência dos Tribunais Superiores sobre Dano Extrapatrimonial (Material, Moral, Assédio)"
    },
-   "enun": "Sobre a responsabilidade pelas obrigações trabalhistas, nos termos da CLT e da Lei nº 6.019/1974,",
+   "enun": "Marcos retirou-se do quadro societário da Têxtil Fio Ltda. em março de 2022, e a alteração do contrato social foi averbada na Junta Comercial em setembro de 2022. Em junho de 2024, Luana, empregada da empresa de 2019 a 2021, ajuizou reclamação trabalhista e, frustrada a execução contra a sociedade e contra os sócios atuais, pediu a inclusão de Marcos no polo passivo. Não há indício de fraude na alteração societária. Nos termos da CLT, Marcos",
    "alts": [
-    "na terceirização lícita, a empresa contratante responde solidariamente pelas obrigações trabalhistas referentes ao período em que ocorrer a prestação de serviços.",
-    "na sucessão de empregadores, a empresa sucedida responde solidariamente com a sucessora em qualquer caso, ainda que não comprovada fraude na transferência.",
-    "o sócio retirante responde subsidiariamente pelas obrigações do período em que foi sócio, em ações ajuizadas até dois anos depois de averbada a modificação do contrato.",
-    "o sócio retirante responde solidariamente pelas obrigações do período em que foi sócio, em ações ajuizadas até cinco anos depois de sua saída da sociedade.",
-    "a mera identidade de sócios é suficiente para caracterizar o grupo econômico, independentemente de interesse integrado e de atuação conjunta das empresas."
+    "responde subsidiariamente pelas obrigações de todo o contrato de Luana, inclusive as posteriores à sua saída, até cinco anos depois da averbação.",
+    "não responde, pois a ação veio mais de dois anos depois da sua saída da sociedade, e esse prazo é contado da retirada de fato, e não da averbação.",
+    "responde subsidiariamente pelo período em que foi sócio, depois da empresa e dos sócios atuais, pois a ação veio antes de dois anos da averbação.",
+    "só pode ser incluído se comprovada fraude na alteração societária, caso em que responde subsidiariamente pelo período em que foi sócio.",
+    "responde solidariamente com a empresa e os sócios atuais pelas obrigações do período em que foi sócio, pois a ação veio antes de dois anos da averbação."
    ],
    "gab": "C",
-   "com": "Correta: art. 10-A da CLT (o retirante só responde solidariamente se comprovada fraude na alteração societária, parágrafo único). As demais: a mera identidade de sócios não caracteriza grupo econômico, que exige interesse integrado, efetiva comunhão de interesses e atuação conjunta (art. 2º, § 3º); a sucedida só responde solidariamente se houver fraude (art. 448-A, parágrafo único); na terceirização, a responsabilidade da contratante é subsidiária (art. 5º-A, § 5º, da Lei 6.019/1974)."
+   "com": "Art. 10-A da CLT: o sócio retirante responde subsidiariamente pelas obrigações trabalhistas da sociedade relativas ao período em que figurou como sócio, somente em ações ajuizadas até dois anos depois de averbada a modificação do contrato, na ordem de preferência: a empresa devedora, os sócios atuais e os sócios retirantes. O prazo conta da averbação (setembro de 2022), e não da saída de fato: a ação de junho de 2024 está dentro dele. Só com fraude na alteração societária a responsabilidade passa a ser solidária (parágrafo único); a fraude não é condição para a responsabilidade subsidiária."
   },
   {
    "n": 36,
@@ -782,16 +782,16 @@
     "a": "Remuneração",
     "s": "Regras de Proteção do Salário + Equiparação Salarial + Direitos Intelectuais sobre o Trabalho do Empregado + Jurisprudência dos Tribunais Superiores sobre Remuneração"
    },
-   "enun": "Nos termos do art. 461 da CLT, com a redação dada pela Lei nº 13.467/2017, a equiparação salarial",
+   "enun": "Paula, analista de crédito do Banco Sul S.A. na agência de Canoas, pede equiparação salarial com Rui, analista de crédito da agência de Porto Alegre, na mesma região metropolitana, que exerce a mesma função com igual produtividade e perfeição técnica. Rui está no banco há seis anos e na função há um ano e meio; Paula está no banco há três anos e na função há um ano. O banco não tem quadro de carreira. Nos termos do art. 461 da CLT, o pedido de Paula",
    "alts": [
-    "é cabível entre empregados que trabalhem na mesma localidade ou na mesma região metropolitana, ainda que em estabelecimentos diferentes do empregador.",
-    "admite a indicação de paradigma remoto, desde que o paradigma imediato tenha obtido a vantagem em ação judicial própria.",
-    "exige, entre outros requisitos, mesmo estabelecimento, diferença de tempo de serviço para o empregador de até quatro anos e de tempo na função de até dois anos.",
-    "considera de igual valor o trabalho feito com igual produtividade, ainda que com perfeição técnica diferente, entre pessoas com até seis anos de diferença na função.",
-    "é afastada pelo quadro de carreira somente se este for homologado pelo Ministério do Trabalho e Emprego ou registrado em órgão público."
+    "deve ser julgado procedente, porque os dois trabalham na mesma região metropolitana e as diferenças de tempo no banco e de tempo na função estão dentro do limite legal.",
+    "deve ser julgado procedente, porque a lei exige apenas identidade de função e de empregador, e a diferença de tempo na função não supera quatro anos.",
+    "deve ser julgado improcedente, porque a lei exige que equiparanda e paradigma trabalhem no mesmo estabelecimento empresarial, e não basta a mesma região metropolitana.",
+    "deve ser julgado improcedente, porque a diferença de tempo na função entre equiparanda e paradigma não pode ser superior a seis meses.",
+    "deve ser julgado improcedente, porque a diferença de tempo de serviço para o empregador entre Rui e Paula supera o limite legal de dois anos."
    ],
    "gab": "C",
-   "com": "O art. 461 exige idêntica função, mesmo empregador e mesmo estabelecimento empresarial (caput); trabalho de igual valor é o feito com igual produtividade e com a mesma perfeição técnica, entre pessoas cuja diferença de tempo de serviço para o empregador não seja superior a quatro anos e cuja diferença de tempo na função não seja superior a dois anos (§ 1º). O quadro de carreira dispensa homologação ou registro em órgão público (§ 2º), e é vedada a indicação de paradigmas remotos, ainda que o paradigma contemporâneo tenha obtido a vantagem em ação judicial própria (§ 5º)."
+   "com": "Desde a Lei 13.467/2017, o art. 461 exige idêntica função, mesmo empregador e MESMO ESTABELECIMENTO empresarial (caput); antes bastava a mesma localidade. Os limites de tempo são até quatro anos de diferença no empregador e até dois anos na função (§ 1º): aqui, três anos e seis meses, ambos dentro da lei. O pedido cai só porque Canoas e Porto Alegre são estabelecimentos diferentes."
   },
   {
    "n": 37,
@@ -824,16 +824,16 @@
     "a": "Recursos",
     "s": "Recursos em Espécie no Processo do Trabalho"
    },
-   "enun": "Sobre os recursos no processo do trabalho, nos termos da CLT, é correto afirmar:",
+   "enun": "Na execução trabalhista, o juiz julgou improcedentes os embargos à execução opostos pela Indústria Kapa Ltda. Intimada da decisão, a executada interpôs agravo de petição no sétimo dia, sustentando de forma genérica que os cálculos homologados estavam errados, sem indicar quais parcelas e valores impugnava. Nos termos da CLT, o agravo de petição",
    "alts": [
-    "O agravo de petição só será recebido quando o agravante delimitar, justificadamente, as matérias e os valores impugnados.",
-    "O agravo de petição deve ser interposto no prazo de cinco dias, contados da intimação da decisão proferida na execução.",
-    "O valor do depósito recursal será reduzido pela metade para as empresas em recuperação judicial, que não são isentas do depósito.",
-    "O depósito recursal não pode ser substituído por fiança bancária ou seguro garantia judicial, por exigir disponibilidade imediata do valor.",
-    "O agravo de instrumento é cabível contra as decisões interlocutórias em geral, proferidas no curso do processo de conhecimento."
+    "não deve ser recebido, pois, embora tempestivo, a CLT exige que o agravante delimite, justificadamente, matérias e valores.",
+    "deve ser recebido, pois é tempestivo, e cabe ao Tribunal apurar de ofício os valores incorretos nos cálculos homologados.",
+    "não deve ser recebido, pois é intempestivo, já que o prazo do agravo de petição é de cinco dias, contados da intimação da decisão.",
+    "não deve ser recebido, pois a decisão que julga os embargos à execução se impugna por recurso ordinário, e não por agravo de petição.",
+    "deve ser recebido, pois é tempestivo, e a delimitação das matérias e dos valores impugnados só é exigida no recurso de revista."
    ],
    "gab": "A",
-   "com": "Correta: art. 897, § 1º, da CLT. As demais: as empresas em recuperação judicial são isentas do depósito recursal (art. 899, § 10); a redução pela metade vale para entidades sem fins lucrativos, empregadores domésticos, microempreendedores individuais, microempresas e empresas de pequeno porte (§ 9º); o agravo de instrumento cabe contra os despachos que denegarem a interposição de recursos (art. 897, b); o depósito pode ser substituído por fiança bancária ou seguro garantia judicial (art. 899, § 11); o prazo do agravo de petição é de oito dias (art. 897, caput)."
+   "com": "Art. 897, a e § 1º, da CLT: cabe agravo de petição, em oito dias, das decisões do juiz nas execuções, e ele só é recebido quando o agravante delimitar, justificadamente, as matérias e os valores impugnados, permitida a execução imediata da parte remanescente. Interposto no sétimo dia, o recurso é tempestivo, mas a impugnação genérica impede o seu recebimento."
   },
   {
    "n": 39,
@@ -845,16 +845,16 @@
     "a": "Recursos",
     "s": "Teoria Geral dos Recursos Trabalhistas + Processo nos Tribunais Trabalhistas + Jurisprudência dos Tribunais Superiores sobre Recursos Trabalhistas"
    },
-   "enun": "Sobre a teoria geral dos recursos trabalhistas, de acordo com a CLT e a jurisprudência do TST,",
+   "enun": "A Construtora Beta Ltda., condenada em reclamação trabalhista, interpôs recurso ordinário no prazo e comprovou o depósito recursal, mas, por erro de cálculo, recolheu as custas com diferença a menor de R$ 12,00. O juízo de primeiro grau, de imediato, negou seguimento ao recurso por deserção. De acordo com a CLT e a jurisprudência do TST, a decisão",
    "alts": [
-    "a Fazenda Pública tem prazo simples para recorrer, mas é dispensada do depósito recursal e do pagamento de custas.",
-    "o depósito recursal pode ser comprovado nos cinco dias seguintes ao fim do prazo do recurso, sem prejuízo da sua admissibilidade pelo juízo.",
-    "os recursos trabalhistas têm, em regra, efeito suspensivo, salvo o recurso de revista, que é recebido apenas no efeito devolutivo, como prevê a CLT.",
-    "havendo recolhimento insuficiente das custas ou do depósito recursal, só há deserção se o recorrente, intimado, não complementar o valor em cinco dias.",
-    "o recurso adesivo é incompatível com o processo do trabalho, por falta de previsão expressa na CLT."
+    "está incorreta, porque o recorrente tem oito dias depois do fim do prazo recursal para completar as custas, sem necessidade de intimação.",
+    "está incorreta, porque a diferença ínfima de custas é irrelevante e não autoriza intimação nem deserção, e o recurso deve ser processado assim.",
+    "está correta, porque o recolhimento insuficiente das custas equivale à falta de preparo e leva à deserção imediata, qualquer que seja a diferença.",
+    "está incorreta, porque, recolhidas as custas a menor, o recorrente deve ser intimado a completar o valor em cinco dias, sob pena de deserção.",
+    "está correta, porque a complementação de custas só é admitida para beneficiário da justiça gratuita, que fica dispensado do depósito recursal."
    ],
    "gab": "D",
-   "com": "OJ 140 da SDI-1 do TST, que aplica o art. 1.007, § 2º, do CPC. As demais: os recursos têm efeito meramente devolutivo (art. 899 da CLT); o depósito deve ser feito e comprovado no prazo do recurso (Súmula 245); a Fazenda Pública tem prazo em dobro para recorrer (Decreto-Lei 779/1969); o recurso adesivo é compatível com o processo do trabalho (Súmula 283)."
+   "com": "OJ 140 da SDI-1 do TST (redação de 2017): em caso de recolhimento insuficiente das custas processuais ou do depósito recursal, só há deserção se, concedido o prazo de cinco dias do art. 1.007, § 2º, do CPC, o recorrente não complementar e comprovar o valor devido. A deserção imediata, sem intimação, contraria esse entendimento; o prazo é de cinco dias e depende de intimação; a regra vale para qualquer recorrente."
   },
   {
    "n": 40,
@@ -866,16 +866,16 @@
     "a": "Liquidação e execução",
     "s": "Liquidação de Sentença Trabalhista + Execução em Geral + Execução contra Devedor Solvente + Demais Tipos de Execução"
    },
-   "enun": "Na execução trabalhista, nos termos da CLT,",
+   "enun": "Na execução trabalhista movida por Jonas contra a Metalúrgica Gama Ltda., a executada foi citada em 2 de março e não pagou nem garantiu a execução. Em 10 de março, a pedido do exequente, o juiz determinou o protesto da decisão e a inclusão do nome da executada no Banco Nacional de Devedores Trabalhistas (BNDT). Nos termos da CLT, a determinação",
    "alts": [
-    "garantida ou não a execução, o executado terá quinze dias para apresentar embargos, cabendo igual prazo ao exequente para a impugnação.",
-    "a exigência de garantia ou penhora para os embargos não se aplica às entidades filantrópicas nem a quem compõe ou compôs a sua diretoria.",
-    "o juiz promoverá a execução de ofício em qualquer hipótese, independentemente de as partes estarem representadas por advogado.",
-    "o protesto da decisão judicial e a inscrição do nome do executado no BNDT podem ser feitos imediatamente após a citação, independentemente de prazo.",
-    "o executado não pode garantir a execução por meio de seguro garantia judicial, mas apenas por depósito em dinheiro ou nomeação de bens à penhora."
+    "foi prematura, pois o protesto e a inscrição em órgão de proteção ao crédito ou no BNDT só podem ocorrer depois de 30 dias da citação sem garantia.",
+    "foi prematura, pois o protesto e a inscrição em órgão de proteção ao crédito ou no BNDT exigem 45 dias da citação sem garantia do juízo.",
+    "foi correta, pois o protesto e a inscrição em órgão de proteção ao crédito ou no BNDT podem ocorrer logo depois de 48 horas da citação sem pagamento.",
+    "foi prematura, pois o protesto e a inscrição em órgão de proteção ao crédito ou no BNDT só podem ocorrer depois do julgamento dos embargos à execução.",
+    "foi correta, pois a CLT não fixa prazo mínimo para o protesto, e a inscrição no BNDT é consequência automática da citação sem pagamento."
    ],
    "gab": "B",
-   "com": "Correta: art. 884, § 6º, da CLT. As demais: a execução de ofício só cabe nos casos em que as partes não estiverem representadas por advogado (art. 878); o protesto e a inscrição no BNDT só podem ocorrer depois de transcorridos 45 dias da citação sem garantia do juízo (art. 883-A); os embargos são opostos em cinco dias, garantida a execução (art. 884, caput); o seguro garantia judicial é admitido para garantir a execução (art. 882)."
+   "com": "Art. 883-A da CLT: a decisão judicial transitada em julgado só pode ser levada a protesto, gerar inscrição do nome do executado em órgãos de proteção ao crédito ou no BNDT depois de transcorridos 45 dias da citação do executado, se não houver garantia do juízo. As 48 horas são o prazo para pagar ou garantir a execução (art. 880), não para o protesto."
   },
   {
    "n": 41,
@@ -887,16 +887,16 @@
     "a": "Temas gerais",
     "s": "Decadência e Prescrição no Direito Processual do Trabalho + Outros Temas de Direito Processual do Trabalho + Jurisprudência dos Tribunais Superiores sobre Decadência e Prescrição no Processo Trabalhista + Jurisprudência dos Tribunais Superiores sobre Outros Assuntos de Direito Processual do Trabalho"
    },
-   "enun": "Conforme o art. 11-A da CLT, a prescrição intercorrente no processo do trabalho",
+   "enun": "Em execução trabalhista, o juiz intimou o exequente Davi, em 10 de fevereiro de 2023, a indicar meios para o prosseguimento da execução. Davi nada fez. Em março de 2025, sem requerimento do executado, o juiz declarou a prescrição intercorrente. Conforme o art. 11-A da CLT, a decisão",
    "alts": [
-    "ocorre no prazo de cinco anos, contados do trânsito em julgado da sentença condenatória, e só pode ser declarada a requerimento do executado.",
-    "aplica-se tanto à fase de conhecimento quanto à de execução, sempre que o processo ficar paralisado por mais de dois anos por qualquer motivo.",
-    "ocorre no prazo de dois anos, contados da citação do executado, e só pode ser declarada pelo juízo de primeiro grau.",
-    "ocorre no prazo de dois anos, contados do trânsito em julgado da sentença, e não pode ser declarada de ofício pelo juiz.",
-    "ocorre em dois anos, contados de quando o exequente deixa de cumprir determinação judicial no curso da execução, e pode ser declarada de ofício."
+    "está incorreta, pois a prescrição intercorrente se dá em dois anos, contados de quando o exequente deixa de cumprir a determinação judicial, mas depende de requerimento.",
+    "está correta, pois a prescrição intercorrente se dá em dois anos, contados do trânsito em julgado da sentença condenatória, e pode ser declarada de ofício.",
+    "está incorreta, pois a prescrição intercorrente não se aplica ao processo do trabalho, em que o juiz deve impulsionar a execução de ofício em qualquer caso.",
+    "está incorreta, pois a prescrição intercorrente se dá em cinco anos, contados de quando o exequente deixa de cumprir a determinação judicial, e pode ser declarada de ofício.",
+    "está correta, pois a prescrição intercorrente se dá em dois anos, contados de quando o exequente deixa de cumprir a determinação judicial, e pode ser declarada de ofício."
    ],
    "gab": "E",
-   "com": "Art. 11-A: prazo de dois anos (caput); a fluência começa quando o exequente deixa de cumprir determinação judicial no curso da execução (§ 1º); a declaração pode ser requerida ou feita de ofício em qualquer grau de jurisdição (§ 2º). É instituto da execução: o termo inicial depende de omissão do exequente, não do trânsito em julgado nem de mera paralisação por qualquer motivo."
+   "com": "Art. 11-A da CLT: a prescrição intercorrente ocorre em dois anos (caput); a fluência começa quando o exequente deixa de cumprir determinação judicial no curso da execução (§ 1º); pode ser requerida ou declarada de ofício em qualquer grau de jurisdição (§ 2º). De fevereiro de 2023 a março de 2025 passaram mais de dois anos. O termo inicial é a omissão do exequente, e não o trânsito em julgado."
   },
   {
    "n": 42,
@@ -929,16 +929,16 @@
     "a": "Atos e sujeitos do processo",
     "s": "Atos, Termos e Prazos Processuais + Da Distribuição + Nulidades no Processo do Trabalho"
    },
-   "enun": "Sobre os atos, termos e prazos processuais e as nulidades, nos termos da CLT,",
+   "enun": "A reclamada foi intimada em 16 de dezembro de 2026, uma quarta-feira, de decisão contra a qual cabe recurso no prazo de oito dias. Desconsidere a existência de feriados. Nos termos da CLT, o prazo",
    "alts": [
-    "as nulidades devem ser arguidas pelas partes nas razões finais, sob pena de preclusão.",
-    "as nulidades são declaradas independentemente de prejuízo às partes, por se tratar de matéria de ordem pública.",
-    "suspende-se o curso dos prazos processuais nos dias compreendidos entre 20 de dezembro e 20 de janeiro, inclusive.",
-    "a nulidade pode ser pronunciada a requerimento da parte que lhe tiver dado causa, se demonstrado o prejuízo.",
-    "os prazos processuais são contados em dias corridos, com exclusão do dia do começo e inclusão do dia do vencimento."
+    "termina em 28 de dezembro de 2026, pois a suspensão de fim de ano não alcança os prazos recursais, que correm em dias úteis.",
+    "termina em 14 de janeiro de 2027, pois se conta em dias úteis e fica suspenso só no recesso de 20 de dezembro a 6 de janeiro.",
+    "termina em 28 de janeiro de 2027, pois se conta em dias úteis e fica suspenso de 20 de dezembro a 20 de janeiro, inclusive.",
+    "termina em 1º de fevereiro de 2027, pois fica suspenso de 20 de dezembro a 20 de janeiro e recomeça por inteiro depois disso.",
+    "termina em 24 de dezembro de 2026, pois se conta em dias corridos, e a suspensão de fim de ano vale apenas para as audiências."
    ],
    "gab": "C",
-   "com": "Correta: art. 775-A da CLT (e, durante a suspensão, não se realizam audiências nem sessões de julgamento, § 2º). As demais: os prazos são contados em dias úteis (art. 775); só há nulidade quando resultar manifesto prejuízo às partes (art. 794); ela não é pronunciada quando arguida por quem lhe tiver dado causa (art. 796, b); e deve ser arguida na primeira vez em que a parte tiver de falar em audiência ou nos autos (art. 795)."
+   "com": "Art. 775 da CLT: os prazos contam-se em dias úteis, com exclusão do dia do começo e inclusão do dia do vencimento. Art. 775-A: suspende-se o curso dos prazos processuais entre 20 de dezembro e 20 de janeiro, inclusive. Contagem: 17 e 18 de dezembro (dois dias úteis); suspensão; depois 21, 22, 25, 26, 27 e 28 de janeiro de 2027. Suspensão não é interrupção: o prazo retoma de onde parou, sem recomeçar."
   },
   {
    "n": 44,
@@ -950,16 +950,16 @@
     "a": "Fase de conhecimento",
     "s": "Audiência Trabalhista + Homologação de Acordo Extrajudicial"
    },
-   "enun": "Sobre a audiência trabalhista, nos termos da CLT, com a redação dada pela Lei nº 13.467/2017,",
+   "enun": "Na audiência da reclamação trabalhista de Rita contra a Loja Delta Ltda., compareceram Rita e o advogado da reclamada, munido de procuração, contestação e documentos; não estavam presentes nem o representante legal nem preposto da empresa. Nos termos da CLT, com a redação dada pela Lei nº 13.467/2017, o juiz deve",
    "alts": [
-    "no procedimento sumaríssimo, cada parte pode indicar até três testemunhas, que comparecerão independentemente de intimação.",
-    "a revelia é aplicada ao reclamado ausente, ainda que presente o seu advogado munido de contestação e documentos.",
-    "na ausência do reclamante, a reclamação será arquivada sem condenação ao pagamento de custas, se ele for beneficiário da justiça gratuita.",
-    "ainda que ausente o reclamado, presente o advogado na audiência, serão aceitos a contestação e os documentos eventualmente apresentados.",
-    "o preposto deve ser necessariamente empregado do reclamado, salvo no caso de empregador doméstico ou de micro ou pequeno empresário."
+    "arquivar a reclamação, porque a ausência de qualquer das partes à audiência acarreta o arquivamento, salvo motivo relevante comprovado.",
+    "receber a contestação somente se o advogado for também empregado da reclamada, caso em que ele pode atuar como preposto na audiência.",
+    "adiar a audiência e intimar a reclamada, porque a CLT só autoriza a revelia depois de duas ausências injustificadas do reclamado.",
+    "receber a contestação e os documentos, porque a CLT manda aceitá-los quando presente o advogado, ainda que ausente o reclamado.",
+    "aplicar a revelia e desconsiderar a contestação, porque a presença do advogado, ainda que munido de defesa, não supre a ausência da reclamada."
    ],
    "gab": "D",
-   "com": "Correta: art. 844, § 5º, da CLT. As demais: o preposto não precisa ser empregado da parte reclamada (art. 843, § 3º); o reclamante ausente é condenado em custas, ainda que beneficiário da justiça gratuita, salvo se comprovar em 15 dias motivo legalmente justificável (art. 844, § 2º, considerado constitucional pelo STF na ADI 5766); no sumaríssimo, são até duas testemunhas por parte (art. 852-H, § 2º)."
+   "com": "Art. 844, § 5º, da CLT (incluído pela Lei 13.467/2017): ainda que ausente o reclamado, presente o advogado na audiência, serão aceitos a contestação e os documentos eventualmente apresentados. A regra superou, nesse ponto, a Súmula 122 do TST. O arquivamento é a consequência da ausência do RECLAMANTE (art. 844, caput); o preposto não precisa ser empregado (art. 843, § 3º)."
   },
   {
    "n": 45,
@@ -971,16 +971,16 @@
     "a": "Da Organização dos Poderes",
     "s": "Do Poder Judiciário + Jurisprudência dos Tribunais Superiores sobre Disposições Gerais do Poder Judiciário + Jurisprudência dos Tribunais Superiores sobre Órgãos do Poder Judiciário"
    },
-   "enun": "Sobre o Poder Judiciário, nos termos da Constituição Federal, é correto afirmar:",
+   "enun": "Carlos, juiz do trabalho no Tribunal Regional do Trabalho da 4ª Região, aposentou-se em março de 2025 e pretende advogar na Vara em que atuava e no próprio Tribunal. Nos termos da Constituição Federal, Carlos",
    "alts": [
-    "Os juízes dos Tribunais Regionais do Trabalho são nomeados pelo Presidente do Tribunal Superior do Trabalho, a partir de lista tríplice elaborada pelo próprio Tribunal Regional.",
-    "O Tribunal Superior do Trabalho compõe-se de trinta e três Ministros, nomeados pelo Presidente da República após aprovação pela maioria simples do Senado Federal.",
-    "Aos juízes é vedado exercer a advocacia no juízo ou tribunal do qual se afastaram antes de decorridos cinco anos do afastamento do cargo por aposentadoria ou exoneração.",
-    "Os membros do Conselho Nacional de Justiça têm mandato de quatro anos, vedada a recondução, e o Conselho é presidido pelo Presidente do Superior Tribunal de Justiça.",
-    "Os Tribunais Regionais do Trabalho compõem-se de, no mínimo, sete juízes, nomeados pelo Presidente da República dentre brasileiros com mais de trinta e menos de setenta anos."
+    "só poderá advogar no juízo ou tribunal do qual se afastou depois de um ano do afastamento, salvo autorização do Tribunal.",
+    "só poderá advogar no juízo ou tribunal do qual se afastou depois de decorridos cinco anos do afastamento do cargo por aposentadoria.",
+    "não poderá advogar em nenhum juízo ou tribunal do país nos três anos seguintes ao afastamento do cargo por aposentadoria.",
+    "poderá advogar desde logo em qualquer juízo, pois a vedação constitucional alcança apenas o juiz exonerado, e não o aposentado.",
+    "só poderá advogar no juízo ou tribunal do qual se afastou depois de decorridos três anos do afastamento do cargo por aposentadoria."
    ],
    "gab": "E",
-   "com": "Art. 115 da CF (idade máxima de 70 anos desde a EC 122/2022): um quinto dentre advogados e membros do MPT com mais de dez anos de carreira, e os demais por promoção de juízes do trabalho, por antiguidade e merecimento, alternadamente. As demais: o TST tem 27 Ministros, nomeados após aprovação pela maioria absoluta do Senado (art. 111-A); o CNJ tem mandato de dois anos, admitida uma recondução, e é presidido pelo Presidente do STF (art. 103-B); a quarentena é de três anos (art. 95, parágrafo único, V); a nomeação dos juízes dos TRTs é do Presidente da República."
+   "com": "Art. 95, parágrafo único, V, da CF (EC 45/2004): é vedado aos juízes exercer a advocacia no juízo ou tribunal do qual se afastaram, antes de decorridos três anos do afastamento do cargo por aposentadoria ou exoneração. A quarentena vale para os dois casos e só para o juízo ou tribunal de onde ele saiu; nos demais, pode advogar desde logo."
   },
   {
    "n": 46,
@@ -1055,16 +1055,16 @@
     "a": "Licitações e Contratos Administrativos",
     "s": "Objetivos, Fases e Formalidades + Instrução do Processo Licitatório + Disposições Setoriais, Compras, Serviços + Divulgação do Edital de Licitação"
    },
-   "enun": "De acordo com a Lei nº 14.133/2021 (Lei de Licitações e Contratos Administrativos),",
+   "enun": "Em licitação na modalidade pregão, o edital do Tribunal previu que a habilitação dos licitantes seria analisada antes da apresentação das propostas e dos lances, e a autoridade competente motivou a medida, explicitando os benefícios dela decorrentes. Um interessado impugnou o edital, alegando que a inversão das fases é ilegal. Nos termos da Lei nº 14.133/2021, a impugnação",
    "alts": [
-    "a habilitação poderá, por ato motivado com explicitação dos benefícios, anteceder a apresentação de propostas e lances e o julgamento, se previsto no edital.",
-    "é permitida a combinação de modalidades de licitação, desde que justificada pela complexidade do objeto e autorizada pela autoridade superior.",
-    "o pregão é a modalidade obrigatória para a contratação de obras de engenharia e de serviços técnicos especializados de natureza predominantemente intelectual.",
-    "o diálogo competitivo é a modalidade destinada à alienação de bens imóveis ou de bens móveis inservíveis ou legalmente apreendidos.",
-    "a tomada de preços e o convite continuam a ser utilizados nas contratações de menor valor, ao lado do pregão e da concorrência."
+    "não procede, pois a habilitação pode anteceder as propostas e o julgamento, se prevista no edital e motivada com seus benefícios.",
+    "procede, pois a lei fixa de forma rígida a ordem das fases, com o julgamento sempre antes da habilitação, sem exceção para o pregão.",
+    "procede, pois a inversão das fases só é admitida na concorrência para obras e serviços de engenharia de grande vulto, e não no pregão.",
+    "não procede, pois a lei manteve como regra a habilitação antes do julgamento, e a ordem inversa é que depende de motivação.",
+    "não procede, pois a ordem das fases fica a critério do pregoeiro, que pode invertê-la na sessão pública, ainda que sem previsão no edital."
    ],
    "gab": "A",
-   "com": "Art. 17, § 1º, da Lei 14.133/2021: em regra, o julgamento antecede a habilitação, mas a inversão é admitida nessas condições. As demais: é vedada a criação de outras modalidades ou a combinação das previstas (art. 28, § 2º); a lei extinguiu a tomada de preços e o convite (as modalidades são pregão, concorrência, concurso, leilão e diálogo competitivo); o pregão não se aplica a serviços técnicos especializados intelectuais nem a obras e serviços de engenharia, salvo os serviços comuns de engenharia (art. 29, parágrafo único); a alienação de bens é feita por leilão (art. 6º, XL)."
+   "com": "Art. 17 da Lei 14.133/2021: em regra, a apresentação de propostas e lances e o julgamento antecedem a habilitação (incisos III a V); pelo § 1º, a habilitação pode anteceder essas fases, mediante ato motivado com explicitação dos benefícios decorrentes, desde que expressamente previsto no edital. A regra vale para todas as modalidades e não fica a critério do pregoeiro na sessão."
   },
   {
    "n": 50,
@@ -1076,16 +1076,16 @@
     "a": "Licitações e Contratos Administrativos",
     "s": "Conceitos e Características dos Contratos Administrativos. Formalização dos Contratos + Garantias + Alocação de Riscos + Prerrogativas da Administração + Duração dos Contratos"
    },
-   "enun": "Sobre os contratos administrativos, nos termos da Lei nº 14.133/2021,",
+   "enun": "O Tribunal celebrou contrato de fornecimento de mobiliário no valor inicial atualizado de R$ 800.000,00. Durante a execução, para equipar uma nova Vara, a Administração determinou unilateralmente o acréscimo de R$ 240.000,00 no objeto, nas mesmas condições contratuais, e a contratada se recusou a aceitá-lo. Nos termos da Lei nº 14.133/2021, a recusa da contratada",
    "alts": [
-    "os contratos de serviços e fornecimentos contínuos podem ter vigência máxima de dois anos, prorrogáveis uma única vez, por igual período.",
-    "é vedada, em qualquer hipótese, a celebração de contrato administrativo com prazo de vigência indeterminado.",
-    "a garantia exigida do contratado pode chegar a 20% do valor inicial do contrato, em qualquer contratação, a critério da Administração.",
-    "nas alterações unilaterais, o contratado deve aceitar acréscimos ou supressões de até 25% do valor inicial atualizado do contrato, nas mesmas condições.",
-    "a Administração pode alterar unilateralmente as cláusulas econômico-financeiras do contrato, quando necessário ao atendimento do interesse público."
+    "é ilegítima, pois o contratado é obrigado a aceitar acréscimos de até 50% do valor inicial atualizado do contrato, nas mesmas condições contratuais.",
+    "é legítima quanto ao que excede R$ 80.000,00, pois o contratado só é obrigado a aceitar acréscimos de até 10% do valor inicial atualizado do contrato.",
+    "é legítima quanto a todo o acréscimo, pois a alteração quantitativa do objeto depende sempre da concordância expressa do contratado.",
+    "é legítima quanto ao que excede R$ 200.000,00, pois o contratado só é obrigado a aceitar acréscimos de até 25% do valor inicial atualizado.",
+    "é ilegítima, pois a Administração pode impor acréscimos sem limite, desde que restabeleça o equilíbrio econômico-financeiro do contrato."
    ],
    "gab": "D",
-   "com": "Art. 125 da Lei 14.133/2021. As demais: os serviços e fornecimentos contínuos podem ter vigência de até cinco anos, prorrogáveis sucessivamente até dez anos (arts. 106 e 107); a garantia é de até 5% do valor inicial, podendo ser elevada para até 10% conforme a complexidade técnica e os riscos, e para até 30% em obras e serviços de engenharia de grande vulto (arts. 98 e 99); as cláusulas econômico-financeiras não podem ser alteradas sem a concordância do contratado (art. 104, § 1º); admite-se prazo indeterminado nos contratos em que a Administração seja usuária de serviço público oferecido em regime de monopólio (art. 109)."
+   "com": "Art. 125 da Lei 14.133/2021: nas alterações unilaterais, o contratado é obrigado a aceitar, nas mesmas condições contratuais, acréscimos ou supressões de até 25% do valor inicial atualizado do contrato (R$ 200.000,00 aqui); o limite de 50% vale só para acréscimos em reforma de edifício ou de equipamento. A alteração unilateral não depende de concordância do contratado dentro do limite (art. 124, I), mas a Administração não pode ultrapassá-lo."
   },
   {
    "n": 51,
@@ -1160,16 +1160,16 @@
     "a": "Da Responsabilidade Civil",
     "s": "Da Responsabilidade Civil + Jurisprudência dos Tribunais Superiores sobre Responsabilidade Civil"
    },
-   "enun": "Sobre a responsabilidade civil, nos termos do Código Civil,",
+   "enun": "Ricardo, motorista da Transportadora Ômega Ltda., avançou o sinal vermelho durante uma entrega e atingiu o carro de Sílvia, causando-lhe danos. A transportadora alega que selecionou Ricardo com rigor e fiscalizava o seu trabalho. Nos termos do Código Civil, a transportadora",
    "alts": [
-    "o incapaz nunca responde pelos prejuízos que causar, cabendo a reparação exclusivamente aos seus responsáveis.",
-    "a indenização mede-se pelo grau de culpa do ofensor, vedada a sua redução, ainda que haja desproporção entre a culpa e o dano.",
-    "o empregador responde pelos atos de seus empregados no exercício do trabalho ou em razão dele, ainda que não haja culpa de sua parte.",
-    "a responsabilidade civil depende da criminal, não podendo ser discutida no juízo cível antes do julgamento da ação penal.",
-    "o empregador só responde pelos atos de seus empregados se for provada a sua culpa na escolha ou na vigilância do empregado faltoso."
+    "responde pelos danos causados por Ricardo, ainda que não haja culpa sua, mas não pode cobrar dele o que pagar, por ser risco do negócio.",
+    "responde pelos danos causados por Ricardo apenas de forma subsidiária, se ele não tiver patrimônio suficiente para indenizar Sílvia.",
+    "responde pelos danos causados por Ricardo, ainda que não haja culpa sua, e pode cobrar dele o que pagar, porque ele agiu com culpa.",
+    "não responde pelos danos, porque provou ter selecionado e fiscalizado Ricardo com rigor, o que afasta a sua culpa e o dever de indenizar.",
+    "só responde pelos danos causados por Ricardo se Sílvia provar culpa da empresa na escolha do empregado ou na vigilância do seu trabalho."
    ],
    "gab": "C",
-   "com": "Arts. 932, III, e 933 do CC: responsabilidade objetiva do empregador pelos atos dos empregados. As demais: não se exige culpa in eligendo ou in vigilando (o CC de 2002 superou a Súmula 341 do STF); o incapaz responde, subsidiária e equitativamente, se os responsáveis não tiverem obrigação ou meios (art. 928); a responsabilidade civil é independente da criminal, só não se podendo questionar a existência do fato ou a autoria quando decididas no juízo criminal (art. 935); a indenização mede-se pela extensão do dano, admitida redução equitativa se houver excessiva desproporção entre a gravidade da culpa e o dano (art. 944)."
+   "com": "Arts. 932, III, e 933 do CC: o empregador responde pelos atos dos empregados no exercício do trabalho ou em razão dele, ainda que não haja culpa de sua parte (responsabilidade objetiva; não se discute culpa na escolha ou na vigilância). A responsabilidade é solidária com o autor do dano (art. 942, parágrafo único), e quem paga pode reaver o que pagou daquele por quem pagou (art. 934)."
   },
   {
    "n": 55,
@@ -1223,16 +1223,16 @@
     "a": "Dos Sujeitos do Processo",
     "s": "Do Litisconsórcio + Da Intervenção de Terceiros"
    },
-   "enun": "Sobre a intervenção de terceiros, nos termos do Código de Processo Civil,",
+   "enun": "Na fase de conhecimento da ação de cobrança movida pela Fornecedora Sigma Ltda. contra a Comercial Pi Ltda., a autora, depois da contestação, requereu a desconsideração da personalidade jurídica da ré, para alcançar o patrimônio dos sócios, alegando confusão patrimonial. Nos termos do Código de Processo Civil,",
    "alts": [
-    "a denunciação da lide é obrigatória, e a parte que deixar de promovê-la perde o direito de regresso contra o denunciado.",
-    "o incidente de desconsideração da personalidade jurídica só é cabível na fase de cumprimento de sentença e no processo de execução.",
-    "a instauração do incidente de desconsideração da personalidade jurídica não suspende o processo, ainda que requerida no curso da ação.",
-    "o chamamento ao processo pode ser requerido pelo autor, para incluir no polo passivo os demais devedores solidários.",
-    "a decisão que admite o amicus curiae é irrecorrível, e ele só pode opor embargos de declaração e recorrer do julgamento do IRDR."
+    "o pedido é incabível, porque o incidente de desconsideração só pode ser instaurado no cumprimento de sentença ou na execução.",
+    "instaurado o incidente, o processo fica suspenso, e os sócios são intimados a apresentar defesa em cinco dias, vedada a produção de provas.",
+    "a desconsideração pode ser decretada de plano, sem incidente, desde que a confusão patrimonial esteja provada por documentos.",
+    "instaurado o incidente, o processo segue sem suspensão, e os sócios são citados para se manifestar e requerer as provas cabíveis em quinze dias.",
+    "instaurado o incidente, o processo fica suspenso, e os sócios são citados para se manifestar e requerer as provas cabíveis em quinze dias."
    ],
    "gab": "E",
-   "com": "Art. 138, §§ 1º e 3º, do CPC. As demais: se a denunciação for indeferida, não for promovida ou não for permitida, o direito regressivo será exercido por ação autônoma (art. 125, § 1º); o chamamento ao processo é requerido pelo réu (art. 130); o incidente de desconsideração cabe em todas as fases do processo de conhecimento, no cumprimento de sentença e na execução (art. 134); e sua instauração suspende o processo, salvo quando requerida na petição inicial (art. 134, §§ 2º e 3º)."
+   "com": "Art. 134 do CPC: o incidente cabe em todas as fases do processo de conhecimento, no cumprimento de sentença e na execução (caput); a instauração suspende o processo (§ 3º), salvo quando a desconsideração é requerida na petição inicial (§ 2º), o que não é o caso. Art. 135: o sócio é citado para se manifestar e requerer as provas cabíveis no prazo de 15 dias."
   },
   {
    "n": 58,
@@ -1244,16 +1244,16 @@
     "a": "Do Procedimento Comum",
     "s": "Das Provas"
    },
-   "enun": "Sobre as provas, nos termos do Código de Processo Civil,",
+   "enun": "Em ação de indenização contra um hospital, o juiz verificou, já ao sentenciar, que seria muito mais fácil para o réu provar que seguiu os protocolos médicos. Por isso, distribuiu o ônus da prova de modo diverso na própria sentença e julgou o pedido procedente, por falta de prova do hospital. Nos termos do Código de Processo Civil, a sentença",
    "alts": [
-    "o juiz pode, por decisão fundamentada, atribuir o ônus da prova de modo diverso, dando à parte a oportunidade de se desincumbir dele.",
-    "cada parte pode arrolar até dez testemunhas, sendo cinco, no máximo, para a prova de cada fato.",
-    "a distribuição diversa do ônus da prova pode ser feita na própria sentença, sem necessidade de prévia oportunidade à parte onerada.",
-    "a distribuição convencional do ônus da prova é admitida em qualquer caso, inclusive quando recair sobre direito indisponível da parte.",
-    "a produção antecipada da prova previne a competência do juízo para a ação que venha a ser proposta."
+    "contraria a lei nesse ponto, pois a distribuição diversa do ônus exige decisão fundamentada que dê à parte a oportunidade de se desincumbir dele.",
+    "contraria a lei nesse ponto, pois a distribuição diversa do ônus da prova depende de requerimento da parte e não pode ser feita de ofício.",
+    "está correta, pois o ônus da prova é regra de julgamento, e o juiz pode redistribuí-lo na sentença sempre que a parte contrária tiver maior facilidade.",
+    "contraria a lei nesse ponto, pois a distribuição diversa do ônus da prova só é admitida nas relações de consumo, por previsão expressa do CDC.",
+    "está correta, pois a distribuição diversa do ônus da prova dispensa fundamentação, bastando a maior facilidade de obtenção da prova pelo réu."
    ],
    "gab": "A",
-   "com": "Art. 373, § 1º, do CPC (o ônus dinâmico não pode gerar situação em que a desincumbência seja impossível ou excessivamente difícil, § 2º). As demais: a oportunidade prévia é requisito do próprio § 1º; a convenção não vale quando recair sobre direito indisponível ou tornar excessivamente difícil o exercício do direito (§ 3º); a produção antecipada não previne a competência (art. 381, § 3º); o limite é de dez testemunhas, três, no máximo, para cada fato (art. 357, § 6º)."
+   "com": "Art. 373, § 1º, do CPC: diante de peculiaridades da causa, da impossibilidade ou excessiva dificuldade de cumprir o encargo ou da maior facilidade de obtenção da prova do fato contrário, o juiz pode atribuir o ônus de modo diverso, de ofício ou a requerimento, desde que o faça por decisão fundamentada, caso em que deverá dar à parte a oportunidade de se desincumbir do ônus. Por isso, a redistribuição é feita antes da sentença (no saneamento, art. 357, III), e não ao julgar."
   },
   {
    "n": 59,
@@ -1265,16 +1265,16 @@
     "a": "Do Procedimento Comum",
     "s": "Da Reconvenção + Da Revelia + Das Providências Preliminares e do Saneamento + Do Julgamento Conforme o Estado do Processo + Da Audiência de Instrução e Julgamento + Jurisprudência dos Tribunais Superiores sobre Procedimento Comum"
    },
-   "enun": "Sobre a revelia, o saneamento e o julgamento conforme o estado do processo, nos termos do Código de Processo Civil,",
+   "enun": "Na ação de indenização movida por Helena contra Bruno e Carla, em litisconsórcio passivo, apenas Carla contestou, impugnando os fatos da inicial, que são comuns aos dois réus. Bruno, regularmente citado, ficou inerte, mas compareceu ao processo depois de encerrada a fase postulatória. Nos termos do Código de Processo Civil,",
    "alts": [
-    "a revelia produz o efeito de presunção de veracidade dos fatos alegados pelo autor ainda que, havendo pluralidade de réus, algum deles conteste a ação.",
-    "a decisão que julga antecipadamente parte do mérito é impugnável por agravo de instrumento.",
-    "a presunção de veracidade decorrente da revelia estende-se aos litígios que versem sobre direitos indisponíveis.",
-    "proferida a decisão de saneamento, as partes não podem pedir esclarecimentos ou ajustes, cabendo apenas a interposição de recurso.",
-    "o réu revel não pode intervir no processo depois de decorrido o prazo de contestação, salvo para recorrer da sentença."
+    "a revelia de Bruno gera presunção de veracidade dos fatos em relação a ele, ainda que Carla os tenha contestado, e ele não pode mais intervir.",
+    "a revelia de Bruno não gera presunção de veracidade dos fatos, que Carla contestou, e ele pode intervir, recebendo o processo como está.",
+    "a revelia de Bruno fica afastada pela contestação de Carla, e ele deve ser citado de novo para apresentar a sua própria defesa em quinze dias.",
+    "a revelia de Bruno gera presunção de veracidade dos fatos em relação aos dois réus, e ele pode intervir, recebendo o processo no estado em que está.",
+    "a revelia de Bruno não gera presunção de veracidade dos fatos, que Carla contestou, mas ele só pode intervir no processo para recorrer da sentença."
    ],
    "gab": "B",
-   "com": "Art. 356, § 5º, do CPC. As demais: a revelia não produz o efeito material se algum dos litisconsortes contestar a ação (art. 345, I) nem se o litígio versar sobre direitos indisponíveis (art. 345, II); o revel pode intervir em qualquer fase, recebendo o processo no estado em que se encontrar (art. 346, parágrafo único); as partes podem pedir esclarecimentos ou ajustes da decisão de saneamento em cinco dias, findos os quais ela se torna estável (art. 357, § 1º)."
+   "com": "Art. 345, I, do CPC: a revelia não produz o efeito da presunção de veracidade se, havendo pluralidade de réus, algum deles contestar a ação (quanto aos fatos comuns). Art. 346, parágrafo único: o revel pode intervir no processo em qualquer fase, recebendo-o no estado em que se encontrar. Não há nova citação."
   },
   {
    "n": 60,

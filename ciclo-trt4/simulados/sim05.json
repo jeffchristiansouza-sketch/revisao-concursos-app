@@ -1,12 +1,12 @@
 {
  "id": "sim05",
- "versao": 1,
+ "versao": 2,
  "n": 5,
  "titulo": "Simulado inédito nº 5",
  "criado": "2026-12-29",
  "banca": "Estilo FCC — TRT4 AJAJ (edital 2026)",
  "duracao_min": 240,
- "nota": "Versão 1, de 29/12/2026, no padrão dos Simulados 3 e 4: itens I a V ou situação concreta, jurisprudência do STF, do STJ e do TST e alternativas erradas que trocam um só detalhe da regra (prazo, quórum, órgão, exceção). As questões não repetem as dos Simulados 1 a 4 e dão peso aos assuntos de maior incidência na FCC e aos que ainda não tinham aparecido.",
+ "nota": "Versão 2, de 31/12/2026 (5 específicas a mais em situação concreta, no nível dos simulados do Estratégia); versão 1 de 29/12/2026, no padrão dos Simulados 3 e 4: itens I a V ou situação concreta, jurisprudência do STF, do STJ e do TST e alternativas erradas que trocam um só detalhe da regra (prazo, quórum, órgão, exceção). As questões não repetem as dos Simulados 1 a 4 e dão peso aos assuntos de maior incidência na FCC e aos que ainda não tinham aparecido.",
  "textos": [
   {
    "id": "t1",
@@ -717,16 +717,16 @@
     "a": "Tutelas Especiais (Trabalho)",
     "s": "Tutelas Especiais (Trabalho) + Jurisprudência dos Tribunais Superiores sobre Tutelas Especiais Trabalhistas"
    },
-   "enun": "Sobre a proteção do trabalho do menor, de acordo com a Constituição Federal e a CLT,",
+   "enun": "Lucas foi contratado aos dezesseis anos como auxiliar de escritório e dispensado sem justa causa um ano depois, quando assinou sozinho o termo de rescisão, dando quitação das verbas rescisórias. Aos dezenove anos e meio, mais de dois anos depois da dispensa, ajuizou reclamação trabalhista. Nos termos da CLT,",
    "alts": [
-    "contra o menor de dezoito anos não corre prazo de prescrição, e ele pode, sem assistência, firmar recibo de salário.",
-    "o contrato de aprendizagem não poderá ser estipulado por mais de três anos, ainda que o aprendiz seja pessoa com deficiência.",
-    "o trabalho é proibido aos menores de dezesseis anos, salvo, na condição de aprendiz, aos que tiverem completado doze anos.",
-    "o menor de dezoito anos pode trabalhar em atividade insalubre, se houver uso de equipamento de proteção e autorização dos pais.",
-    "contra o menor de dezoito anos não corre prazo de prescrição, e ele pode, sem assistência, dar quitação das verbas rescisórias."
+    "a quitação dada por Lucas sem assistência não vale, e a ação não está prescrita, porque o prazo só começou a correr quando ele fez dezoito anos.",
+    "a quitação dada por Lucas sem assistência não vale, mas a ação está prescrita, porque o prazo de dois anos corre da dispensa, mesmo contra menor.",
+    "a quitação dada por Lucas sem assistência não vale, e a ação não está prescrita, porque o prazo só começa a correr quando ele fizer vinte e um anos.",
+    "a quitação dada por Lucas sem assistência vale, porque ele tinha mais de dezesseis anos, e a ação não está prescrita, porque o prazo é de cinco anos.",
+    "a quitação dada por Lucas sem assistência vale, porque o menor pode firmar recibo, e a ação está prescrita, porque passaram dois anos da dispensa."
    ],
    "gab": "A",
-   "com": "Art. 440 da CLT: contra os menores de 18 anos não corre prescrição. Art. 439: o menor pode firmar recibo de salário, mas a quitação das verbas rescisórias exige a assistência dos responsáveis legais. A aprendizagem é de até dois anos, exceto para o aprendiz com deficiência (art. 428, § 3º). O trabalho noturno, perigoso ou insalubre é proibido a menores de 18 anos, e qualquer trabalho, a menores de 16, salvo como aprendiz, a partir dos 14 (art. 7º, XXXIII, da CF)."
+   "com": "Art. 439 da CLT: o menor pode firmar recibo de salário, mas, na rescisão do contrato, não pode dar quitação das verbas rescisórias sem a assistência dos responsáveis legais. Art. 440: contra os menores de 18 anos não corre prescrição. O prazo de dois anos começou quando Lucas fez 18 anos e termina aos 20: a ação proposta aos 19 anos e meio é tempestiva."
   },
   {
    "n": 34,
@@ -906,16 +906,16 @@
     "a": "Procedimentos especiais",
     "s": "Ação Rescisória Trabalhista + Mandado de Segurança Trabalhista + Ação Civil Pública no Processo do Trabalho"
    },
-   "enun": "Quanto ao mandado de segurança no processo do trabalho, de acordo com a jurisprudência do TST,",
+   "enun": "Em reclamação trabalhista, as partes apresentaram acordo para homologação, mas o juiz recusou-se a homologá-lo, por entender que a quitação geral do contrato prejudicava o empregado. Inconformada, a reclamada impetrou mandado de segurança. De acordo com a jurisprudência do TST, a segurança",
    "alts": [
-    "a falta de documento indispensável à impetração autoriza a concessão de prazo de quinze dias para a emenda da petição inicial.",
-    "a decisão judicial transitada em julgado pode ser atacada por mandado de segurança, se impetrado no prazo de cento e vinte dias.",
-    "a existência de recurso próprio, ainda que com efeito diferido, não impede a impetração contra a mesma decisão judicial.",
-    "a homologação de acordo é faculdade do juiz, inexistindo direito líquido e certo tutelável por mandado de segurança.",
-    "a tutela provisória concedida na sentença deve ser impugnada por mandado de segurança, por não comportar recurso ordinário."
+    "deve ser concedida, pois o juiz só pode recusar a homologação se demonstrar fraude ou simulação entre as partes.",
+    "deve ser concedida, pois homologar o acordo é dever do juiz quando as partes são capazes e estão de acordo.",
+    "deve ser denegada, pois o mandado de segurança contra ato judicial só cabe depois do trânsito em julgado.",
+    "deve ser denegada, pois a homologação de acordo é faculdade do juiz, e não há direito líquido e certo a ela.",
+    "deve ser denegada, pois a recusa de homologação se impugna por recurso ordinário imediato, que afasta o mandado."
    ],
    "gab": "D",
-   "com": "Súmula 418 do TST: a homologação de acordo é faculdade do juiz. Não cabe mandado de segurança contra decisão transitada em julgado (Súmula 33 do TST). A tutela provisória concedida na sentença é impugnável por recurso ordinário (Súmula 414, I); antes da sentença, por mandado de segurança (Súmula 414, II). A prova documental deve ser pré-constituída, sendo inaplicável a emenda para suprir documento indispensável (Súmula 415). Não cabe a impetração contra decisão passível de recurso próprio, ainda que com efeito diferido (OJ 92 da SDI-2)."
+   "com": "Súmula 418 do TST: a homologação de acordo constitui faculdade do juiz, inexistindo direito líquido e certo tutelável pela via do mandado de segurança. O mandado de segurança não cabe contra decisão transitada em julgado (Súmula 33 do TST), e a recusa de homologar não é impugnável por recurso ordinário imediato (é decisão interlocutória)."
   },
   {
    "n": 43,
@@ -1137,16 +1137,16 @@
     "a": "Dos Bens",
     "s": "Dos Bens + Jurisprudência dos Tribunais Superiores sobre Bens"
    },
-   "enun": "De acordo com o Código Civil, quanto aos bens,",
+   "enun": "Rogério vendeu a Tânia uma fazenda de soja, e o contrato nada disse sobre o trator e os silos metálicos removíveis usados de forma duradoura na exploração. Depois da escritura, Tânia exigiu que o trator e os silos ficassem com ela. Nem a lei nem as circunstâncias do caso indicam o contrário. De acordo com o Código Civil,",
    "alts": [
-    "os negócios jurídicos que dizem respeito ao bem principal não abrangem, em regra, as pertenças.",
-    "os materiais separados provisoriamente de um prédio, para nele se reempregarem, tornam-se móveis.",
-    "os bens públicos de uso especial podem ser alienados, observadas as exigências da lei, sem desafetação.",
-    "os negócios jurídicos que dizem respeito ao bem principal abrangem, em regra, as pertenças.",
-    "o direito à sucessão aberta é bem móvel para os efeitos legais, ainda que a herança inclua imóveis."
+    "o trator e os silos são pertenças e, em regra, não acompanham a fazenda, pois o negócio sobre o bem principal não os abrange.",
+    "o trator e os silos são partes integrantes da fazenda e, por isso, acompanham o bem principal, salvo cláusula em contrário.",
+    "o trator e os silos são frutos da fazenda e, por isso, pertencem a quem estava na posse do imóvel no momento da colheita.",
+    "o trator e os silos são pertenças e, em regra, acompanham a fazenda, pois o acessório segue o principal em qualquer negócio.",
+    "o trator e os silos são benfeitorias necessárias e, por isso, acompanham a fazenda, ainda que o contrato nada diga sobre eles."
    ],
    "gab": "A",
-   "com": "Art. 94: em regra, as pertenças não seguem o principal, salvo se o contrário resultar da lei, da manifestação de vontade ou das circunstâncias do caso. O direito à sucessão aberta é imóvel por determinação legal (art. 80, II). Os materiais provisoriamente separados para reemprego não perdem o caráter de imóveis (art. 81, II). Os bens de uso comum e de uso especial são inalienáveis enquanto conservarem essa qualificação (art. 100); os dominicais podem ser alienados (art. 101)."
+   "com": "Art. 93 do CC: são pertenças os bens que, não constituindo partes integrantes, se destinam, de modo duradouro, ao uso, ao serviço ou ao aformoseamento de outro. Art. 94: os negócios jurídicos que dizem respeito ao bem principal não abrangem as pertenças, salvo se o contrário resultar da lei, da manifestação de vontade ou das circunstâncias do caso. Removíveis e sem integrar o imóvel, o trator e os silos ficam com Rogério."
   },
   {
    "n": 54,
@@ -1179,16 +1179,16 @@
     "a": "Do Direito das Coisas",
     "s": "Dos Direitos de Vizinhança + Do Condomínio Geral + Do Condomínio em Multipropriedade + Da Propriedade Resolúvel + Da Propriedade Fiduciária + Do Fundo de Investimento + Direitos Reais de Gozo ou Fruição + Do Direito do Promitente Comprador"
    },
-   "enun": "Quanto ao condomínio edilício, de acordo com o Código Civil,",
+   "enun": "Fábio comprou de Lúcia um apartamento em condomínio edilício. A escritura nada mencionou sobre débitos condominiais, mas Lúcia deixara de pagar seis cotas, com multa e juros. O condomínio cobrou de Fábio a dívida. De acordo com o Código Civil, Fábio",
    "alts": [
-    "a mudança da destinação do edifício depende da aprovação unânime dos condôminos, vedada a votação por maioria qualificada.",
-    "o adquirente de unidade responde pelos débitos do alienante em relação ao condomínio, inclusive multas e juros moratórios.",
-    "os abrigos para veículos podem ser alugados a pessoas estranhas ao condomínio, salvo proibição expressa na convenção.",
-    "o condômino que não pagar a sua contribuição fica sujeito a multa de até dez por cento sobre o débito, além dos juros.",
-    "o adquirente de unidade só responde pelos débitos do alienante que tenham sido informados na escritura de compra e venda."
+    "responde pelos débitos de Lúcia com o condomínio, e a multa pelo atraso pode chegar a dez por cento do débito, além dos juros.",
+    "responde pelos débitos de Lúcia com o condomínio, inclusive multa e juros moratórios, pois a dívida acompanha a unidade.",
+    "não responde pelos débitos de Lúcia, pois a obrigação condominial é pessoal e só se transmite por cessão expressa da dívida.",
+    "responde pelas cotas atrasadas de Lúcia, mas não pela multa e pelos juros moratórios, que são pessoais da antiga dona.",
+    "não responde pelos débitos de Lúcia, pois o adquirente só responde pelas dívidas do alienante informadas na escritura."
    ],
    "gab": "B",
-   "com": "Art. 1.345: a dívida condominial acompanha a unidade (obrigação propter rem). A multa por atraso é de até 2% sobre o débito (art. 1.336, § 1º). A mudança de destinação do edifício ou da unidade depende de dois terços dos votos dos condôminos, desde a Lei nº 14.405/2022 (art. 1.351). Os abrigos para veículos não podem ser alienados ou alugados a estranhos ao condomínio, salvo autorização expressa na convenção (art. 1.331, § 1º): a regra é a proibição."
+   "com": "Art. 1.345 do CC: o adquirente de unidade responde pelos débitos do alienante em relação ao condomínio, inclusive multas e juros moratórios (obrigação propter rem). Ele pode cobrar de Lúcia, em regresso, o que pagar. A multa por atraso é de até 2% sobre o débito (art. 1.336, § 1º)."
   },
   {
    "n": 56,
@@ -1285,16 +1285,16 @@
     "a": "Mandado de Segurança e Ação Civil Pública",
     "s": "Do Mandado de Segurança + Da Ação Civil Pública + Dos Direitos Individuais Homogêneos, Coletivos e Difusos + Jurisprudência sobre Mandado de Segurança + Jurisprudência sobre Ação Civil Pública + Jurisprudência sobre Direitos Individuais Homogêneos, Coletivos e Difusos"
    },
-   "enun": "Sobre o mandado de segurança individual, de acordo com a Lei nº 12.016/2009 e a jurisprudência do Supremo Tribunal Federal,",
+   "enun": "Rafael impetrou mandado de segurança contra ato de autoridade federal e obteve sentença favorável. Pendentes a remessa necessária e a apelação da União, Rafael requereu a desistência da ação, e a União se opôs. De acordo com a Lei nº 12.016/2009 e a jurisprudência do STF, o pedido de desistência",
    "alts": [
-    "o ingresso de litisconsorte ativo é admitido a qualquer tempo, antes da sentença, desde que haja a concordância da autoridade coatora.",
-    "a autoridade coatora não pode recorrer da sentença, cabendo o recurso apenas à pessoa jurídica a que ela está vinculada.",
-    "o pedido de reconsideração na via administrativa interrompe o prazo de cento e vinte dias para a impetração da segurança.",
-    "o impetrante pode desistir da ação a qualquer tempo, antes do trânsito em julgado, sem a concordância da autoridade coatora.",
-    "a sentença que concede a segurança produz efeitos imediatos e não está sujeita ao duplo grau obrigatório de jurisdição."
+    "não pode ser homologado, pois, proferida sentença de mérito, a desistência depende da concordância da autoridade ou da União.",
+    "deve ser homologado, desde que o impetrante renuncie também ao direito em que se funda a ação, como exige a Lei nº 12.016/2009.",
+    "deve ser homologado, mas só produz efeitos depois do julgamento da remessa necessária, a que a sentença concessiva está sujeita.",
+    "deve ser homologado, pois o impetrante pode desistir a qualquer tempo antes do trânsito em julgado, sem anuência da União.",
+    "não pode ser homologado, pois o impetrante só pode desistir do mandado de segurança antes da notificação da autoridade coatora."
    ],
    "gab": "D",
-   "com": "STF, Tema 530: o impetrante pode desistir do mandado de segurança a qualquer tempo, antes do trânsito em julgado, independentemente da aquiescência da autoridade coatora ou da entidade interessada. O litisconsorte ativo não é admitido após o despacho da petição inicial (art. 10, § 2º). O pedido de reconsideração não interrompe o prazo (Súmula 430 do STF). A sentença concessiva está sujeita obrigatoriamente ao duplo grau (art. 14, § 1º), e a autoridade coatora também pode recorrer (art. 14, § 2º)."
+   "com": "STF, Tema 530 (RE 669.367): é lícito ao impetrante desistir do mandado de segurança a qualquer tempo, ainda que proferida decisão de mérito a ele favorável e antes do trânsito em julgado, independentemente da aquiescência da autoridade coatora, da entidade estatal interessada ou dos litisconsortes passivos. A lei não exige renúncia ao direito nem espera pela remessa necessária."
   }
  ],
  "disc": {
