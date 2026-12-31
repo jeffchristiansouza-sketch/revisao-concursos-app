@@ -102,7 +102,7 @@ mark.hl{background:rgba(255,212,0,.55);color:inherit;border-radius:2px;padding:0
 </style>
 <div class="wrap" id="app"><div class="empty">Carregando…</div></div>
 <nav id="nav"></nav><div id="ov"></div><div id="toast"></div>
-<script>window.RC_VER='31/12/2026 · e545a73';window.RC_ED={"pref": "rceng_", "nome": "Ciclo Engenharia", "perfil": "eng", "sync": 1, "kit": "simulados/kit.json", "desc": "Ciclo de estudos, questões e simulado para Engenheiro Químico da INB (FGV) e, depois da prova, para Engenharia de Petróleo da Petrobras."};window.RC_GH={owner:'jeffchristiansouza-sketch',repo:'ciclo-engenharia-dados',branch:"main",dir:"dados"};</script>
+<script>window.RC_VER='31/12/2026 · e45e8c5';window.RC_ED={"pref": "rceng_", "nome": "Ciclo Engenharia", "perfil": "eng", "sync": 1, "kit": "simulados/kit.json", "desc": "Ciclo de estudos, questões e simulado para Engenheiro Químico da INB (FGV) e, depois da prova, para Engenharia de Petróleo da Petrobras."};window.RC_GH={owner:'jeffchristiansouza-sketch',repo:'ciclo-engenharia-dados',branch:"main",dir:"dados"};</script>
 <script>
 /* Revisão Concursos — versão fora do Claude.
    Substitui o armazenamento do Claude (claude.use('db') e claude.use('downloads')) por:
@@ -178,7 +178,7 @@ mark.hl{background:rgba(255,212,0,.55);color:inherit;border-radius:2px;padding:0
      t = hora da última alteração; x = apagado. Na junção vence o t maior, documento a documento.
      O aparelho guarda uma cópia em localStorage e trabalha sempre nela; a rede só sincroniza. */
   var GH = window.RC_GH || { owner: '', repo: '', branch: 'dados', dir: 'dados' };
-  var BUCKETS = ['app', 'sessoes', 'ciclo', 'sim_tent', 'simulados', 'qfeito', 'flash', 'cartoes', 'qresp', 'qprob'];
+  var BUCKETS = ['app', 'sessoes', 'ciclo', 'sim_tent', 'simulados', 'qfeito', 'flash', 'cartoes', 'qresp', 'qprob', 'esq'];
   var SLOW = { sim_tent: 90000 };           /* intervalo mínimo entre envios; o simulado grava a cada resposta */
   var MIN_GAP = 8000, DEBOUNCE = 1500, POLL = 90000, TOMB_DIAS = 90;
   var GKEY = PRE + 'rc_g1_', GMETA = PRE + 'rc_g1_meta';
@@ -837,6 +837,7 @@ async function init(){
   S.db.collection('sim_tent').onSnapshot(sn=>{ const keep=S.simRun&&S.tents.find(x=>x._id===S.simRun.tid); S.tents=sn.docs.map(d=>({...clean(d.data()),_id:d.id})); if(keep){const db=S.tents.find(x=>x._id===keep._id); if(!db) S.tents.push(keep); else if(keep.fim||!db.fim){ /* nota do estudo de caso gravada fora deste aparelho (correção feita na conversa) */ if(keep.fim&&db.discNota!=null&&(keep.discNota!==db.discNota||JSON.stringify(keep.discGrade||null)!==JSON.stringify(db.discGrade||null))){keep.discNota=db.discNota;keep.discGrade=db.discGrade;if(S.discG)delete S.discG[keep._id]} S.tents=S.tents.map(x=>x._id===keep._id?keep:x)} } bgRender(); });
   S.db.collection('qresp').onSnapshot(sn=>{ const f={}; sn.docs.forEach(d=>{ f[d.id]=clean(d.data()); }); S.qr=f; bgRender(); });
   S.db.collection('qfeito').onSnapshot(sn=>{ const f={}; sn.docs.forEach(d=>{ f[d.id]=clean(d.data()); }); S.qf=f; bgRender(); });
+  if(!ENG)S.db.collection('esq').onSnapshot(sn=>{ S.esq=sn.docs.map(d=>({...clean(d.data()),_id:d.id})); bgRender(); });
   S.db.collection('flash').onSnapshot(sn=>{ const f={}; sn.docs.forEach(d=>{ if(d.data().ok) f[d.id]=true; }); S.flash=f; bgRender(); });
 }
 const clean=o=>JSON.parse(JSON.stringify(o));
@@ -849,7 +850,7 @@ async function migratePesos(){if(S.cfg.pesosV2||S._mig)return;S._mig=true;let n=
 
 async function saveItems(){S.items=clean(S.items);try{await S.db.doc('app/assuntos').set({items:S.items});return true}catch(e){toast('Não foi possível salvar o assunto. Tente de novo.');return false}}
 function digitando(){const e=document.activeElement;return !!(e&&/^(INPUT|SELECT|TEXTAREA)$/.test(e.tagName)&&(e.closest('#app')||e.closest('#ov')))}
-function bgRender(){if(!S.ready)return; if(S.sel!=null||S.cm||S.cq||S.simCq||S.es||S.cicEdId||S.dsp||(S.simRun&&S.tab==='sim')||(S.qs&&S.tab==='q'&&S.qb)||(S.qqS&&S.tab==='q')){S.pend=true;return}
+function bgRender(){if(!S.ready)return; if(S.sel!=null||S.cm||S.cq||S.simCq||S.es||S.cicEdId||S.dsp||S.esqOn||(S.simRun&&S.tab==='sim')||(S.qs&&S.tab==='q'&&S.qb)||(S.qqS&&S.tab==='q')){S.pend=true;return}
   if(S.tab==='reg'&&digitando()){S.pendR=true;return} render()}
 document.addEventListener('focusout',()=>setTimeout(()=>{if(S.pendR&&!digitando()&&!S.es){S.pendR=false;render()}},400));
 const saveCfg=()=>S.db.doc('app/config').set(clean(S.cfg));
@@ -1148,7 +1149,7 @@ async function expTsv(){const t=rowsExp().map(r=>r.join('\t')).join('\n');try{aw
 function bkDados(){const sem=o=>{const{_id,...r}=o;return r};
   return {app:'revisao-concursos',versao:2,gerado:new Date().toISOString(),items:S.items,cfg:S.cfg,ses:S.ses.map(sem),
     col:{sessoes:Object.fromEntries(S.ses.map(x=>[x._id,sem(x)])),ciclo:Object.fromEntries((S.cic||[]).map(x=>[x._id,sem(x)])),
-      sim_tent:Object.fromEntries((S.tents||[]).map(x=>[x._id,sem(x)])),qfeito:clean(S.qf||{}),cartoes:clean(S.cart||{}),qresp:clean(S.qr||{}),
+      sim_tent:Object.fromEntries((S.tents||[]).map(x=>[x._id,sem(x)])),qfeito:clean(S.qf||{}),cartoes:clean(S.cart||{}),qresp:clean(S.qr||{}),esq:Object.fromEntries((S.esq||[]).map(x=>[x._id,sem(x)])),
       flash:Object.fromEntries(Object.keys(S.flash||{}).map(k=>[k,{ok:true}])),simulados:Object.fromEntries((S.simsDb||[]).map(x=>{const{id,...r}=x;return[id,r]}))},
     ciclo:S.ciclo||null}}
 async function expBackup(){const dl=await claude.use('downloads').catch(()=>null);if(!dl)return toast('Download indisponível');
@@ -1164,6 +1165,7 @@ async function impBackup(inp){const f=inp.files[0];inp.value='';if(!f)return;
     if(d.versao>=2&&d.col){
       if(d.ciclo)await S.db.doc('app/ciclo').set(d.ciclo);
       const atual={sessoes:S.ses.map(x=>x._id),ciclo:(S.cic||[]).map(x=>x._id),sim_tent:(S.tents||[]).map(x=>x._id),qfeito:Object.keys(S.qf||{}),cartoes:Object.keys(S.cart||{}),flash:Object.keys(S.flash||{}),simulados:(S.simsDb||[]).map(x=>x.id)};
+      if(d.col.esq)atual.esq=(S.esq||[]).map(x=>x._id);
       if(d.col.qresp)atual.qresp=Object.keys(S.qr||{}); /* backups antigos não traziam as respostas: nesse caso, não mexe nelas */
       for(const c of Object.keys(atual)){const novo=d.col[c]||{};
         for(const id of atual[c])if(!(id in novo))await S.db.collection(c).doc(id).delete();
@@ -1418,6 +1420,7 @@ function vCic(){
    ${cicItemHtml(b,rm)}<div class="cic-modo">${esc(b.modo)}</div>${b.sg&&b.sg.it&&!b.manut?cicFontesHtml(b.k,b.sg.it):''}${b.sg&&b.sg.it&&!b.manut?qqMetaHtml(b):''}${b.k==='DISC'?dcBtnHtml(b):''}
    <div class="row" style="margin-top:12px;flex-wrap:wrap"><button class="btn p" onclick="cicOpen(0)">Concluir bloco</button>${b.sg&&!b.sg.simp?`<button class="btn s" onclick="cicTrocar('${b.k}')">Outro assunto</button>`:''}<button class="btn s" onclick="cicAdiar()">Adiar</button></div></div>`;
   if(b.k==='DISC'&&S.dcOpen&&!S.dcAd)h+=dcHtml(b);
+  if(!ENG)h+=esqCard();
   const ad=S.cic.filter(x=>x.st==='adiado').sort((a,b)=>a.t-b.t);
   if(ad.length){h+=`<h2>Adiados (${ad.length})</h2>`+ad.map(x=>`<div class="card row sp"><div class="grow"><div class="tag">${esc(S.ciclo.nomes[x.k]||x.k)}</div><b>${esc(x.lbl||'')}</b><div class="sub">adiado em ${fdi(x.d)}</div></div><div class="row" style="gap:6px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end">${x.f===cicFase(T()).n?`<button class="btn s" onclick="cicVoltar('${x._id}')">Voltar ao ciclo</button>`:''}${x.k==='DISC'&&dcFind({k:'DISC',tema:x.lbl})?`<button class="btn s" onclick="dcToggleAd('${x._id}')">${S.dcAd===x._id?'Fechar estudo de caso':'Estudo de caso'}</button>`:''}<button class="btn s p" onclick="cicOpenAd('${x._id}')">Fazer</button></div></div>`).join('')}
   {const a=S.dcAd&&ad.find(x=>x._id===S.dcAd);if(a&&a.k==='DISC')h+=dcHtml({k:'DISC',tema:a.lbl})}
@@ -1461,6 +1464,57 @@ async function dspResp(ok){const D=S.dsp,id=D.q[D.i],td=iso(T());D.n++;if(ok)D.o
   const n={...o,cx,ult:td,prox:iso(T()+(ok?DSP_INT[cx]:1)),ac:(o.ac||0)+(ok?1:0),er:(o.er||0)+(ok?0:1)};c[id]=n;dspRender();
   try{await S.db.collection('cartoes').doc(id).set(n)}catch(e){toast('Não foi possível salvar')}}
 function dspClose(){S.dsp=null;render()}
+/* ===== Esqueleto do dia: um caso por dia, só os pontos de cada item, conferidos com a grade (coleção `esq`; casos fora de ciclo.disc) ===== */
+const ESQ_F=['Fundamento (o porquê)','Fato do caso','Exceção à regra','Errei a conclusão','Não sabia a matéria'];
+const esqPc=x=>x.tot?x.n/x.tot:0;
+function esqDraft(){if(S.esqD===undefined){try{S.esqD=JSON.parse(localStorage.getItem(LP+'rc_esq')||'null')}catch(e){S.esqD=null}}return S.esqD}
+function esqDraftSave(){try{if(S.esqD)localStorage.setItem(LP+'rc_esq',JSON.stringify(S.esqD));else localStorage.removeItem(LP+'rc_esq')}catch(e){}}
+function esqCaso(tema){return S.casos&&S.casos.casos&&S.casos.casos.find(c=>c.tema===tema)}
+function esqProx(){const C=S.casos;if(!C||!C.casos||!S.ciclo)return null;const plano=new Set(S.ciclo.disc||[]),sim=new Set((S.tents||[]).filter(t=>t.fim).map(t=>((S.sims||[]).find(m=>m.id===t.sim)||{}).disc).filter(Boolean).map(d=>d.enun)),
+    feitos=new Set([...S.cic.filter(x=>x.k==='DISC').map(x=>x.lbl),...(S.esq||[]).map(x=>x.tema)]);
+  const pool=C.casos.filter(c=>c.grade&&c.grade.length&&!plano.has(c.tema)&&!sim.has(c.enun)&&!/Simulado TRT/.test(c.tema)),ord=C.esq||[],pos=c=>{const i=ord.indexOf(c.tema);return i<0?999:i};
+  const novo=pool.filter(c=>!feitos.has(c.tema)).sort((a,b)=>pos(a)-pos(b))[0];if(novo)return novo;
+  /* acabaram os inéditos: volta o de menor resultado */
+  const ult=new Map();for(const x of (S.esq||[]).slice().sort((a,b)=>a.t-b.t))ult.set(x.tema,x);
+  return pool.filter(c=>ult.has(c.tema)).sort((a,b)=>esqPc(ult.get(a.tema))-esqPc(ult.get(b.tema)))[0]||null}
+function esqCard(){const D=esqDraft(),l=(S.esq||[]).slice().sort((a,b)=>b.t-a.t),hj=l.filter(x=>x.d===iso(T()));if(!D&&!l.length&&!esqProx())return '';
+  let st='';if(l.length){const u=l.slice(0,5),n=u.reduce((s,x)=>s+x.n,0),t=u.reduce((s,x)=>s+x.tot,0),f={};u.forEach(x=>(x.falta||[]).forEach(k=>f[k]=(f[k]||0)+1));const top=Object.entries(f).sort((a,b)=>b[1]-a[1])[0];
+    st=`<div class="sub" style="margin-top:8px">${l.length} ${l.length===1?'feito':'feitos'} · ${u.length>1?`últimos ${u.length}: `:''}${pc(n/t,0)} dos pontos${top?` · o que mais falta: <b>${esc(top[0].replace(/ \(.*/,'').toLowerCase())}</b>`:''}</div>`}
+  return `<div class="card" id="esq-card"><div class="row sp"><div class="tag">Esqueleto do dia</div><span class="badge ${hj.length?'b-ok':'b-neu'}">${hj.length?'✓ Feito hoje':'10 a 15 min'}</span></div>
+   <div class="sub" style="margin-top:6px">${hj.length?`Você achou ${hj[0].n} de ${hj[0].tot} pontos.`:'Um caso curto: anote só os pontos de cada item, sem redigir.'}</div>${st}
+   <div class="row" style="margin-top:10px;flex-wrap:wrap"><button class="btn ${hj.length&&!D?'':'p'} s" onclick="esqOpen()">${D?'Continuar':hj.length?'Fazer outro':'Começar'}</button></div>
+   ${l.length?`<details style="margin-top:10px"><summary class="sub" style="cursor:pointer">Rever os feitos</summary>${l.slice(0,15).map(x=>`<div class="hist row sp" style="cursor:pointer" onclick="esqRever('${esc(x._id)}')"><div class="grow"><b>${esc(x.tema.replace(/^Caso \d+ · /,''))}</b><div class="sub">${fdi(x.d)}</div></div><span class="sub" style="white-space:nowrap">${x.n} de ${x.tot}</span></div>`).join('')}</details>`:''}</div>`}
+function esqOpen(){if(!esqDraft()){const c=esqProx();if(!c)return toast('Carregando os casos…');S.esqD={tema:c.tema,tx:[],c:[],falta:[],ini:Date.now()};esqDraftSave()}
+  if(!esqCaso(S.esqD.tema)){if(!S.casos)return toast('Carregando os casos…');S.esqD=null;esqDraftSave();return esqOpen()}
+  S.esqOn=true;S.esqR=null;esqRender();S.esqI=setInterval(esqTempo,15000)}
+function esqRever(id){const x=(S.esq||[]).find(y=>y._id===id);if(!x)return;if(!esqCaso(x.tema))return toast('Este caso não está mais no app');S.esqOn=true;S.esqR=x;esqRender()}
+function esqClose(){clearInterval(S.esqI);S.esqOn=false;S.esqR=null;$('#ov').innerHTML='';render()}
+function esqMin(){const D=S.esqD;return D?Math.max(0,Math.floor(((D.fim||Date.now())-D.ini)/60000)):0}
+function esqTempo(){const e=$('#esq-t');if(e&&S.esqD){const m=esqMin();e.textContent=m>90?'':m+' min'}}
+function esqTx(i,v){S.esqD.tx[i]=v;esqDraftSave()}
+function esqConf(){const D=S.esqD;if(!D.tx.some(x=>(x||'').trim())&&!D.papel){D.papel=true;return toast('Fez no papel? Toque de novo para conferir')}D.fim=Date.now();D.ver=true;esqDraftSave();esqRender();const s=$('#ov .sheet>div');if(s)s.scrollTop=0;const o=$('#ov .sheet');if(o)o.scrollTop=0}
+function esqCk(id,on){const D=S.esqD;D.c=D.c.filter(x=>x!==id);if(on)D.c.push(id);esqDraftSave();esqTot()}
+function esqTot(){const D=S.esqR||S.esqD,c=esqCaso(D.tema),e=$('#esq-n');if(!e)return;const tot=c.grade.reduce((s,g)=>s+g.itens.length,0);e.innerHTML=`Você achou <b>${D.c.length}</b> de ${tot} pontos (${pc(D.c.length/tot,0)})`}
+function esqFalta(k){const D=S.esqD,i=ESQ_F.indexOf(k);if(D.falta.includes(k))D.falta=D.falta.filter(x=>x!==k);else D.falta.push(k);esqDraftSave();const b=$('#esq-f'+i);if(b)b.classList.toggle('p',D.falta.includes(k))}
+async function esqSave(){const D=S.esqD,c=esqCaso(D.tema),tot=c.grade.reduce((s,g)=>s+g.itens.length,0),m=esqMin(),t=Date.now();
+  const x={d:iso(T()),tema:D.tema,n:D.c.length,tot,c:D.c,falta:D.falta,tx:D.tx.map(v=>v||''),min:m<=90?m:null,t},id='e'+t.toString(36);
+  S.esq=(S.esq||[]).filter(y=>y._id!==id).concat({...x,_id:id});S.esqD=null;esqDraftSave();esqClose();toast('Esqueleto salvo');
+  try{await S.db.collection('esq').doc(id).set(clean(x))}catch(e){toast('Não foi possível salvar')}}
+function esqRender(){const R=S.esqR,D=R||S.esqD,c=esqCaso(D.tema),ver=R||D.ver,L=i=>'abcdefgh'[i];
+  let h=`<div class="row sp"><div class="tag">Esqueleto ${R?'de '+fdi(R.d):'do dia'} ${R?'':'· <span id="esq-t"></span>'}</div><button class="btn s" onclick="esqClose()">Fechar</button></div>`;
+  if(!ver){h+=`<div class="sim-enun">${esc(c.enun)}</div>
+    <div class="sub" style="margin-top:12px">Primeiro, ache para que serve cada fato, data e característica das pessoas. Depois, anote em cada item, em palavras soltas: <b>conclusão, regra, fatos e exceção</b>.</div>
+    ${c.grade.map((g,i)=>`<div style="margin-top:12px"><label for="esq-x${i}"><b>Item ${L(i)}</b></label><textarea id="esq-x${i}" rows="4" placeholder="Conclusão · regra · fatos · exceção" oninput="esqTx(${i},this.value)">${esc(D.tx[i]||'')}</textarea></div>`).join('')}
+    <button class="btn p" style="margin-top:14px;width:100%" onclick="esqConf()">Conferir os pontos</button>`}
+  else{h+=`<div class="ttl" style="margin-top:8px">${esc(D.tema.replace(/^Caso \d+ · /,''))}</div><details style="margin-top:8px"><summary style="cursor:pointer;font-weight:600">Ver o caso</summary><div class="sim-enun">${esc(c.enun)}</div></details>
+    ${R?'':'<div class="sub" style="margin-top:10px">Marque só o que você anotou. O número do artigo não conta: vale a regra.</div>'}
+    ${c.grade.map((g,i)=>`<div style="margin-top:16px"><b>${esc(/^[a-h]\)/i.test(g.q)?g.q:L(i)+') '+g.q)}</b>${(D.tx[i]||'').trim()?`<div class="sim-com" style="white-space:pre-wrap;margin-top:6px">${esc(D.tx[i])}</div>`:''}
+      ${g.itens.map((x,j)=>{const id=i+'.'+j,on=D.c.includes(id);return `<label style="display:flex;gap:10px;align-items:flex-start;margin:9px 0;font-weight:400;color:var(--ink);font-size:14px;line-height:1.4;cursor:pointer"><input type="checkbox" ${on?'checked':''} ${R?'disabled':''} onchange="esqCk('${id}',this.checked)" style="width:20px;height:20px;min-height:0;margin:1px 0 0;flex-shrink:0"><span>${esc(x.t)}</span></label>`}).join('')}</div>`).join('')}
+    <div id="esq-n" style="margin-top:14px;font-size:15px"></div>
+    ${R?(R.falta||[]).length?`<div class="sub" style="margin-top:8px">Faltou: ${esc(R.falta.join(', '))}</div>`:'':`<div style="margin-top:14px"><b>O que mais faltou?</b><div class="row" style="gap:6px;flex-wrap:wrap;margin-top:8px">${ESQ_F.map((k,i)=>`<button id="esq-f${i}" class="btn s ${D.falta.includes(k)?'p':''}" onclick="esqFalta('${k}')">${k}</button>`).join('')}</div></div>`}
+    <details style="margin-top:14px"><summary style="cursor:pointer;font-weight:600">Ver resposta-modelo</summary><div class="sim-com" style="margin-top:8px;white-space:normal">${esc(c.modelo||'').split(/\n\s*\n/).map(p=>`<p style="margin:0 0 10px;text-indent:1.5em">${p}</p>`).join('')}</div></details>
+    ${R?'':`<button class="btn p" style="margin-top:14px;width:100%" onclick="esqSave()">Salvar</button>`}`}
+  $('#ov').innerHTML=`<div class="sheet"><div>${h}</div></div>`;if(ver)esqTot();else esqTempo()}
 function cicDiscHtml(){const l=S.cic.filter(x=>x.k==='DISC'&&x.st==='feito'&&x.nota!=null).sort((a,b)=>(dn(a.d)-dn(b.d))||(a.t-b.t));
   const btn=`<button class="btn p s" onclick="cicDiscOpen()">Registrar estudo de caso</button>`;
   if(!l.length) return `<div class="row sp" style="margin:22px 0 10px"><h2 style="margin:0">Discursiva</h2>${btn}</div><div class="card"><div class="sub">Registre aqui a nota de qualquer estudo de caso, a qualquer momento: os 8 que você já fez (marque “feito antes do ciclo”) e os novos. Um estudo de caso novo conta como o próximo bloco de Discursiva da sequência.</div></div>`;
